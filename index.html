@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.5.7</title>
+<title>RANGHO WORLD — Build 0.5.8</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -33,7 +33,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.5.7</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.5.8</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -71,14 +71,14 @@ try {
   panel.style.display='flex';
   throw webglError;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+const mobileDevice=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const basePixelRatio=Math.min(devicePixelRatio,mobileDevice?.85:1.1);renderer.setPixelRatio(basePixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const p=document.getElementById('bootError');document.getElementById('bootErrorText').textContent='Đồ họa bị ngắt do thiết bị thiếu tài nguyên. Hãy tải lại trang.';p.style.display='flex';});
 scene.add(new THREE.HemisphereLight(0xd8efff,0x52613e,2));
 const sun=new THREE.DirectionalLight(0xffe3bb,2);sun.position.set(-35,65,25);scene.add(sun);
 const sunBall=new THREE.Mesh(new THREE.SphereGeometry(7,16,12),new THREE.MeshBasicMaterial({color:0xffdf87}));sunBall.position.set(-72,78,-125);scene.add(sunBall);
 const sunGlow=new THREE.Mesh(new THREE.SphereGeometry(11,12,10),new THREE.MeshBasicMaterial({color:0xffd66b,transparent:true,opacity:.12,depthWrite:false}));sunGlow.position.copy(sunBall.position);scene.add(sunGlow);
 const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.92});
-const clouds=[];for(let i=0;i<9;i++){const g=new THREE.Group();const count=4+(i%3);for(let j=0;j<count;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(3.5+(j%2)*.8,9,7),cloudMat);puff.position.set((j-(count-1)/2)*3.4,(j%2)*1.1,Math.sin(j*2)*1.1);puff.scale.y=.55;g.add(puff)}g.position.set(-175+i*43,48+(i%3)*9,-145+(i%4)*65);scene.add(g);clouds.push(g)}
+const clouds=[];for(let i=0;i<6;i++){const g=new THREE.Group();const count=4;for(let j=0;j<count;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(3.5+(j%2)*.8,9,7),cloudMat);puff.position.set((j-(count-1)/2)*3.4,(j%2)*1.1,Math.sin(j*2)*1.1);puff.scale.y=.55;g.add(puff)}g.position.set(-175+i*43,48+(i%3)*9,-145+(i%4)*65);scene.add(g);clouds.push(g)}
 const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.92});
 const grass=material(0x668c55),asphalt=material(0x42494b),cement=material(0xbab8aa),water=material(0x287f99),roof=material(0x914b38),skin=material(0xc98f6c),dark=material(0x29343a);
 function block(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o}
@@ -90,7 +90,7 @@ for(let x=-200;x<210;x+=15)block(7,.025,.2,cement,x,.06,0);
 const houseColliders=[];
 function house(x,z,col=0xd8c7aa){houseColliders.push({x,z,hx:4.7,hz:4.2});const g=new THREE.Group();g.position.set(x,0,z);block(8,4.2,7,material(col),0,2.1,0,g);const r=new THREE.Mesh(new THREE.ConeGeometry(6,2.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=5.35;g.add(r);block(1.2,2.4,.14,material(0x76503a),0,1.2,3.56,g);for(const wx of [-2.3,2.3])block(1.2,1,.14,material(0x75b5c8),wx,2.6,3.58,g);scene.add(g)}
 for(let i=0;i<14;i++){house(-190+i*29,23,[0xe0c8a4,0xc7d8ce,0xe5d8c2][i%3]);house(-190+i*29,-26,[0xd7c6a9,0xb8d0c9,0xe4d7c0][i%3])}
-for(let i=0;i<38;i++){const x=-195+Math.random()*390,z=-185+Math.random()*360;if(Math.abs(z)<15||Math.abs(z+90)<36)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,3,6),material(0x76503a));trunk.position.set(x,1.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(2.3,7,6),material(0x347448));crown.position.set(x,4,z);scene.add(crown)}
+const treeTrunkMat=material(0x76503a),treeCrownMat=material(0x347448);for(let i=0;i<24;i++){const x=-195+Math.random()*390,z=-185+Math.random()*360;if(Math.abs(z)<15||Math.abs(z+90)<36)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,3,5),treeTrunkMat);trunk.position.set(x,1.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(2.3,6,5),treeCrownMat);crown.position.set(x,4,z);scene.add(crown)}
 // Detailed player character: face, ears, neck, articulated arms, hands, legs and shoes
 const player=new THREE.Group();scene.add(player);player.position.set(0,0,4);
 const shirt=material(0x287b91),pants=material(0x28394b),shoeMat=material(0x171d22),eyeWhite=material(0xf4eee4),iris=material(0x241b16),lip=material(0x713d35);
@@ -215,11 +215,11 @@ document.getElementById('ride').onclick=()=>{if(!riding&&player.position.distanc
 document.getElementById('interact').onclick=()=>{const p=riding?bike.position:player.position;if(p.distanceTo(shop.position)<12){if(cash>=10000){cash-=10000;stockBought++;document.getElementById('money').textContent=cash.toLocaleString('vi-VN')+'đ';say('Đã mua bim bim và đồ ăn vặt! -10.000đ')}else say('Chưa đủ tiền mua bim bim (10.000đ)')}else say('Đến gần tiệm TẠP HOÁ SÔNG ĐỐC để mua bim bim')};
 document.getElementById('weatherBtn').onclick=()=>{weather=(weather+1)%3;document.getElementById('weather').textContent=['NẮNG','MÂY','MƯA'][weather];scene.fog.color.setHex([0x8fc5dc,0x8799a0,0x71828e][weather]);scene.background.copy(scene.fog.color);say('Thời tiết đã thay đổi')};
 document.getElementById('settings').onclick=()=>document.getElementById('panel').style.display='block';document.getElementById('close').onclick=()=>document.getElementById('panel').style.display='none';
-document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),1.35));renderer.setSize(innerWidth,innerHeight)};
+document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),mobileDevice?1:1.35));renderer.setSize(innerWidth,innerHeight)};
 document.getElementById('sensitivity').oninput=e=>window.sens=Number(e.target.value)/1000;window.sens=.006;
 const map=document.getElementById('map'),ctx=map.getContext('2d');
 function drawMap(){ctx.fillStyle='#16434a';ctx.fillRect(0,0,180,180);ctx.fillStyle='#287f99';ctx.fillRect(0,0,180,26);ctx.fillStyle='#50585a';ctx.fillRect(0,80,180,17);ctx.fillRect(66,25,12,155);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(90+player.position.x*.3,90+player.position.z*.3,5,0,Math.PI*2);ctx.fill()}
-const timer=new THREE.Clock();
+const timer=new THREE.Clock();let lastMapDraw=0,lastRender=0;let frameNo=0;
 function frame(){requestAnimationFrame(frame);const dt=Math.min(timer.getDelta(),.04);clock=(clock+dt*2)%1440;document.getElementById('clock').textContent=String(Math.floor(clock/60)).padStart(2,'0')+':'+String(Math.floor(clock%60)).padStart(2,'0');
 clouds.forEach((c,i)=>{c.position.x+=dt*(1.1+(i%3)*.18);if(c.position.x>225)c.position.x=-225});
 trafficNPCs.forEach(v=>{v.scooter.position.x+=v.dir*v.speed*dt;if(v.scooter.position.x>125)v.scooter.position.x=-125;if(v.scooter.position.x< -125)v.scooter.position.x=125;v.scooter.rotation.y=v.dir===1?-Math.PI/2:Math.PI/2;});
@@ -232,8 +232,8 @@ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){pl
  player.position.copy(bike.position).add(riderOffset);player.rotation.y=bike.rotation.y;
  legs[0].rotation.x=1.0;legs[1].rotation.x=1.0;arms[0].rotation.x=.82;arms[1].rotation.x=.82;
 }
-if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}const focus=riding?bike.position:player.position;const desired=first?focus.clone().add(new THREE.Vector3(0,2.2,0)):focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(first?2.1:1.5),focus.z);drawMap();renderer.render(scene,camera)}
-frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.2))});
+if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}const focus=riding?bike.position:player.position;const desired=first?focus.clone().add(new THREE.Vector3(0,2.2,0)):focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(first?2.1:1.5),focus.z);if(frameNo++%8===0)drawMap();const now=performance.now();if(now-lastRender>30){renderer.render(scene,camera);lastRender=now}}
+frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?.85:1.1))});
 say('Đã vào thế giới Sông Đốc. Dùng joystick để di chuyển.');
 </script>
 </body>

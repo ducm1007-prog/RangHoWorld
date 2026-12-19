@@ -95,7 +95,7 @@ const myHome= new THREE.Group();myHome.position.set(18,0,5);scene.add(myHome);
 block(8.8,4.4,7.4,material(0xb8d1d8),0,2.2,0,myHome);
 const homeRoof=new THREE.Mesh(new THREE.ConeGeometry(6.4,2.8,4),material(0x34536a));homeRoof.rotation.y=Math.PI/4;homeRoof.position.y=5.8;myHome.add(homeRoof);
 block(1.15,2.4,.16,material(0x60402e),0,1.2,3.76,myHome);
-for(const wx of [-2.4,2.4]){block(1.25,1.15,.12,material(0x78b8d1),wx,2.65,3.78,myHome);block(1.4,.1,.2,chrome,wx,2.05,3.8,myHome)}
+for(const wx of [-2.4,2.4]){block(1.25,1.15,.12,material(0x78b8d1),wx,2.65,3.78,myHome);block(1.4,.1,.2,material(0x7c8b8d),wx,2.05,3.8,myHome)}
 const homeSign=document.createElement('canvas');homeSign.width=384;homeSign.height=64;const hctx=homeSign.getContext('2d');hctx.fillStyle='#173b4c';hctx.fillRect(0,0,384,64);hctx.fillStyle='#fff';hctx.font='bold 34px sans-serif';hctx.textAlign='center';hctx.fillText('NHA CUA TOI',192,44);const homeSignMesh=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(homeSign)}));homeSignMesh.position.set(0,3.55,3.83);myHome.add(homeSignMesh);
 houseColliders.push({x:18,z:5,hx:5.1,hz:4.4});
 

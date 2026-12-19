@@ -81,12 +81,39 @@ for(let x=-200;x<210;x+=15)block(7,.025,.2,cement,x,.06,0);
 function house(x,z,col=0xd8c7aa){const g=new THREE.Group();g.position.set(x,0,z);block(8,4.2,7,material(col),0,2.1,0,g);const r=new THREE.Mesh(new THREE.ConeGeometry(6,2.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=5.35;g.add(r);block(1.2,2.4,.14,material(0x76503a),0,1.2,3.56,g);for(const wx of [-2.3,2.3])block(1.2,1,.14,material(0x75b5c8),wx,2.6,3.58,g);scene.add(g)}
 for(let i=0;i<14;i++){house(-190+i*29,23,[0xe0c8a4,0xc7d8ce,0xe5d8c2][i%3]);house(-190+i*29,-26,[0xd7c6a9,0xb8d0c9,0xe4d7c0][i%3])}
 for(let i=0;i<38;i++){const x=-195+Math.random()*390,z=-185+Math.random()*360;if(Math.abs(z)<15||Math.abs(z+90)<36)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,3,6),material(0x76503a));trunk.position.set(x,1.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(2.3,7,6),material(0x347448));crown.position.set(x,4,z);scene.add(crown)}
-// Player character
+// Detailed player character: face, ears, neck, articulated arms, hands, legs and shoes
 const player=new THREE.Group();scene.add(player);player.position.set(0,0,4);
-const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.8,4,8),material(0x287b91));torso.position.y=1.5;player.add(torso);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.32,12,10),skin);head.position.y=2.45;player.add(head);
-const hair=new THREE.Mesh(new THREE.SphereGeometry(.34,10,8),dark);hair.scale.y=.55;hair.position.y=2.67;player.add(hair);
-const legs=[];for(const x of [-.2,.2]){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.62,3,6),material(0x28394b));l.position.set(x,.55,0);player.add(l);legs.push(l)}
+const shirt=material(0x287b91),pants=material(0x28394b),shoeMat=material(0x171d22),eyeWhite=material(0xf4eee4),iris=material(0x241b16),lip=material(0x713d35);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.8,5,10),shirt);torso.position.y=1.5;player.add(torso);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.22,10),skin);neck.position.y=2.12;player.add(neck);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,14),skin);head.position.y=2.48;head.scale.set(.92,1.08,.9);player.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.355,14,10),dark);hair.scale.set(1,.58,.98);hair.position.set(0,2.72,-.015);player.add(hair);
+for(const x of [-.29,.29]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.095,10,8),skin);ear.position.set(x,2.46,0);player.add(ear)}
+for(const x of [-.125,.125]){
+ const brow=new THREE.Mesh(new THREE.BoxGeometry(.105,.035,.035),dark);brow.position.set(x,2.57,.285);player.add(brow);
+ const eye=new THREE.Mesh(new THREE.SphereGeometry(.064,10,8),eyeWhite);eye.scale.set(1,.78,.45);eye.position.set(x,2.49,.296);player.add(eye);
+ const pupil=new THREE.Mesh(new THREE.SphereGeometry(.031,8,6),iris);pupil.position.set(x,2.49,.324);player.add(pupil);
+}
+const nose=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),skin);nose.scale.set(.7,.8,1);nose.position.set(0,2.405,.33);player.add(nose);
+const mouth=new THREE.Mesh(new THREE.SphereGeometry(.055,10,6),lip);mouth.scale.set(1,.22,.28);mouth.position.set(0,2.325,.305);player.add(mouth);
+const arms=[],hands=[];
+for(const x of [-.57,.57]){
+ const arm=new THREE.Group();arm.position.set(x,1.86,0);player.add(arm);
+ const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.135,.43,4,8),shirt);upper.position.y=-.27;arm.add(upper);
+ const elbow=new THREE.Mesh(new THREE.SphereGeometry(.115,8,7),skin);elbow.position.y=-.53;arm.add(elbow);
+ const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.38,4,8),skin);fore.position.y=-.75;arm.add(fore);
+ const hand=new THREE.Mesh(new THREE.SphereGeometry(.115,9,7),skin);hand.scale.set(.85,1.15,.7);hand.position.y=-1.02;arm.add(hand);
+ arms.push(arm);hands.push(hand);
+}
+const legs=[],feet=[];
+for(const x of [-.22,.22]){
+ const leg=new THREE.Group();leg.position.set(x,1.02,0);player.add(leg);
+ const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.48,4,8),pants);thigh.position.y=-.3;leg.add(thigh);
+ const knee=new THREE.Mesh(new THREE.SphereGeometry(.135,8,7),pants);knee.position.y=-.57;leg.add(knee);
+ const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.42,4,8),pants);shin.position.y=-.79;leg.add(shin);
+ const foot=new THREE.Mesh(new THREE.BoxGeometry(.25,.14,.38),shoeMat);foot.position.set(0,-1.04,.09);leg.add(foot);
+ legs.push(leg);feet.push(foot);
+}
 const bike=new THREE.Group();scene.add(bike);bike.position.set(5,0,5);block(1.3,.35,.45,material(0xd64c35),0,.75,0,bike);block(.8,.15,.48,dark,-.12,1,0,bike);
 for(const z of [-.5,.5]){const w=new THREE.Mesh(new THREE.TorusGeometry(.36,.09,8,16),dark);w.rotation.y=Math.PI/2;w.position.set(.3,.38,z);bike.add(w)}
 const npcs=[];for(let i=0;i<10;i++){const n=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,3,7),material([0xb85d43,0x456e9b,0x688a52,0x987a4d][i%4]));b.position.y=1.2;n.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(.26,9,8),skin);h.position.y=2;n.add(h);n.position.set(-130+(i%5)*58,0,i%2?18:-24);scene.add(n);npcs.push({n,base:n.position.clone(),t:i*.8})}
@@ -116,7 +143,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(timer.getDelta()
 npcs.forEach(o=>{o.t+=dt*.5;o.n.position.x=o.base.x+Math.sin(o.t)*3;o.n.position.z=o.base.z+Math.cos(o.t*.7)*2;o.n.rotation.y=Math.cos(o.t)*.5});
 let x=jx+(keys.d?1:0)-(keys.a?1:0),y=jy+(keys.s?1:0)-(keys.w?1:0),len=Math.hypot(x,y);if(len>1){x/=len;y/=len}
 const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)),right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));const move=right.multiplyScalar(x).add(forward.multiplyScalar(-y));
-if(move.lengthSq()>.001){move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;const target=riding?bike:player;target.position.addScaledVector(move,(running?7:3.8)*(riding?1.8:1)*dt);if(riding)bike.rotation.y=yaw;walk+=dt*9;legs[0].rotation.x=Math.sin(walk)*.55;legs[1].rotation.x=-Math.sin(walk)*.55}
+if(move.lengthSq()>.001){move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;const target=riding?bike:player;target.position.addScaledVector(move,(running?7:3.8)*(riding?1.8:1)*dt);if(riding)bike.rotation.y=yaw;walk+=dt*9;legs[0].rotation.x=Math.sin(walk)*.55;legs[1].rotation.x=-Math.sin(walk)*.55;arms[0].rotation.x=-Math.sin(walk)*.42;arms[1].rotation.x=Math.sin(walk)*.42}else{legs.forEach(l=>l.rotation.x*=.78);arms.forEach(a=>a.rotation.x*=.78)}
 if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
 const focus=riding?bike.position:player.position;const desired=first?focus.clone().add(new THREE.Vector3(0,2.2,0)):focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(first?2.1:1.5),focus.z);drawMap();renderer.render(scene,camera)}
 frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.2))});

@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.7.6</title>
+<title>RANGHO WORLD — Build 0.7.7</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -36,7 +36,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.7.6 · SÔNG ĐỐC</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.7.7 · SÔNG ĐỐC</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -49,10 +49,7 @@
 </div>
 <div id="rotate"><div style="display:flex;flex-direction:column;align-items:center;gap:16px">↻<div>Đang chờ màn hình ngang.<br>Trên iPhone, hãy xoay máy ngang; Safari không cho trang web tự ép xoay.</div><button id="tryLandscape" style="padding:12px 18px;border:1px solid #ffffff88;border-radius:10px;background:#1c5264;color:white;font-weight:800">THỬ CHẾ ĐỘ NGANG</button></div></div>
 <script type="module">
-const root=document.getElementById('game');
-async function requestLandscape(){try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen();}catch(e){}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){}}
-document.getElementById('tryLandscape')?.addEventListener('click',requestLandscape);
-addEventListener('pointerdown',()=>{if(matchMedia('(orientation: portrait)').matches)requestLandscape()},{once:true});
+const root=document.getElementById('game');\nasync function requestLandscape(){try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen();}catch(e){}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){}}\ndocument.getElementById('tryLandscape')?.addEventListener('click',requestLandscape);\naddEventListener('pointerdown',()=>{if(matchMedia('(orientation: portrait)').matches)requestLandscape()},{once:true});
 let THREE;
 try {
   THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
@@ -97,13 +94,13 @@ for(let x=-200;x<210;x+=15)block(7,.025,.2,cement,x,.06,0);
 const grassBladeMat=new THREE.MeshStandardMaterial({color:0x78a95a,roughness:1,side:THREE.DoubleSide});const grassBlades=new THREE.InstancedMesh(new THREE.ConeGeometry(.055,.48,3),grassBladeMat,1100);const grassDummy=new THREE.Object3D();for(let i=0;i<1100;i++){const gx=-205+Math.random()*410,gz=-205+Math.random()*410;const onRoad=Math.abs(gz+90)<35||Math.abs(gz)<10||Math.abs(gx+58)<8;grassDummy.position.set(gx,onRoad?-10:.08,gz);grassDummy.rotation.set((Math.random()-.5)*.18,Math.random()*Math.PI*2,(Math.random()-.5)*Math.PI*.18);grassDummy.scale.set(onRoad?0:.7+Math.random()*.8,onRoad?0:.65+Math.random()*.8,onRoad?0:.7+Math.random()*.8);grassDummy.updateMatrix();grassBlades.setMatrixAt(i,grassDummy.matrix)}grassBlades.instanceMatrix.needsUpdate=true;scene.add(grassBlades);const houseColliders=[];
 function house(x,z,col=0xd8c7aa){houseColliders.push({x,z,hx:4.7,hz:4.2});const g=new THREE.Group();g.position.set(x,0,z);block(8,4.2,7,material(col),0,2.1,0,g);const r=new THREE.Mesh(new THREE.ConeGeometry(6,2.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=5.35;g.add(r);block(1.2,2.4,.14,material(0x76503a),0,1.2,3.56,g);for(const wx of [-2.3,2.3])block(1.2,1,.14,material(0x75b5c8),wx,2.6,3.58,g);scene.add(g)}
 for(let i=0;i<20;i++){house(-190+i*20,23,[0xe0c8a4,0xc7d8ce,0xe5d8c2,0xd7b8a8][i%4]);house(-190+i*20,-26,[0xd7c6a9,0xb8d0c9,0xe4d7c0,0xc8b7d9][i%4])}
-const myHome= new THREE.Group();myHome.position.set(18,0,39);scene.add(myHome);
+const myHome= new THREE.Group();myHome.position.set(18,0,5);scene.add(myHome);
 block(8.8,4.4,7.4,material(0xb8d1d8),0,2.2,0,myHome);
 const homeRoof=new THREE.Mesh(new THREE.ConeGeometry(6.4,2.8,4),material(0x34536a));homeRoof.rotation.y=Math.PI/4;homeRoof.position.y=5.8;myHome.add(homeRoof);
 block(1.15,2.4,.16,material(0x60402e),0,1.2,3.76,myHome);
 for(const wx of [-2.4,2.4]){block(1.25,1.15,.12,material(0x78b8d1),wx,2.65,3.78,myHome);block(1.4,.1,.2,material(0x7c8b8d),wx,2.05,3.8,myHome)}
 const homeSign=document.createElement('canvas');homeSign.width=384;homeSign.height=64;const hctx=homeSign.getContext('2d');hctx.fillStyle='#173b4c';hctx.fillRect(0,0,384,64);hctx.fillStyle='#fff';hctx.font='bold 34px sans-serif';hctx.textAlign='center';hctx.fillText('NHA CUA TOI',192,44);const homeSignMesh=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(homeSign)}));homeSignMesh.position.set(0,3.55,3.83);myHome.add(homeSignMesh);
-houseColliders.push({x:18,z:39,hx:5.1,hz:4.4});
+houseColliders.push({x:18,z:5,hx:5.1,hz:4.4});
 // Khu cảng cá Sông Đốc: cầu gỗ, bến neo, nhà lồng cá, kho đá và tàu đánh cá
 const wood=material(0x79563a),wetWood=material(0x493f34),fishBlue=material(0x2c6578),rust=material(0x9b5635),boatMetal=material(0xb9c4c9),netMat=new THREE.MeshStandardMaterial({color:0x9aab91,roughness:1,wireframe:true});
 function placeLabel(txt,x,y,z,color='#fff1c0'){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');q.fillStyle='#10242ddd';q.fillRect(0,0,512,96);q.strokeStyle='#e7c77a';q.lineWidth=5;q.strokeRect(3,3,506,90);q.fillStyle=color;q.font='bold 43px sans-serif';q.textAlign='center';q.fillText(txt,256,63);const m=new THREE.Mesh(new THREE.PlaneGeometry(12,2.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.position.set(x,y,z);scene.add(m);return m}
@@ -126,8 +123,6 @@ for(let x=-21;x<=21;x+=3){block(2.7,.22,1.25,wood,x,.42,-1.2,harbor);block(.18,1
 for(let x of [-18,-6,6,18]){block(.5,2.4,.5,wetWood,x,1.3,-3.2,harbor);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),new THREE.MeshBasicMaterial({color:0xffd98a}));lamp.position.set(x,2.65,-3.2);harbor.add(lamp)}
 for(let k=0;k<3;k++){const pierX=-14+k*14;block(3,.3,19,wood,pierX,.25,-12,harbor);for(let z=-20;z<=-4;z+=4){block(.35,1.1,.35,wetWood,pierX-1.25,.0,z,harbor);block(.35,1.1,.35,wetWood,pierX+1.25,.0,z,harbor)}}
 fishingBoat(-14,-72,1.05,0x254f60);fishingBoat(5,-78,.88,0x9a4937);fishingBoat(22,-68,.72,0x315d4c);
-// Ben hang hoa duong bien: bai tap ket, cau tau, can cau va tau cho hang di cac tinh phia Bac
-// Ben hang hoa dang duoc tam tat de tranh loi khoi tao tren dien thoai.
 const market=new THREE.Group();market.position.set(-34,0,-43);scene.add(market);
 block(17,4.5,9,material(0xd2b98d),0,2.25,0,market);block(18,.35,10,roof,0,4.65,0,market);
 for(let x=-6;x<=6;x+=4){block(2.2,1.4,.16,material(0x5b4937),x,1.25,4.56,market);block(2.1,.12,.2,material(0x75b8c9),x,2.05,4.66,market)}

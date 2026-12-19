@@ -31,6 +31,20 @@
   @media(orientation:portrait){#rotate{display:flex}}
   @media(orientation:landscape){#rotate{display:none}}
   @media (max-height:480px){#stickBase{width:112px;height:112px;bottom:14px;left:14px}#stick{width:48px;height:48px;left:30px;top:30px}.actions{bottom:14px;right:14px;grid-template-columns:repeat(2,58px);gap:7px}.btn{width:58px;height:58px}#hint{top:8px}}
+
+  #miniMap{position:absolute;left:14px;top:62px;width:142px;height:142px;border:2px solid #ffffffa0;border-radius:14px;background:#071522cc;box-shadow:0 5px 18px #0008}
+  #miniMap canvas{width:100%;height:100%;border-radius:12px}
+  #wallet{position:absolute;left:14px;top:214px;background:#061522c9;border:1px solid #ffffff45;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.7}
+  #settingsPanel,#shopPanel{display:none;position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,430px);max-height:82vh;overflow:auto;background:#101f2bf2;color:#fff;border:1px solid #ffffff55;border-radius:18px;padding:18px;box-shadow:0 15px 55px #000b;pointer-events:auto}
+  #settingsPanel h2,#shopPanel h2{margin:0 0 12px}
+  .panelRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:14px}
+  .panelRow input{width:48%}
+  #outfitList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .outfit{background:#203545;border:1px solid #ffffff35;color:#fff;border-radius:10px;padding:10px;text-align:left;font-size:12px}
+  .outfit:disabled{opacity:.55}
+  .panelClose{float:right;border:0;background:#ffffff20;color:white;border-radius:8px;padding:7px 11px}
+  @media(max-height:480px){#miniMap{width:110px;height:110px;top:58px}#wallet{top:174px}}
+
 </style>
 </head>
 <body>
@@ -39,10 +53,12 @@
 <div id="hud">
   <div id="brand">RANGHO WORLD <span style="font-size:10px;color:#f3c16b">PROTOTYPE 0.1</span></div>
   <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
-  <div id="hint">Di chuyển bằng joystick · Kéo nền để xoay camera</div>
+  <div id="hint">Joystick để di chuyển · Kéo màn hình để xoay camera</div>
+  <div id="miniMap"><canvas id="mapCanvas" width="180" height="180"></canvas></div>
+  <div id="wallet">TIỀN: <b id="money">$5,000</b><br>MÁU: <b id="health">100</b>/100</div>
   <div id="topButtons">
     <button class="small" id="viewBtn">Góc nhìn: 3</button>
-    <button class="small" id="weatherBtn">Thời tiết</button>
+    <button class="small" id="weatherBtn">Thời tiết</button><button class="small" id="settingsBtn">Cài đặt</button>
   </div>
   <div id="controls">
     <div id="stickBase"><div id="stick"></div></div>
@@ -55,6 +71,13 @@
     <div id="toast"></div>
   </div>
 </div>
+<div id="settingsPanel"><button class="panelClose" id="closeSettings">ĐÓNG</button><h2>CÀI ĐẶT</h2>
+  <div class="panelRow"><label>Chất lượng đồ họa</label><select id="quality"><option value="0.8">Tiết kiệm</option><option value="1" selected>Cân bằng</option><option value="1.5">Cao</option></select></div>
+  <div class="panelRow"><label>Âm thanh</label><input id="volume" type="range" min="0" max="100" value="70"></div>
+  <div class="panelRow"><label>Độ nhạy camera</label><input id="sensitivity" type="range" min="2" max="12" value="6"></div>
+  <p style="font-size:11px;color:#b9c9d2">Thiết lập đồ họa điều chỉnh độ phân giải hiển thị. Bản thử nghiệm chưa có âm thanh môi trường.</p>
+</div>
+<div id="shopPanel"><button class="panelClose" id="closeShop">ĐÓNG</button><h2>TIỆM QUẦN ÁO SÔNG ĐỐC</h2><p style="font-size:12px;color:#c5d6dc">Chọn đồ để mua và mặc. Giá dùng tiền trong game.</p><div id="outfitList"></div></div>
 <div id="rotate">↻<br><br>Vui lòng xoay iPhone sang <b>màn hình ngang</b> để chơi RANGHO WORLD.</div>
 
 <script type="module">
@@ -171,13 +194,16 @@ function releaseJoy(e){if(e.pointerId===stickId){stickId=null;joyX=joyY=0;stick.
 stickBase.addEventListener('pointerup',releaseJoy);stickBase.addEventListener('pointercancel',releaseJoy);
 let dragId=null,lastX=0,lastY=0;
 renderer.domElement.addEventListener('pointerdown',e=>{dragId=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(dragId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(dragId===e.pointerId){camYaw-=(e.clientX-lastX)*.006;camPitch=Math.max(-.15,Math.min(.65,camPitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY}});
+renderer.domElement.addEventListener('pointermove',e=>{if(dragId===e.pointerId){camYaw-=(e.clientX-lastX)*(window.cameraSensitivity||.006);camPitch=Math.max(-.15,Math.min(.65,camPitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY}});
 renderer.domElement.addEventListener('pointerup',e=>{if(dragId===e.pointerId)dragId=null});
 const runBtn=document.getElementById('runBtn');runBtn.addEventListener('pointerdown',()=>{run=true;runBtn.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>runBtn.addEventListener(ev,()=>{run=false;runBtn.classList.remove('active')}));
 document.getElementById('jumpBtn').onclick=()=>{if(grounded){jumpV=7;grounded=false}};
 document.getElementById('viewBtn').onclick=()=>{firstPerson=!firstPerson;document.getElementById('viewBtn').textContent='Góc nhìn: '+(firstPerson?'1':'3')};
 document.getElementById('weatherBtn').onclick=setWeather;
-document.getElementById('interactBtn').onclick=()=>say('Chào mừng bạn đến với Sông Đốc! Bản đồ đang ở giai đoạn thử nghiệm.');
+document.getElementById('interactBtn').onclick=()=>{
+ if(player.position.distanceTo(new THREE.Vector3(35,0,-23))<17){openShop();return}
+ say('Khám phá khu phố để tìm điểm tương tác. Tiệm quần áo ở gần chợ.');
+};
 document.getElementById('vehicleBtn').onclick=()=>{
  if(!riding&&player.position.distanceTo(bike.position)<4){riding=true;player.visible=false;document.getElementById('vehicleBtn').textContent='XUỐNG XE';say('Đã lên xe máy')}
  else if(riding){riding=false;player.visible=true;player.position.copy(bike.position).add(new THREE.Vector3(2,0,0));document.getElementById('vehicleBtn').textContent='LÊN XE';say('Đã xuống xe')}
@@ -185,6 +211,112 @@ document.getElementById('vehicleBtn').onclick=()=>{
 };
 
 document.getElementById('playBtn').addEventListener('click',()=>{document.getElementById('intro').style.display='none';say('Chào mừng đến RANGHO WORLD!')});
+
+
+const npcMats=[mat(0xb85d43),mat(0x456e9b),mat(0x6b8a52),mat(0x9b7848),mat(0x785b91)];
+const npcs=[];
+for(let i=0;i<12;i++){
+ const n=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.36,.72,3,7),npcMats[i%npcMats.length]);body.position.y=1.25;n.add(body);
+ const h=new THREE.Mesh(new THREE.SphereGeometry(.27,10,8),skin);h.position.y=2.05;n.add(h);
+ n.position.set(-95+(i%6)*34,0,(i%2?17:-18)+(Math.floor(i/6)*9));
+ scene.add(n);npcs.push({mesh:n,origin:n.position.clone(),phase:i*.9,speed:.45+(i%4)*.12});
+}
+let cash=5000,health=100,ownedOutfits=[0],equippedOutfit=0;
+const outfits=[
+ ['Áo thun biển Sông Đốc',450,0x287b91],['Áo thun trắng basic',350,0xe8e8df],['Áo thun đen basic',350,0x252525],['Áo polo xanh',550,0x315f8b],['Áo sơ mi caro',650,0x9c5947],
+ ['Áo khoác denim',950,0x315b80],['Hoodie xám',850,0x777d83],['Hoodie đỏ',850,0x9c3434],['Áo jersey thể thao',700,0x3c8b63],['Áo sơ mi tropical',700,0x4e9b83],
+ ['Quần jean xanh',750,0x315b80],['Quần jean đen',750,0x252b32],['Quần jogger xám',650,0x73777b],['Quần cargo rêu',850,0x596548],['Quần short kaki',500,0xb29a72],
+ ['Quần short jean',550,0x426b91],['Quần tây đen',700,0x292c34],['Quần thể thao',600,0x3e526b],['Áo graphic street 01',650,0x9b5c35],['Áo graphic street 02',650,0x4a6d9c],
+ ['Áo graphic street 03',650,0x5c7950],['Áo khoác gió',900,0x365b65],['Áo varsity',1100,0x8d493d],['Áo sơ mi linen',700,0xc7b99c],['Áo thun oversize',600,0x8b668e],
+ ['Quần cargo đen',900,0x292d30],['Quần cargo be',900,0xb4a27d],['Quần ống rộng',850,0x55565d],['Bộ thể thao xanh',1200,0x276b83],['Bộ streetwear đêm',1500,0x3b3b48]
+];
+function renderOutfits(){
+ const list=document.getElementById('outfitList');list.innerHTML='';
+ outfits.forEach((o,i)=>{const b=document.createElement('button');b.className='outfit';
+ const owned=ownedOutfits.includes(i);b.textContent=(owned?'✓ ':'')+o[0]+' · 
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);updateTime(dt);
+ npcs.forEach(n=>{n.phase+=dt*n.speed;n.mesh.position.x=n.origin.x+Math.sin(n.phase)*3;n.mesh.position.z=n.origin.z+Math.cos(n.phase*.7)*2;n.mesh.rotation.y=Math.cos(n.phase)*.6});
+ drawMap();
+ let ix=joyX+(keys['d']?1:0)-(keys['a']?1:0),iy=joyY+(keys['s']?1:0)-(keys['w']?1:0);
+ const len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len}
+ const speed=(run||keys['shift']?8:4.2)*(riding?1.9:1);
+ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ const right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
+ const move=right.multiplyScalar(ix).add(forward.multiplyScalar(-iy));
+ if(move.lengthSq()>.001){
+  move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;
+  const target=riding?bike:player;target.position.addScaledVector(move,speed*dt);
+  if(riding)bike.rotation.y=yaw;
+  walkT+=dt*(run?13:8);legs[0].rotation.x=Math.sin(walkT)*.65;legs[1].rotation.x=-Math.sin(walkT)*.65;arms[0].rotation.x=-Math.sin(walkT)*.45;arms[1].rotation.x=Math.sin(walkT)*.45;
+ }else{legs.forEach(l=>l.rotation.x*=.8);arms.forEach(a=>a.rotation.x*=.8)}
+ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
+ if(riding){bike.position.y=0}
+ const focus=riding?bike.position:player.position;
+ let desired;
+ if(firstPerson){desired=focus.clone().add(new THREE.Vector3(0,2.35,0));}
+ else{const dist=8;desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*dist,3.2+camPitch*5,Math.cos(camYaw)*dist))}
+ camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(firstPerson?2.2:1.6),focus.z);
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+say('Bạn đang ở Sông Đốc — đến gần tiệm cạnh chợ rồi bấm TƯƠNG TÁC để xem 30 món đồ.');
+</script>
+</body>
+</html>
++o[1]+(equippedOutfit===i?' · ĐANG MẶC':'');
+ b.disabled=!owned&&cash<o[1];b.onclick=()=>{if(!owned){cash-=o[1];ownedOutfits.push(i)}equippedOutfit=i;shirt.color.setHex(o[2]);document.getElementById('money').textContent='
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);updateTime(dt);
+ let ix=joyX+(keys['d']?1:0)-(keys['a']?1:0),iy=joyY+(keys['s']?1:0)-(keys['w']?1:0);
+ const len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len}
+ const speed=(run||keys['shift']?8:4.2)*(riding?1.9:1);
+ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ const right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
+ const move=right.multiplyScalar(ix).add(forward.multiplyScalar(-iy));
+ if(move.lengthSq()>.001){
+  move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;
+  const target=riding?bike:player;target.position.addScaledVector(move,speed*dt);
+  if(riding)bike.rotation.y=yaw;
+  walkT+=dt*(run?13:8);legs[0].rotation.x=Math.sin(walkT)*.65;legs[1].rotation.x=-Math.sin(walkT)*.65;arms[0].rotation.x=-Math.sin(walkT)*.45;arms[1].rotation.x=Math.sin(walkT)*.45;
+ }else{legs.forEach(l=>l.rotation.x*=.8);arms.forEach(a=>a.rotation.x*=.8)}
+ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
+ if(riding){bike.position.y=0}
+ const focus=riding?bike.position:player.position;
+ let desired;
+ if(firstPerson){desired=focus.clone().add(new THREE.Vector3(0,2.35,0));}
+ else{const dist=8;desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*dist,3.2+camPitch*5,Math.cos(camYaw)*dist))}
+ camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(firstPerson?2.2:1.6),focus.z);
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+say('Bạn đang ở Sông Đốc — hãy thử joystick!');
+</script>
+</body>
+</html>
++cash.toLocaleString('en-US');renderOutfits();say('Đã cập nhật trang phục')};list.appendChild(b)});
+}
+function openShop(){document.getElementById('shopPanel').style.display='block';renderOutfits()}
+document.getElementById('closeShop').onclick=()=>document.getElementById('shopPanel').style.display='none';
+document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsPanel').style.display='block';
+document.getElementById('closeSettings').onclick=()=>document.getElementById('settingsPanel').style.display='none';
+document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),1.7));renderer.setSize(innerWidth,innerHeight);say('Đã đổi chất lượng hiển thị')};
+document.getElementById('sensitivity').oninput=e=>{window.cameraSensitivity=Number(e.target.value)/1000};
+window.cameraSensitivity=.006;
+const mapCtx=document.getElementById('mapCanvas').getContext('2d');
+function drawMap(){
+ const c=mapCtx;c.clearRect(0,0,180,180);c.fillStyle='#163b43';c.fillRect(0,0,180,180);
+ c.fillStyle='#276e83';c.fillRect(0,0,180,28);
+ c.fillStyle='#555d5d';c.fillRect(0,78,180,18);c.fillRect(66,28,12,152);
+ c.strokeStyle='#b4b9aa';c.lineWidth=2;c.strokeRect(8,8,164,164);
+ c.fillStyle='#e9c17a';c.fillRect(105,60,8,8);c.fillRect(125,112,8,8);
+ const px=90+player.position.x*.32,pz=90+player.position.z*.32;
+ c.save();c.translate(Math.max(5,Math.min(175,px)),Math.max(5,Math.min(175,pz)));c.rotate(-yaw);
+ c.fillStyle='#fff';c.beginPath();c.moveTo(0,-8);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.closePath();c.fill();c.restore();
+}
 
 const clock=new THREE.Clock();
 function animate(){

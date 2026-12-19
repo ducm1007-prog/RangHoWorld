@@ -26,6 +26,7 @@
 </head>
 <body>
 <div id="game"></div>
+<div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
  <div id="brand">RANGHO WORLD · BUILD 0.4</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
@@ -40,12 +41,33 @@
 </div>
 <div id="rotate">↻<br><br>Hãy xoay điện thoại sang ngang để chơi.</div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const root=document.getElementById('game');
+let THREE;
+try {
+  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+} catch (firstError) {
+  try {
+    THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+  } catch (secondError) {
+    const panel=document.getElementById('bootError');
+    document.getElementById('bootErrorText').textContent='Không tải được thư viện 3D. Hãy kiểm tra kết nối Internet rồi bấm TẢI LẠI GAME.';
+    panel.style.display='flex';
+    throw secondError;
+  }
+}
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fc5dc);scene.fog=new THREE.Fog(0x8fc5dc,80,260);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,600);
-const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+let renderer;
+try {
+  renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+} catch (webglError) {
+  const panel=document.getElementById('bootError');
+  document.getElementById('bootErrorText').textContent='Thiết bị hoặc trình duyệt không khởi tạo được đồ họa WebGL. Hãy mở bằng Safari mới nhất và bật tăng tốc phần cứng.';
+  panel.style.display='flex';
+  throw webglError;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const p=document.getElementById('bootError');document.getElementById('bootErrorText').textContent='Đồ họa bị ngắt do thiết bị thiếu tài nguyên. Hãy tải lại trang.';p.style.display='flex';});
 scene.add(new THREE.HemisphereLight(0xd8efff,0x52613e,2));
 const sun=new THREE.DirectionalLight(0xffe3bb,2);sun.position.set(-35,65,25);scene.add(sun);
 const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.92});
@@ -85,7 +107,7 @@ document.getElementById('ride').onclick=()=>{if(!riding&&player.position.distanc
 document.getElementById('interact').onclick=()=>say('Các cửa hàng và nhiệm vụ sẽ được bổ sung trong bản cập nhật tiếp theo.');
 document.getElementById('weatherBtn').onclick=()=>{weather=(weather+1)%3;document.getElementById('weather').textContent=['NẮNG','MÂY','MƯA'][weather];scene.fog.color.setHex([0x8fc5dc,0x8799a0,0x71828e][weather]);scene.background.copy(scene.fog.color);say('Thời tiết đã thay đổi')};
 document.getElementById('settings').onclick=()=>document.getElementById('panel').style.display='block';document.getElementById('close').onclick=()=>document.getElementById('panel').style.display='none';
-document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),1.7));renderer.setSize(innerWidth,innerHeight)};
+document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),1.35));renderer.setSize(innerWidth,innerHeight)};
 document.getElementById('sensitivity').oninput=e=>window.sens=Number(e.target.value)/1000;window.sens=.006;
 const map=document.getElementById('map'),ctx=map.getContext('2d');
 function drawMap(){ctx.fillStyle='#16434a';ctx.fillRect(0,0,180,180);ctx.fillStyle='#287f99';ctx.fillRect(0,0,180,26);ctx.fillStyle='#50585a';ctx.fillRect(0,80,180,17);ctx.fillRect(66,25,12,155);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(90+player.position.x*.3,90+player.position.z*.3,5,0,Math.PI*2);ctx.fill()}
@@ -97,7 +119,7 @@ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)),right=new
 if(move.lengthSq()>.001){move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;const target=riding?bike:player;target.position.addScaledVector(move,(running?7:3.8)*(riding?1.8:1)*dt);if(riding)bike.rotation.y=yaw;walk+=dt*9;legs[0].rotation.x=Math.sin(walk)*.55;legs[1].rotation.x=-Math.sin(walk)*.55}
 if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
 const focus=riding?bike.position:player.position;const desired=first?focus.clone().add(new THREE.Vector3(0,2.2,0)):focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(first?2.1:1.5),focus.z);drawMap();renderer.render(scene,camera)}
-frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))});
+frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.2))});
 say('Đã vào thế giới Sông Đốc. Dùng joystick để di chuyển.');
 </script>
 </body>

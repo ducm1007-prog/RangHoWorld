@@ -99,7 +99,7 @@ for(const wx of [-2.4,2.4]){block(1.25,1.15,.12,material(0x78b8d1),wx,2.65,3.78,
 const homeSign=document.createElement('canvas');homeSign.width=384;homeSign.height=64;const hctx=homeSign.getContext('2d');hctx.fillStyle='#173b4c';hctx.fillRect(0,0,384,64);hctx.fillStyle='#fff';hctx.font='bold 34px sans-serif';hctx.textAlign='center';hctx.fillText('NHA CUA TOI',192,44);const homeSignMesh=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(homeSign)}));homeSignMesh.position.set(0,3.55,3.83);myHome.add(homeSignMesh);
 houseColliders.push({x:18,z:5,hx:5.1,hz:4.4});
 // Khu cảng cá Sông Đốc: cầu gỗ, bến neo, nhà lồng cá, kho đá và tàu đánh cá
-const wood=material(0x79563a),wetWood=material(0x493f34),fishBlue=material(0x2c6578),rust=material(0x9b5635),netMat=new THREE.MeshStandardMaterial({color:0x9aab91,roughness:1,wireframe:true});
+const wood=material(0x79563a),wetWood=material(0x493f34),fishBlue=material(0x2c6578),rust=material(0x9b5635),boatMetal=material(0xb9c4c9),netMat=new THREE.MeshStandardMaterial({color:0x9aab91,roughness:1,wireframe:true});
 function placeLabel(txt,x,y,z,color='#fff1c0'){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');q.fillStyle='#10242ddd';q.fillRect(0,0,512,96);q.strokeStyle='#e7c77a';q.lineWidth=5;q.strokeRect(3,3,506,90);q.fillStyle=color;q.font='bold 43px sans-serif';q.textAlign='center';q.fillText(txt,256,63);const m=new THREE.Mesh(new THREE.PlaneGeometry(12,2.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.position.set(x,y,z);scene.add(m);return m}
 function fishingBoat(x,z,scale=1,paint=0x315c69){
  const g=new THREE.Group();g.position.set(x,.15,z);g.scale.setScalar(scale);scene.add(g);
@@ -107,7 +107,7 @@ function fishingBoat(x,z,scale=1,paint=0x315c69){
  block(3.5,.18,1.55,wood,0,.72,0,g);
  block(1.5,1.15,1.25,material(0xe0d5b6),-.8,1.25,-.05,g);
  block(1.58,.12,1.34,roof,-.8,1.88,-.05,g);
- for(let w=-1;w<=1;w+=2){block(.12,.55,.12,chrome,w*1.7,1.05,0,g)}
+ for(let w=-1;w<=1;w+=2){block(.12,.55,.12,boatMetal,w*1.7,1.05,0,g)}
  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,3.7,7),wood);mast.position.set(.9,2.3,0);g.add(mast);
  const boom=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.6,6),wood);boom.rotation.z=Math.PI/2;boom.position.set(.9,3.4,0);g.add(boom);
  for(let k=0;k<3;k++){const crate=block(.48,.38,.42,material([0x9a6c42,0x5e7780,0xb18a53][k]),.2+k*.55,.98,.35,g);crate.rotation.y=k*.4}

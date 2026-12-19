@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10232b">
-<title>RANGHO WORLD — Build 0.5.2</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
+<title>RANGHO WORLD — Build 0.5.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
 #brand,#status,#wallet,#hint{position:absolute;background:#071923c9;border:1px solid #ffffff55;border-radius:10px;padding:8px 11px;font-size:12px}
-#brand{top:10px;left:10px;font-weight:900;letter-spacing:1px}#status{top:10px;right:10px;text-align:right}#wallet{top:55px;left:10px;line-height:1.7}#hint{top:10px;left:50%;transform:translateX(-50%)}
-#stickBase{position:absolute;left:20px;bottom:20px;width:130px;height:130px;border:2px solid #ffffff90;border-radius:50%;background:#ffffff20;pointer-events:auto;touch-action:none}
+#brand{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));font-weight:900;letter-spacing:1px}#status{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));text-align:right}#wallet{top:calc(55px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));line-height:1.7}#hint{top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+#stickBase{position:absolute;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));width:130px;height:130px;border:2px solid #ffffff90;border-radius:50%;background:#ffffff20;pointer-events:auto;touch-action:none}
 #stick{position:absolute;left:36px;top:36px;width:54px;height:54px;border-radius:50%;background:#ffffffc9;border:2px solid white}
-.actions{position:absolute;right:16px;bottom:18px;display:grid;grid-template-columns:repeat(2,62px);gap:9px;pointer-events:auto}
+.actions{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,62px);gap:9px;pointer-events:auto}
 .btn,.small{color:white;background:#071923d9;border:1px solid #ffffffa0;font-weight:700;touch-action:manipulation}
 .btn{width:62px;height:62px;border-radius:50%;font-size:11px}.small{padding:8px 10px;border-radius:9px;font-size:12px}
-#top{position:absolute;right:10px;top:58px;display:flex;gap:7px;pointer-events:auto}
-#map{position:absolute;left:10px;top:104px;width:116px;height:116px;border:2px solid #fff;border-radius:12px;background:#123b45;pointer-events:none}
+#top{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(58px + env(safe-area-inset-top));display:flex;gap:7px;pointer-events:auto}
+#map{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(104px + env(safe-area-inset-top));width:116px;height:116px;border:2px solid #fff;border-radius:12px;background:#123b45;pointer-events:none}
 #toast{position:absolute;left:50%;bottom:165px;transform:translateX(-50%);background:#071923e8;padding:8px 12px;border-radius:9px;opacity:0;transition:opacity .2s;white-space:nowrap;font-size:12px}
 #panel{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90vw,360px);max-height:75vh;overflow:auto;background:#102632f5;border:1px solid #ffffff66;border-radius:15px;padding:16px;pointer-events:auto}
 #panel button{margin:4px;padding:9px;border-radius:8px;background:#244555;color:white;border:1px solid #ffffff55}
@@ -28,7 +32,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.5.2</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.5.3</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>

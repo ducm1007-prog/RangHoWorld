@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.7.5</title>
+<title>RANGHO WORLD — Build 0.7.6</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -36,7 +36,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.7.5 · SÔNG ĐỐC</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.7.6 · SÔNG ĐỐC</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -49,7 +49,10 @@
 </div>
 <div id="rotate"><div style="display:flex;flex-direction:column;align-items:center;gap:16px">↻<div>Đang chờ màn hình ngang.<br>Trên iPhone, hãy xoay máy ngang; Safari không cho trang web tự ép xoay.</div><button id="tryLandscape" style="padding:12px 18px;border:1px solid #ffffff88;border-radius:10px;background:#1c5264;color:white;font-weight:800">THỬ CHẾ ĐỘ NGANG</button></div></div>
 <script type="module">
-const root=document.getElementById('game');\nasync function requestLandscape(){try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen();}catch(e){}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){}}\ndocument.getElementById('tryLandscape')?.addEventListener('click',requestLandscape);\naddEventListener('pointerdown',()=>{if(matchMedia('(orientation: portrait)').matches)requestLandscape()},{once:true});
+const root=document.getElementById('game');
+async function requestLandscape(){try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen();}catch(e){}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){}}
+document.getElementById('tryLandscape')?.addEventListener('click',requestLandscape);
+addEventListener('pointerdown',()=>{if(matchMedia('(orientation: portrait)').matches)requestLandscape()},{once:true});
 let THREE;
 try {
   THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');

@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.5.6</title>
+<title>RANGHO WORLD — Build 0.5.7</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -33,7 +33,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.5.6</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.5.7</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -155,6 +155,15 @@ function makeBicycle(x,z){const g=new THREE.Group();g.position.set(x,0,z);const 
  for(const wz of [-.68,.68]){const w=new THREE.Mesh(new THREE.TorusGeometry(.34,.035,8,20),rub);w.rotation.y=Math.PI/2;w.position.set(0,.36,wz);g.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.12,8),chrome);hub.rotation.z=Math.PI/2;hub.position.set(0,.36,wz);g.add(hub)}
  block(.045,.05,1.12,frame,0,.63,0,g);block(.045,.48,.06,frame,0,.75,-.36,g);block(.045,.48,.06,frame,0,.75,.36,g);block(.42,.055,.06,bikeBlack,0,1.02,-.45,g);block(.48,.06,.08,bikeBlack,0,.83,.45,g);scene.add(g);displayVehicles.push(g);return g}
 makeBicycle(21,2);
+// NPC chạy xe máy tuần tra/đi lại trên đường, có người ngồi điều khiển
+const trafficNPCs=[];
+for(let i=0;i<2;i++){
+ const scooter=makeScooter(i===0?-115:115,-5,i===0?0xc83225:0x1766bd,i===0?'vision':'sh');
+ const driver=makeNPC(20+i);scene.remove(driver);scooter.add(driver);
+ driver.position.set(0,.28,.12);driver.scale.set(.72,.72,.72);driver.rotation.y=Math.PI/2;
+ driver.userData.walkLegs.forEach(l=>l.rotation.x=1.05);driver.userData.walkArms.forEach(a=>{a.rotation.x=.95;a.rotation.z=0});
+ trafficNPCs.push({scooter,driver,dir:i===0?1:-1,speed:8+i});
+}
 
 function isBlocked(x,z,r=.62){return houseColliders.some(c=>Math.abs(x-c.x)<c.hx+r&&Math.abs(z-c.z)<c.hz+r)}
 function makeNPC(i){
@@ -213,6 +222,7 @@ function drawMap(){ctx.fillStyle='#16434a';ctx.fillRect(0,0,180,180);ctx.fillSty
 const timer=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);const dt=Math.min(timer.getDelta(),.04);clock=(clock+dt*2)%1440;document.getElementById('clock').textContent=String(Math.floor(clock/60)).padStart(2,'0')+':'+String(Math.floor(clock%60)).padStart(2,'0');
 clouds.forEach((c,i)=>{c.position.x+=dt*(1.1+(i%3)*.18);if(c.position.x>225)c.position.x=-225});
+trafficNPCs.forEach(v=>{v.scooter.position.x+=v.dir*v.speed*dt;if(v.scooter.position.x>125)v.scooter.position.x=-125;if(v.scooter.position.x< -125)v.scooter.position.x=125;v.scooter.rotation.y=v.dir===1?-Math.PI/2:Math.PI/2;});
 npcs.forEach(o=>{o.t+=dt*.5;const nx=o.base.x+Math.sin(o.t)*3,nz=o.base.z+Math.sin(o.t*.7)*1.2;if(!isBlocked(nx,nz,.48)){o.n.position.set(nx,0,nz);o.last.set(nx,0,nz)}else{o.n.position.copy(o.last)}o.n.rotation.y=Math.atan2(Math.cos(o.t)*3,Math.cos(o.t*.7)*.84);const stride=Math.sin(o.t*5)*.42;o.n.userData.walkLegs.forEach((l,k)=>l.rotation.x=stride*(k===0?1:-1));o.n.userData.walkArms.forEach(a=>a.rotation.x=-stride*.65*(a.userData.side))});
 let x=jx+(keys.d?1:0)-(keys.a?1:0),y=jy+(keys.s?1:0)-(keys.w?1:0),len=Math.hypot(x,y);if(len>1){x/=len;y/=len}
 const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)),right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));const move=right.multiplyScalar(x).add(forward.multiplyScalar(-y));

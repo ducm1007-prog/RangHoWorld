@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.7.1</title>
+<title>RANGHO WORLD — Build 0.7.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -36,7 +36,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.7.1 · SÔNG ĐỐC</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.7.2 · SÔNG ĐỐC</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -249,7 +249,7 @@ block(.22,2.4,.22,material(0x76503a),-2.05,1.2,3.56,shop);block(.22,2.4,.22,mate
 block(3.7,.42,.2,material(0xffdf75),0,3.35,3.7,shop);
 const sign=document.createElement('canvas');sign.width=512;sign.height=96;const sg=sign.getContext('2d');sg.fillStyle='#ffe17a';sg.fillRect(0,0,512,96);sg.fillStyle='#173b2b';sg.font='bold 52px sans-serif';sg.textAlign='center';sg.fillText('TẠP HOÁ SÔNG ĐỐC',256,65);
 const signTex=new THREE.CanvasTexture(sign);const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(7,.9),new THREE.MeshBasicMaterial({map:signTex}));signMesh.position.set(0,3.35,3.83);shop.add(signMesh);
-for(let row=0;row<2;row++){block(5,.12,.65,chrome,-.5,.9+row*.9,2.65,shop);for(let j=0;j<9;j++){const packet=block(.32,.48,.18,material([0xe94c31,0xf2c83d,0x42a5d4,0x5aa45b][j%4]),-2.55+j*.52,1.2+row*.9,2.55,shop);packet.rotation.z=(j%3-1)*.08}}
+for(let row=0;row<2;row++){block(5,.12,.65,boatMetal,-.5,.9+row*.9,2.65,shop);for(let j=0;j<9;j++){const packet=block(.32,.48,.18,material([0xe94c31,0xf2c83d,0x42a5d4,0x5aa45b][j%4]),-2.55+j*.52,1.2+row*.9,2.55,shop);packet.rotation.z=(j%3-1)*.08}}
 scene.add(shop);
 const shopkeeper=makeNPC(31);shopkeeper.position.set(0,0,-17.0);shopkeeper.rotation.y=Math.PI;scene.add(shopkeeper);
 const shopCustomer=makeNPC(32);shopCustomer.position.set(-1.35,0,-17.4);shopCustomer.rotation.y=.5;scene.add(shopCustomer);

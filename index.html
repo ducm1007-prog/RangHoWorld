@@ -33,7 +33,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.5.9</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.6.0</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -61,7 +61,7 @@ try {
   }
 }
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fc5dc);scene.fog=new THREE.Fog(0x8fc5dc,80,260);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,600);
+const camera=new THREE.PerspectiveCamera(78,innerWidth/innerHeight,.08,900);
 let renderer;
 try {
   renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
@@ -232,7 +232,7 @@ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){pl
  player.position.copy(bike.position).add(riderOffset);player.rotation.y=bike.rotation.y;
  legs[0].rotation.x=1.0;legs[1].rotation.x=1.0;arms[0].rotation.x=.82;arms[1].rotation.x=.82;
 }
-if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}updateEngineSound();if(frameNo%420===0)npcTalk();const focus=riding?bike.position:player.position;const desired=first?focus.clone().add(new THREE.Vector3(0,2.2,0)):focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(first?2.1:1.5),focus.z);if(frameNo++%8===0)drawMap();const now=performance.now();if(now-lastRender>30){renderer.render(scene,camera);lastRender=now}}
+if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}updateEngineSound();if(frameNo%420===0)npcTalk();const focus=riding?bike.position:player.position;let desired;if(first){desired=focus.clone().add(new THREE.Vector3(0,1.68,0));const lookDir=new THREE.Vector3(-Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch),-Math.cos(camYaw)*Math.cos(camPitch));camera.position.copy(desired);camera.lookAt(desired.clone().add(lookDir.multiplyScalar(40)))}else{desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+1.5,focus.z)}if(frameNo++%8===0)drawMap();const now=performance.now();if(now-lastRender>30){renderer.render(scene,camera);lastRender=now}}
 frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?.85:1.1))});
 say('Đã vào thế giới Sông Đốc. Dùng joystick để di chuyển.');
 </script>

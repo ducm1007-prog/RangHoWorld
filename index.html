@@ -231,6 +231,124 @@ const outfits=[
  ['Áo graphic street 03',650,0x5c7950],['Áo khoác gió',900,0x365b65],['Áo varsity',1100,0x8d493d],['Áo sơ mi linen',700,0xc7b99c],['Áo thun oversize',600,0x8b668e],
  ['Quần cargo đen',900,0x292d30],['Quần cargo be',900,0xb4a27d],['Quần ống rộng',850,0x55565d],['Bộ thể thao xanh',1200,0x276b83],['Bộ streetwear đêm',1500,0x3b3b48]
 ];
+try{const saved=JSON.parse(localStorage.getItem('ranghoSave')||'null');if(saved){cash=Number(saved.cash)||cash;ownedOutfits=Array.isArray(saved.ownedOutfits)?saved.ownedOutfits:[0];equippedOutfit=Number(saved.equippedOutfit)||0;const chosen=outfits[equippedOutfit];if(chosen){if(chosen[0].startsWith('Quần'))pants.color.setHex(chosen[2]);else shirt.color.setHex(chosen[2])}document.getElementById('money').textContent='
+ const list=document.getElementById('outfitList');list.innerHTML='';
+ outfits.forEach((o,i)=>{const b=document.createElement('button');b.className='outfit';
+ const owned=ownedOutfits.includes(i);b.textContent=(owned?'✓ ':'')+o[0]+' · 
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);updateTime(dt);
+ npcs.forEach(n=>{n.phase+=dt*n.speed;n.mesh.position.x=n.origin.x+Math.sin(n.phase)*3;n.mesh.position.z=n.origin.z+Math.cos(n.phase*.7)*2;n.mesh.rotation.y=Math.cos(n.phase)*.6});
+ drawMap();
+ let ix=joyX+(keys['d']?1:0)-(keys['a']?1:0),iy=joyY+(keys['s']?1:0)-(keys['w']?1:0);
+ const len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len}
+ const speed=(run||keys['shift']?8:4.2)*(riding?1.9:1);
+ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ const right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
+ const move=right.multiplyScalar(ix).add(forward.multiplyScalar(-iy));
+ if(move.lengthSq()>.001){
+  move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;
+  const target=riding?bike:player;target.position.addScaledVector(move,speed*dt);
+  if(riding)bike.rotation.y=yaw;
+  walkT+=dt*(run?13:8);legs[0].rotation.x=Math.sin(walkT)*.65;legs[1].rotation.x=-Math.sin(walkT)*.65;arms[0].rotation.x=-Math.sin(walkT)*.45;arms[1].rotation.x=Math.sin(walkT)*.45;
+ }else{legs.forEach(l=>l.rotation.x*=.8);arms.forEach(a=>a.rotation.x*=.8)}
+ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
+ if(riding){bike.position.y=0}
+ const focus=riding?bike.position:player.position;
+ let desired;
+ if(firstPerson){desired=focus.clone().add(new THREE.Vector3(0,2.35,0));}
+ else{const dist=8;desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*dist,3.2+camPitch*5,Math.cos(camYaw)*dist))}
+ camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(firstPerson?2.2:1.6),focus.z);
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+say('Bạn đang ở Sông Đốc — đến gần tiệm cạnh chợ rồi bấm TƯƠNG TÁC để xem 30 món đồ.');
+</script>
+</body>
+</html>
++o[1]+(equippedOutfit===i?' · ĐANG MẶC':'');
+ b.disabled=!owned&&cash<o[1];b.onclick=()=>{if(!owned){cash-=o[1];ownedOutfits.push(i)}equippedOutfit=i;shirt.color.setHex(o[2]);document.getElementById('money').textContent='
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);updateTime(dt);
+ let ix=joyX+(keys['d']?1:0)-(keys['a']?1:0),iy=joyY+(keys['s']?1:0)-(keys['w']?1:0);
+ const len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len}
+ const speed=(run||keys['shift']?8:4.2)*(riding?1.9:1);
+ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ const right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
+ const move=right.multiplyScalar(ix).add(forward.multiplyScalar(-iy));
+ if(move.lengthSq()>.001){
+  move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;
+  const target=riding?bike:player;target.position.addScaledVector(move,speed*dt);
+  if(riding)bike.rotation.y=yaw;
+  walkT+=dt*(run?13:8);legs[0].rotation.x=Math.sin(walkT)*.65;legs[1].rotation.x=-Math.sin(walkT)*.65;arms[0].rotation.x=-Math.sin(walkT)*.45;arms[1].rotation.x=Math.sin(walkT)*.45;
+ }else{legs.forEach(l=>l.rotation.x*=.8);arms.forEach(a=>a.rotation.x*=.8)}
+ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
+ if(riding){bike.position.y=0}
+ const focus=riding?bike.position:player.position;
+ let desired;
+ if(firstPerson){desired=focus.clone().add(new THREE.Vector3(0,2.35,0));}
+ else{const dist=8;desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*dist,3.2+camPitch*5,Math.cos(camYaw)*dist))}
+ camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(firstPerson?2.2:1.6),focus.z);
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+say('Bạn đang ở Sông Đốc — hãy thử joystick!');
+</script>
+</body>
+</html>
++cash.toLocaleString('en-US');renderOutfits();say('Đã cập nhật trang phục')};list.appendChild(b)});
+}
+function openShop(){document.getElementById('shopPanel').style.display='block';renderOutfits()}
+document.getElementById('closeShop').onclick=()=>document.getElementById('shopPanel').style.display='none';
+document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsPanel').style.display='block';
+document.getElementById('closeSettings').onclick=()=>document.getElementById('settingsPanel').style.display='none';
+document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),1.7));renderer.setSize(innerWidth,innerHeight);say('Đã đổi chất lượng hiển thị')};
+document.getElementById('sensitivity').oninput=e=>{window.cameraSensitivity=Number(e.target.value)/1000};
+window.cameraSensitivity=.006;
+const mapCtx=document.getElementById('mapCanvas').getContext('2d');
+function drawMap(){
+ const c=mapCtx;c.clearRect(0,0,180,180);c.fillStyle='#163b43';c.fillRect(0,0,180,180);
+ c.fillStyle='#276e83';c.fillRect(0,0,180,28);
+ c.fillStyle='#555d5d';c.fillRect(0,78,180,18);c.fillRect(66,28,12,152);
+ c.strokeStyle='#b4b9aa';c.lineWidth=2;c.strokeRect(8,8,164,164);
+ c.fillStyle='#e9c17a';c.fillRect(105,60,8,8);c.fillRect(125,112,8,8);
+ const px=90+player.position.x*.32,pz=90+player.position.z*.32;
+ c.save();c.translate(Math.max(5,Math.min(175,px)),Math.max(5,Math.min(175,pz)));c.rotate(-yaw);
+ c.fillStyle='#fff';c.beginPath();c.moveTo(0,-8);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.closePath();c.fill();c.restore();
+}
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);updateTime(dt);
+ let ix=joyX+(keys['d']?1:0)-(keys['a']?1:0),iy=joyY+(keys['s']?1:0)-(keys['w']?1:0);
+ const len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len}
+ const speed=(run||keys['shift']?8:4.2)*(riding?1.9:1);
+ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ const right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
+ const move=right.multiplyScalar(ix).add(forward.multiplyScalar(-iy));
+ if(move.lengthSq()>.001){
+  move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;
+  const target=riding?bike:player;target.position.addScaledVector(move,speed*dt);
+  if(riding)bike.rotation.y=yaw;
+  walkT+=dt*(run?13:8);legs[0].rotation.x=Math.sin(walkT)*.65;legs[1].rotation.x=-Math.sin(walkT)*.65;arms[0].rotation.x=-Math.sin(walkT)*.45;arms[1].rotation.x=Math.sin(walkT)*.45;
+ }else{legs.forEach(l=>l.rotation.x*=.8);arms.forEach(a=>a.rotation.x*=.8)}
+ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
+ if(riding){bike.position.y=0}
+ const focus=riding?bike.position:player.position;
+ let desired;
+ if(firstPerson){desired=focus.clone().add(new THREE.Vector3(0,2.35,0));}
+ else{const dist=8;desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*dist,3.2+camPitch*5,Math.cos(camYaw)*dist))}
+ camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(firstPerson?2.2:1.6),focus.z);
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+say('Bạn đang ở Sông Đốc — hãy thử joystick!');
+</script>
+</body>
+</html>
++cash.toLocaleString('en-US')}}catch(e){}
 function renderOutfits(){
  const list=document.getElementById('outfitList');list.innerHTML='';
  outfits.forEach((o,i)=>{const b=document.createElement('button');b.className='outfit';

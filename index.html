@@ -71,7 +71,7 @@ try {
   panel.style.display='flex';
   throw webglError;
 }
-const mobileDevice=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const basePixelRatio=Math.min(devicePixelRatio,mobileDevice?.85:1.1);renderer.setPixelRatio(basePixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;root.appendChild(renderer.domElement);
+const mobileDevice=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const basePixelRatio=Math.min(devicePixelRatio,mobileDevice?1.05:1.35);renderer.setPixelRatio(basePixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;root.appendChild(renderer.domElement);
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const p=document.getElementById('bootError');document.getElementById('bootErrorText').textContent='Đồ họa bị ngắt do thiết bị thiếu tài nguyên. Hãy tải lại trang.';p.style.display='flex';});
 scene.add(new THREE.HemisphereLight(0xd8efff,0x52613e,2));
 const sun=new THREE.DirectionalLight(0xffe3bb,2);sun.position.set(-35,65,25);scene.add(sun);
@@ -256,7 +256,7 @@ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){pl
  legs[0].rotation.x=1.0;legs[1].rotation.x=1.0;arms[0].rotation.x=.82;arms[1].rotation.x=.82;
 }
 if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}updateEngineSound();if(frameNo%420===0)npcTalk();const focus=riding?bike.position:player.position;let desired;if(first){desired=focus.clone().add(new THREE.Vector3(0,1.68,0));const lookDir=new THREE.Vector3(-Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch),-Math.cos(camYaw)*Math.cos(camPitch));camera.position.copy(desired);camera.lookAt(desired.clone().add(lookDir.multiplyScalar(40)))}else{desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+1.5,focus.z)}if(frameNo++%8===0)drawMap();const now=performance.now();if(now-lastRender>12.5){renderer.render(scene,camera);lastRender=now}}
-frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?.85:1.1))});
+frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?1.05:1.35))});
 say('Đã vào thế giới Sông Đốc. Dùng joystick để di chuyển.');
 </script>
 </body>

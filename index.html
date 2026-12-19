@@ -33,7 +33,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.6.0</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.6.1</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -91,6 +91,14 @@ for(let x=-200;x<210;x+=15)block(7,.025,.2,cement,x,.06,0);
 const grassBladeMat=new THREE.MeshStandardMaterial({color:0x78a95a,roughness:1,side:THREE.DoubleSide});const grassBlades=new THREE.InstancedMesh(new THREE.ConeGeometry(.055,.48,3),grassBladeMat,1100);const grassDummy=new THREE.Object3D();for(let i=0;i<1100;i++){const gx=-205+Math.random()*410,gz=-205+Math.random()*410;const onRoad=Math.abs(gz+90)<35||Math.abs(gz)<10||Math.abs(gx+58)<8;grassDummy.position.set(gx,onRoad?-10:.08,gz);grassDummy.rotation.set((Math.random()-.5)*.18,Math.random()*Math.PI*2,(Math.random()-.5)*Math.PI*.18);grassDummy.scale.set(onRoad?0:.7+Math.random()*.8,onRoad?0:.65+Math.random()*.8,onRoad?0:.7+Math.random()*.8);grassDummy.updateMatrix();grassBlades.setMatrixAt(i,grassDummy.matrix)}grassBlades.instanceMatrix.needsUpdate=true;scene.add(grassBlades);const houseColliders=[];
 function house(x,z,col=0xd8c7aa){houseColliders.push({x,z,hx:4.7,hz:4.2});const g=new THREE.Group();g.position.set(x,0,z);block(8,4.2,7,material(col),0,2.1,0,g);const r=new THREE.Mesh(new THREE.ConeGeometry(6,2.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=5.35;g.add(r);block(1.2,2.4,.14,material(0x76503a),0,1.2,3.56,g);for(const wx of [-2.3,2.3])block(1.2,1,.14,material(0x75b5c8),wx,2.6,3.58,g);scene.add(g)}
 for(let i=0;i<20;i++){house(-190+i*20,23,[0xe0c8a4,0xc7d8ce,0xe5d8c2,0xd7b8a8][i%4]);house(-190+i*20,-26,[0xd7c6a9,0xb8d0c9,0xe4d7c0,0xc8b7d9][i%4])}
+const myHome= new THREE.Group();myHome.position.set(18,0,5);scene.add(myHome);
+block(8.8,4.4,7.4,material(0xb8d1d8),0,2.2,0,myHome);
+const homeRoof=new THREE.Mesh(new THREE.ConeGeometry(6.4,2.8,4),material(0x34536a));homeRoof.rotation.y=Math.PI/4;homeRoof.position.y=5.8;myHome.add(homeRoof);
+block(1.15,2.4,.16,material(0x60402e),0,1.2,3.76,myHome);
+for(const wx of [-2.4,2.4]){block(1.25,1.15,.12,material(0x78b8d1),wx,2.65,3.78,myHome);block(1.4,.1,.2,chrome,wx,2.05,3.8,myHome)}
+const homeSign=document.createElement('canvas');homeSign.width=384;homeSign.height=64;const hctx=homeSign.getContext('2d');hctx.fillStyle='#173b4c';hctx.fillRect(0,0,384,64);hctx.fillStyle='#fff';hctx.font='bold 34px sans-serif';hctx.textAlign='center';hctx.fillText('NHA CUA TOI',192,44);const homeSignMesh=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(homeSign)}));homeSignMesh.position.set(0,3.55,3.83);myHome.add(homeSignMesh);
+houseColliders.push({x:18,z:5,hx:5.1,hz:4.4});
+
 const treeTrunkMat=material(0x76503a),treeCrownMat=material(0x347448);for(let i=0;i<24;i++){const x=-195+Math.random()*390,z=-185+Math.random()*360;if(Math.abs(z)<15||Math.abs(z+90)<36)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,3,5),treeTrunkMat);trunk.position.set(x,1.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(2.3,6,5),treeCrownMat);crown.position.set(x,4,z);scene.add(crown)}
 // Detailed player character: face, ears, neck, articulated arms, hands, legs and shoes
 const player=new THREE.Group();scene.add(player);player.position.set(0,0,4);
@@ -179,9 +187,9 @@ function makeNPC(i){
  for(const x of [-.105,.105]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.027,7,6),eyeWhite);eye.position.set(x,2.04,.225);n.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.014,6,5),iris);pupil.position.set(x,2.04,.248);n.add(pupil)}
  const nose=new THREE.Mesh(new THREE.SphereGeometry(.035,7,6),skin);nose.position.set(0,1.98,.24);n.add(nose);
  const mouth=new THREE.Mesh(new THREE.BoxGeometry(.075,.018,.018),lip);mouth.position.set(0,1.91,.23);n.add(mouth);
- for(const x of [-.43,.43]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.43,3,7),skin);arm.position.set(x,1.22,0);arm.rotation.z=x<0?-.12:.12;n.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.085,7,6),skin);hand.position.set(x*1.12,.91,.02);n.add(hand)}
+
  const walkLegs=[],walkArms=[];
- for(const x of [-.43,.43]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.43,3,7),skin);arm.position.set(x,1.22,0);arm.userData.side=x<0?-1:1;n.add(arm);walkArms.push(arm)}
+ for(const x of [-.43,.43]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.43,3,7),skin);arm.position.set(x,1.22,0);arm.userData.side=x<0?-1:1;n.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.085,7,6),skin);hand.position.set(x*1.12,.91,.02);n.add(hand);walkArms.push(arm)}
  for(const x of [-.17,.17]){const leg=new THREE.Group();leg.position.set(x,.75,0);const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.32,3,7),trouser);thigh.position.y=-.17;leg.add(thigh);const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.28,3,7),trouser);shin.position.y=-.48;leg.add(shin);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.18,.1,.28),shoeMat);shoe.position.set(0,-.66,.07);leg.add(shoe);n.add(leg);walkLegs.push(leg)}
  n.userData.walkLegs=walkLegs;n.userData.walkArms=walkArms;
  n.position.set(-130+(i%5)*58,0,i%2?12:-12);scene.add(n);return n;

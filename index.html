@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<title>RANGHO WORLD — Prototype 0.1</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071522;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}
+  #game{position:fixed;inset:0} canvas{display:block}
+  #hud{position:fixed;inset:0;pointer-events:none;color:#fff}
+  #brand{position:absolute;left:14px;top:12px;padding:8px 12px;border:1px solid #ffffff35;border-radius:12px;background:#061522a8;backdrop-filter:blur(8px);font-weight:800;letter-spacing:1px}
+  #status{position:absolute;right:14px;top:12px;padding:8px 11px;border-radius:12px;background:#061522a8;border:1px solid #ffffff35;font-size:12px;text-align:right}
+  #hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:7px 10px;background:#061522a8;border-radius:10px;font-size:12px;white-space:nowrap}
+  #controls{position:absolute;inset:0;pointer-events:none}
+  #stickBase{position:absolute;left:22px;bottom:25px;width:142px;height:142px;border-radius:50%;background:#ffffff20;border:2px solid #ffffff70;pointer-events:auto;touch-action:none}
+  #stick{position:absolute;width:58px;height:58px;left:40px;top:40px;border-radius:50%;background:#ffffffb8;border:2px solid white;box-shadow:0 3px 12px #0008}
+  .actions{position:absolute;right:18px;bottom:25px;display:grid;grid-template-columns:repeat(2,66px);gap:10px;pointer-events:auto}
+  .btn{width:66px;height:66px;border-radius:50%;border:1px solid #ffffffb0;background:#071522b8;color:white;font-weight:700;font-size:12px;touch-action:none;box-shadow:0 4px 12px #0006}
+  .btn:active,.btn.active{background:#e6a23b;color:#17202a}
+  #topButtons{position:absolute;right:14px;top:76px;display:flex;gap:8px;pointer-events:auto}
+  .small{border:1px solid #ffffff70;border-radius:10px;background:#071522b8;color:white;padding:8px 10px;font-size:12px}
+  #toast{position:absolute;left:50%;bottom:190px;transform:translateX(-50%);background:#061522d9;border:1px solid #ffffff45;padding:9px 13px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;white-space:nowrap}
+  #rotate{display:none;position:fixed;inset:0;background:#071522;color:white;z-index:5;align-items:center;justify-content:center;text-align:center;padding:30px}
+  @media(orientation:portrait){#rotate{display:flex}}
+  @media(orientation:landscape){#rotate{display:none}}
+  @media (max-height:480px){#stickBase{width:112px;height:112px;bottom:14px;left:14px}#stick{width:48px;height:48px;left:30px;top:30px}.actions{bottom:14px;right:14px;grid-template-columns:repeat(2,58px);gap:7px}.btn{width:58px;height:58px}#hint{top:8px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <div id="brand">RANGHO WORLD <span style="font-size:10px;color:#f3c16b">PROTOTYPE 0.1</span></div>
+  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
+  <div id="hint">Di chuyển bằng joystick · Kéo nền để xoay camera</div>
+  <div id="topButtons">
+    <button class="small" id="viewBtn">Góc nhìn: 3</button>
+    <button class="small" id="weatherBtn">Thời tiết</button>
+  </div>
+  <div id="controls">
+    <div id="stickBase"><div id="stick"></div></div>
+    <div class="actions">
+      <button class="btn" id="runBtn">CHẠY</button>
+      <button class="btn" id="jumpBtn">NHẢY</button>
+      <button class="btn" id="interactBtn">TƯƠNG TÁC</button>
+      <button class="btn" id="vehicleBtn">LÊN XE</button>
+    </div>
+    <div id="toast"></div>
+  </div>
+</div>
+<div id="rotate">↻<br><br>Vui lòng xoay iPhone sang <b>màn hình ngang</b> để chơi RANGHO WORLD.</div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const mount=document.getElementById('game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91c9e8);
+scene.fog=new THREE.Fog(0x91c9e8,65,230);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=false;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+mount.appendChild(renderer.domElement);
+
+const hemi=new THREE.HemisphereLight(0xc9eaff,0x496044,2.0);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe1ad,2.1);sun.position.set(-40,70,30);scene.add(sun);
+
+const mat=(c,rough=1)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
+const grass=mat(0x668b55),road=mat(0x454b50),concrete=mat(0xb9b6a9),water= new THREE.MeshStandardMaterial({color:0x287e9b,roughness:.3,metalness:.05});
+const wood=mat(0x916447),roof=mat(0x9b4934),wall=mat(0xd7c5a4),white=mat(0xe8e1d0),dark=mat(0x29333a);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(420,420),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
+
+// Canal / river edge and a simple fishing-port landscape.
+const river=new THREE.Mesh(new THREE.PlaneGeometry(420,62),water);river.rotation.x=-Math.PI/2;river.position.set(0,-.03,-85);scene.add(river);
+const quay=new THREE.Mesh(new THREE.BoxGeometry(420,.45,5),concrete);quay.position.set(0,.1,-53);scene.add(quay);
+
+// Roads, sidewalks and markings.
+function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o}
+box(420,.12,15,road,0,-.02,0);box(420,.16,2,concrete,0,.02,9);box(420,.16,2,concrete,0,.02,-9);
+for(let x=-200;x<210;x+=15)box(7,.025,.22,white,x,.06,0);
+box(12,.12,420,road,-55,-.015,-30);
+for(let z=-220;z<180;z+=15)box(.22,.03,7,white,-55,.06,z);
+
+// Houses and local shops with colored awnings.
+function house(x,z,color=0xd7c5a4,scale=1,shop=false){
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(8,4.2,7),mat(color));body.position.y=2.1;g.add(body);
+ const r=new THREE.Mesh(new THREE.ConeGeometry(6.1,2.7,4),roof);r.rotation.y=Math.PI/4;r.position.y=5.4;g.add(r);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(1.25,2.4,.12),wood);door.position.set(0,1.2,3.56);g.add(door);
+ for(const wx of [-2.3,2.3]){const win=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.1,.13,1),mat(0x7bb4c5,.25));win.position.set(wx,2.65,3.57);g.add(win)}
+ if(shop){const aw=new THREE.Mesh(new THREE.BoxGeometry(8,.35,1.5),mat(0xe5a64b));aw.position.set(0,3.35,4.05);g.add(aw)}
+ scene.add(g);
+}
+for(let i=0;i<13;i++){let x=-190+i*30;house(x,22,[0xe1c9a4,0xc7d7cb,0xe4d7c3,0xd8b9a0][i%4],.9,i%4===0);house(x,-25,[0xd9c6a9,0xb9d0c9,0xe5d8c1][i%3],.82,i%5===0)}
+for(let i=0;i<7;i++)house(-82,-100+i*18,[0xd6c5a5,0xe4d8c6][i%2],.75,i===2);
+
+// Market, café, fishing boats and dock props.
+function label(text,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#142b35';ctx.fillRect(0,0,512,128);ctx.fillStyle='#fff';ctx.font='bold 54px sans-serif';ctx.textAlign='center';ctx.fillText(text,256,82);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));s.position.set(x,y,z);s.scale.set(13,3.25,1);scene.add(s)}
+house(35,-23,0xe4d3b3,1.2,true);label('CHO SONG DOC',35,8,-23);
+house(65,22,0xc9d8d0,1.15,true);label('CA PHE BEN SONG',65,8,22);
+for(let i=0;i<5;i++){
+ const hull=new THREE.Mesh(new THREE.BoxGeometry(11,.7,2.8),mat(i%2?0x315b6c:0x704c36));hull.position.set(-65+i*19,.2,-70-i%2*5);scene.add(hull);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(3,1.4,2.5,1),white);cabin.position.set(-65+i*19,1,-70-i%2*5);scene.add(cabin);
+}
+for(let i=0;i<26;i++){
+ const x=-190+Math.random()*380,z=-175+Math.random()*350;
+ if(Math.abs(z)<15||Math.abs(z+85)<35||Math.abs(x+55)<12)continue;
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.35,3,6),wood);trunk.position.set(x,1.5,z);scene.add(trunk);
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(2.3,7,6),mat(0x36734a));crown.position.set(x,4,z);scene.add(crown);
+}
+
+// Player: capsule-like body, head, limbs; simple animated walk cycle.
+const player=new THREE.Group();scene.add(player);
+const skin=mat(0xd49b72),shirt=mat(0x287b91),pants=mat(0x28394b),shoe=mat(0x222222);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.85,4,8),shirt);torso.position.y=1.65;player.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),skin);head.position.y=2.55;player.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.35,10,8),dark);hair.scale.y=.55;hair.position.set(0,2.76,0);player.add(hair);
+const legs=[];
+for(const x of [-.22,.22]){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.65,3,6),pants);l.position.set(x,.62,0);player.add(l);legs.push(l)}
+const arms=[];
+for(const x of [-.62,.62]){const a=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.65,3,6),skin);a.position.set(x,1.72,0);player.add(a);arms.push(a)}
+player.position.set(0,0,4);
+
+// A parked rideable motorbike.
+const bike=new THREE.Group();scene.add(bike);bike.position.set(5,0,5);
+const frame=new THREE.Mesh(new THREE.BoxGeometry(1.35,.38,.45),mat(0xd94d36));frame.position.y=.75;bike.add(frame);
+const seat=new THREE.Mesh(new THREE.BoxGeometry(.75,.18,.48),dark);seat.position.set(-.1,1.02,0);bike.add(seat);
+for(const z of [-.55,.55]){const wheel=new THREE.Mesh(new THREE.TorusGeometry(.38,.09,8,16),dark);wheel.rotation.y=Math.PI/2;wheel.position.set(.35,.4,z);bike.add(wheel)}
+const handle=box(.08,.65,.08,dark,0,0,0);bike.remove(handle); // geometry helper object is not retained in scene
+const bar=new THREE.Mesh(new THREE.BoxGeometry(.85,.08,.08),dark);bar.position.set(.55,1.1,0);bike.add(bar);
+const lamp=new THREE.Mesh(new THREE.SphereGeometry(.15,8,8),mat(0xffe7a1));lamp.position.set(.78,.9,0);bike.add(lamp);
+
+let riding=false,firstPerson=false,run=false,jumpV=0,grounded=true,walkT=0;
+let yaw=0,camYaw=0,camPitch=.22,clockMin=8*60,weatherIndex=0;
+const weatherNames=['NẮNG','NHIỀU MÂY','MƯA'];let rain=null;
+const toast=document.getElementById('toast');let toastTimer;
+function say(t){toast.textContent=t;toast.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.style.opacity=0,1900)}
+function setWeather(){
+ weatherIndex=(weatherIndex+1)%3;document.getElementById('weather').textContent=weatherNames[weatherIndex];
+ if(rain){scene.remove(rain);rain.geometry.dispose();rain.material.dispose();rain=null}
+ if(weatherIndex===2){const geo=new THREE.BufferGeometry(),arr=[];for(let i=0;i<700;i++)arr.push((Math.random()-.5)*150,Math.random()*45,(Math.random()-.5)*150);geo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));rain=new THREE.Points(geo,new THREE.PointsMaterial({color:0xb9d9ef,size:.13,transparent:true,opacity:.8}));scene.add(rain);say('Trời bắt đầu mưa ở Sông Đốc')}
+ else say(weatherIndex===0?'Trời nắng':'Trời nhiều mây');
+}
+function updateTime(dt){
+ clockMin=(clockMin+dt*2.0)%(24*60);const h=Math.floor(clockMin/60),m=Math.floor(clockMin%60);
+ document.getElementById('clock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+ const daylight=Math.max(0,Math.sin((clockMin/1440)*Math.PI*2-Math.PI/2)*.5+.5);
+ sun.intensity=.25+daylight*2.0;hemi.intensity=.45+daylight*1.5;
+ const sky=new THREE.Color().lerpColors(new THREE.Color(0x101d36),new THREE.Color(weatherIndex===2?0x687b89:0x91c9e8),daylight);
+ scene.background=sky;scene.fog.color.copy(sky);
+ sun.position.set(Math.cos(clockMin/1440*Math.PI*2)*70,Math.max(8,daylight*90),30);
+ if(rain){const p=rain.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-dt*24;if(y<0)y=45;p.setY(i,y)}p.needsUpdate=true}
+}
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+const stickBase=document.getElementById('stickBase'),stick=document.getElementById('stick');
+let stickId=null,joyX=0,joyY=0;
+function joy(e){const r=stickBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=r.width*.34,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max}joyX=dx/max;joyY=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`}
+stickBase.addEventListener('pointerdown',e=>{stickId=e.pointerId;stickBase.setPointerCapture(stickId);joy(e)});
+stickBase.addEventListener('pointermove',e=>{if(e.pointerId===stickId)joy(e)});
+function releaseJoy(e){if(e.pointerId===stickId){stickId=null;joyX=joyY=0;stick.style.transform='translate(0,0)'}}
+stickBase.addEventListener('pointerup',releaseJoy);stickBase.addEventListener('pointercancel',releaseJoy);
+let dragId=null,lastX=0,lastY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{dragId=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(dragId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(dragId===e.pointerId){camYaw-=(e.clientX-lastX)*.006;camPitch=Math.max(-.15,Math.min(.65,camPitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY}});
+renderer.domElement.addEventListener('pointerup',e=>{if(dragId===e.pointerId)dragId=null});
+const runBtn=document.getElementById('runBtn');runBtn.addEventListener('pointerdown',()=>{run=true;runBtn.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>runBtn.addEventListener(ev,()=>{run=false;runBtn.classList.remove('active')}));
+document.getElementById('jumpBtn').onclick=()=>{if(grounded){jumpV=7;grounded=false}};
+document.getElementById('viewBtn').onclick=()=>{firstPerson=!firstPerson;document.getElementById('viewBtn').textContent='Góc nhìn: '+(firstPerson?'1':'3')};
+document.getElementById('weatherBtn').onclick=setWeather;
+document.getElementById('interactBtn').onclick=()=>say('Chào mừng bạn đến với Sông Đốc! Bản đồ đang ở giai đoạn thử nghiệm.');
+document.getElementById('vehicleBtn').onclick=()=>{
+ if(!riding&&player.position.distanceTo(bike.position)<4){riding=true;player.visible=false;document.getElementById('vehicleBtn').textContent='XUỐNG XE';say('Đã lên xe máy')}
+ else if(riding){riding=false;player.visible=true;player.position.copy(bike.position).add(new THREE.Vector3(2,0,0));document.getElementById('vehicleBtn').textContent='LÊN XE';say('Đã xuống xe')}
+ else say('Hãy đến gần chiếc xe máy màu đỏ');
+};
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);updateTime(dt);
+ let ix=joyX+(keys['d']?1:0)-(keys['a']?1:0),iy=joyY+(keys['s']?1:0)-(keys['w']?1:0);
+ const len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len}
+ const speed=(run||keys['shift']?8:4.2)*(riding?1.9:1);
+ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ const right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
+ const move=right.multiplyScalar(ix).add(forward.multiplyScalar(-iy));
+ if(move.lengthSq()>.001){
+  move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;
+  const target=riding?bike:player;target.position.addScaledVector(move,speed*dt);
+  if(riding)bike.rotation.y=yaw;
+  walkT+=dt*(run?13:8);legs[0].rotation.x=Math.sin(walkT)*.65;legs[1].rotation.x=-Math.sin(walkT)*.65;arms[0].rotation.x=-Math.sin(walkT)*.45;arms[1].rotation.x=Math.sin(walkT)*.45;
+ }else{legs.forEach(l=>l.rotation.x*=.8);arms.forEach(a=>a.rotation.x*=.8)}
+ if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}
+ if(riding){bike.position.y=0}
+ const focus=riding?bike.position:player.position;
+ let desired;
+ if(firstPerson){desired=focus.clone().add(new THREE.Vector3(0,2.35,0));}
+ else{const dist=8;desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*dist,3.2+camPitch*5,Math.cos(camYaw)*dist))}
+ camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+(firstPerson?2.2:1.6),focus.z);
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+say('Bạn đang ở Sông Đốc — hãy thử joystick!');
+</script>
+</body>
+</html>

@@ -193,6 +193,9 @@ const sign=document.createElement('canvas');sign.width=512;sign.height=96;const 
 const signTex=new THREE.CanvasTexture(sign);const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(7,.9),new THREE.MeshBasicMaterial({map:signTex}));signMesh.position.set(0,3.35,3.83);shop.add(signMesh);
 for(let row=0;row<2;row++){block(5,.12,.65,chrome,-.5,.9+row*.9,2.65,shop);for(let j=0;j<9;j++){const packet=block(.32,.48,.18,material([0xe94c31,0xf2c83d,0x42a5d4,0x5aa45b][j%4]),-2.55+j*.52,1.2+row*.9,2.55,shop);packet.rotation.z=(j%3-1)*.08}}
 scene.add(shop);
+const shopkeeper=makeNPC(31);shopkeeper.position.set(0,0,-14.2);shopkeeper.rotation.y=Math.PI;scene.add(shopkeeper);
+const shopCustomer=makeNPC(32);shopCustomer.position.set(-3.2,0,-13.8);shopCustomer.rotation.y=.5;scene.add(shopCustomer);
+const snackItems=[{name:'Bim bim',price:500},{name:'Nước ngọt',price:1000},{name:'Kẹo',price:300}];
 let cash=5000,stockBought=0;
 let yaw=0,camYaw=0,camPitch=.2,first=false,running=false,riding=false,jumpV=0,grounded=true,walk=0,clock=8*60,weather=0;
 let toastTimer;function say(s){const el=document.getElementById('toast');el.textContent=s;el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,1800)}

@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.7.0</title>
+<title>RANGHO WORLD — Build 0.7.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -36,7 +36,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.7.0 · SÔNG ĐỐC 5D</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.7.1 · SÔNG ĐỐC</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -74,10 +74,10 @@ try {
   panel.style.display='flex';
   throw webglError;
 }
-const mobileDevice=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const basePixelRatio=Math.min(devicePixelRatio,mobileDevice?1.05:1.35);renderer.setPixelRatio(basePixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;root.appendChild(renderer.domElement);
+const mobileDevice=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const basePixelRatio=Math.min(devicePixelRatio,mobileDevice?1.05:1.35);renderer.setPixelRatio(basePixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;root.appendChild(renderer.domElement);
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const p=document.getElementById('bootError');document.getElementById('bootErrorText').textContent='Đồ họa bị ngắt do thiết bị thiếu tài nguyên. Hãy tải lại trang.';p.style.display='flex';});
 scene.add(new THREE.HemisphereLight(0xd8efff,0x52613e,2));
-const sun=new THREE.DirectionalLight(0xffe3bb,2);sun.position.set(-35,65,25);scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe3bb,2);sun.position.set(-35,65,25);sun.castShadow=false;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
 const sunBall=new THREE.Mesh(new THREE.SphereGeometry(7,16,12),new THREE.MeshBasicMaterial({color:0xffdf87}));sunBall.position.set(-72,78,-125);scene.add(sunBall);
 const sunGlow=new THREE.Mesh(new THREE.SphereGeometry(11,12,10),new THREE.MeshBasicMaterial({color:0xffd66b,transparent:true,opacity:.12,depthWrite:false}));sunGlow.position.copy(sunBall.position);scene.add(sunGlow);
 const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.92});
@@ -139,7 +139,7 @@ block(2.2,2.7,.2,material(0x76503a),0,1.35,5.1,school);
 placeLabel('THCS 1 SONG DOC',65,7,33);placeLabel('KHOM 9',-105,6,-18);placeLabel('KHOM 10',-52,6,38);placeLabel('KHOM 11',5,6,42);placeLabel('KHOM 12',112,6,38);
 const gas=new THREE.Group();gas.position.set(-80,0,25);scene.add(gas);
 block(14,.3,9,cement,0,.15,0,gas);block(12,.35,8,material(0xd7d8ce),0,4.1,0,gas);
-for(let x of [-4,0,4]){block(.22,3.8,.22,chrome,x,2,0,gas);block(2.8,.18,8,material(0xd8d6c8),x,4,0,gas);block(.8,1.2,.7,material(0xb33b32),x,1.05,0,gas)}
+for(let x of [-4,0,4]){block(.22,3.8,.22,boatMetal,x,2,0,gas);block(2.8,.18,8,material(0xd8d6c8),x,4,0,gas);block(.8,1.2,.7,material(0xb33b32),x,1.05,0,gas)}
 placeLabel('TRAM XANG',-80,6,30);
 for(let i=0;i<16;i++){const x=-105+(i%8)*30,z= i<8?-5:45; if(Math.abs(x-18)<13&&z<15)continue;house(x,z,[0xe1c9a7,0xbfd2c9,0xe7d7c2,0xc6b9d5][i%4])}
 for(let i=0;i<16;i++){const x=-92+(i%8)*26,z= i<8?-39:67;if(Math.abs(x)<28&&z<0)continue;const crate=block(1.1,.9,.9,material([0x9a7049,0x6e8b8b,0x9a9a70][i%3]),x,.45,z);crate.rotation.y=(i%4)*.3}

@@ -18,6 +18,12 @@ class RANGHOWORLD_API ARangHoWorldTerrain : public AActor
 public:
     ARangHoWorldTerrain();
 
+    UFUNCTION(BlueprintCallable, Category="RangHoWorld|Weather")
+    void SetRainIntensity(float Intensity);
+
+    UFUNCTION(BlueprintPure, Category="RangHoWorld|Terrain")
+    float GetRainIntensity() const { return RainIntensity; }
+
 protected:
     virtual void OnConstruction(const FTransform& Transform) override;
 
@@ -30,14 +36,23 @@ protected:
     UPROPERTY(VisibleAnywhere, Category="Terrain")
     TObjectPtr<UProceduralMeshComponent> MainRoad;
 
+    UPROPERTY(VisibleAnywhere, Category="Terrain")
+    TObjectPtr<UProceduralMeshComponent> LeftSidewalk;
+
+    UPROPERTY(VisibleAnywhere, Category="Terrain")
+    TObjectPtr<UProceduralMeshComponent> RightSidewalk;
+
     UPROPERTY(EditAnywhere, Category="Terrain|Materials")
     TObjectPtr<UMaterialInterface> GroundPBR;
 
     UPROPERTY(EditAnywhere, Category="Terrain|Materials")
     TObjectPtr<UMaterialInterface> AsphaltPBR;
 
+    UPROPERTY(EditAnywhere, Category="Terrain|Materials")
+    TObjectPtr<UMaterialInterface> SidewalkPBR;
+
     UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="16", ClampMax="256"))
-    int32 GridResolution = 120;
+    int32 GridResolution = 160;
 
     UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="5000.0"))
     float WorldWidth = 14000.0f;
@@ -45,14 +60,38 @@ protected:
     UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="5000.0"))
     float WorldDepth = 10000.0f;
 
-    UPROPERTY(EditAnywhere, Category="Terrain|Shape")
+    UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="1.0", ClampMax="250.0"))
     float HeightAmplitude = 85.0f;
+
+    UPROPERTY(EditAnywhere, Category="Terrain|Physics", meta=(ClampMin="0.1", ClampMax="2.0"))
+    float DrySoilFriction = 0.82f;
+
+    UPROPERTY(EditAnywhere, Category="Terrain|Physics", meta=(ClampMin="0.1", ClampMax="2.0"))
+    float WetSoilFriction = 0.48f;
+
+    UPROPERTY(EditAnywhere, Category="Terrain|Physics", meta=(ClampMin="0.1", ClampMax="2.0"))
+    float DryAsphaltFriction = 0.92f;
+
+    UPROPERTY(EditAnywhere, Category="Terrain|Physics", meta=(ClampMin="0.1", ClampMax="2.0"))
+    float WetAsphaltFriction = 0.56f;
 
 private:
     void BuildTerrain();
     float SampleHeight(float X, float Y) const;
     void BuildRoad();
+    void BuildSidewalk(UProceduralMeshComponent* Mesh, float CenterY);
+    void UpdateSurfacePhysics();
     void ApplySurfacePhysics(UPrimitiveComponent* Component, float Friction, float Restitution);
+
+    UPROPERTY(Transient)
     TObjectPtr<UPhysicalMaterial> GroundPhysics;
+
+    UPROPERTY(Transient)
     TObjectPtr<UPhysicalMaterial> AsphaltPhysics;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UPhysicalMaterial> SidewalkPhysics;
+
+    UPROPERTY(VisibleInstanceOnly, Category="Terrain|Weather")
+    float RainIntensity = 0.0f;
 };

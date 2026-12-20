@@ -443,7 +443,7 @@ function makeTrafficCar(x,z,color,type='sedan',index=40){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const visual=new THREE.Group();g.add(visual);
  const paint=material(color),trim=material(0x20272b),rubber=material(0x111416),chromeMat=new THREE.MeshStandardMaterial({color:0xbac3c7,metalness:.86,roughness:.22});
  const glass=new THREE.MeshPhysicalMaterial({color:0x263d4b,metalness:.18,roughness:.12,transparent:true,opacity:.43,transmission:.12,clearcoat:.9,side:THREE.DoubleSide});
- const cabin=material(0x171d22),seatMat=material(0x292d31),lampGlow=new THREE.MeshStandardMaterial({color:0xfff3d0,emissive:0xffd58a,emissiveIntensity:1.35,roughness:.18});
+ const seatMat=material(0x292d31),lampGlow=new THREE.MeshStandardMaterial({color:0xfff3d0,emissive:0xffd58a,emissiveIntensity:1.35,roughness:.18});
  const dims=type==='bus'?[2.65,2.7,6.8]:type==='pickup'?[2.25,1.82,5.2]:type==='suv'?[2.16,1.92,4.82]:type==='ambulance'?[2.08,1.72,4.85]:[2.02,1.48,4.65];
  const [w,h,L]=dims,baseY=type==='bus'?.12:.1,bodyH=type==='bus'?1.05:.72,bodyY=baseY+bodyH*.5;
  // Lower body, shaped hood and rear deck give the car a believable road-going stance.
@@ -457,7 +457,7 @@ function makeTrafficCar(x,z,color,type='sedan',index=40){
  const glassBottom=type==='bus'?1.22:.98,glassTop=roofY-.16,glassH=glassTop-glassBottom,glassMid=(glassTop+glassBottom)*.5;
  const cabL=type==='bus'?5.65:type==='pickup'?2.55:type==='suv'?2.9:2.55,cabZ=type==='bus'?-.08:-.12;
  // Dark interior shell is recessed behind the transparent glazing.
- block(w*.82,glassH*.94,cabL*.94,cabin,0,glassMid,cabZ,visual);
+ block(w*.76,.08,cabL*.82,trim,0,.92,cabZ,visual);
  if(type==='bus'){
   block(w*.94,.16,L*.88,paint,0,roofY,0,visual);
   for(let side of [-1,1])for(let z=-2.35;z<=2.36;z+=1.05)block(.035,.78,.78,glass,side*(w*.485),1.86,z,visual);

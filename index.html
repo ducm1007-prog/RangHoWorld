@@ -454,13 +454,13 @@ function makeTrafficCar(x,z,color,type='sedan',index=40){
  }
  const driver=seatDriver(g,index,.55);const dir=index%2?-1:1;g.rotation.y=dir===1?-Math.PI/2:Math.PI/2;
  const assetType=['bus','pickup','suv','taxi','police','ambulance'].includes(type)?type:'sedan';loadVehicleModel(assetType,visual);
- return {scooter:g,driver,dir,speed:type==='bus'?5.5:type==='pickup'?7:8.5,radius:type==='bus'?2.2:1.45,type};
+ return {scooter:g,driver,dir,speed:type==='bus'?5.5:type==='pickup'?7:8.5,radius:1.05,halfLength:dims[2]*.5+.18,halfWidth:dims[0]*.5+.14,type};
 }
 for(let i=0;i<6;i++){
  const x=-130+i*48,z=i%2?-5.8:-3.8;
  const scooter=makeScooter(x,z,[0xc83225,0x1766bd,0xf0c52d,0x15936f,0xe9e9e9,0x7d4eae][i],i%3===0?'sh':'vision');
  const driver=seatDriver(scooter,20+i,.72);
- trafficNPCs.push({scooter,driver,dir:i%2? -1:1,speed:6.5+i*.7,radius:1.05,type:'motorbike'});
+ trafficNPCs.push({scooter,driver,dir:i%2? -1:1,speed:6.5+i*.7,radius:1.05,halfLength:1.02,halfWidth:.48,type:'motorbike'});
 }
 trafficNPCs.push(makeTrafficCar(-90,-7.1,0xeeeeea,'sedan',48));
 trafficNPCs.push(makeTrafficCar(20,-7.1,0x274b76,'pickup',49));
@@ -480,9 +480,27 @@ trafficNPCs.push(makeTrafficCar(-65,-2.0,0xe9e9e9,'ambulance',55));
 
 function isBlocked(x,z,r=.62){return houseColliders.some(c=>Math.abs(x-c.x)<c.hx+r&&Math.abs(z-c.z)<c.hz+r)}
 function circleHit(x,z,r,ox,oz,or){const dx=x-ox,dz=z-oz,m=r+or;return dx*dx+dz*dz<m*m}
-function npcOrVehicleBlocked(x,z,r,ignore){for(const o of npcs){if(o.n!==ignore&&circleHit(x,z,r,o.n.position.x,o.n.position.z,.52))return true}for(const v of trafficNPCs){if(circleHit(x,z,r,v.scooter.position.x,v.scooter.position.z,v.radius||1.05))return true}if(circleHit(x,z,r,shopkeeper.position.x,shopkeeper.position.z,.48)||circleHit(x,z,r,shopCustomer.position.x,shopCustomer.position.z,.48))return true;return false}
-// Shared solid-world test: vehicles, player and NPCs all respect buildings and one another.
-function vehicleBlocked(x,z,r,ignore){if(isBlocked(x,z,r))return true;for(const v of trafficNPCs){if(v.scooter!==ignore&&circleHit(x,z,r,v.scooter.position.x,v.scooter.position.z,v.radius||1.05))return true}for(const o of npcs){if(circleHit(x,z,r,o.n.position.x,o.n.position.z,.58))return true}if(riding&&circleHit(x,z,r,bike.position.x,bike.position.z,1.05))return true;if(!riding&&circleHit(x,z,r,player.position.x,player.position.z,.72))return true;return false}
+function boxCircleHit(x,z,r,cx,cz,hx,hz){const dx=Math.max(Math.abs(x-cx)-hx,0),dz=Math.max(Math.abs(z-cz)-hz,0);return dx*dx+dz*dz<r*r}
+function trafficBox(v,x=v.scooter.position.x,z=v.scooter.position.z){return {x,z,hx:v.halfLength||1.35,hz:v.halfWidth||.72}}
+function vehicleBlocked(x,z,r,ignore){
+ if(isBlocked(x,z,r))return true;
+ const mover=trafficNPCs.find(v=>v.scooter===ignore);
+ for(const v of trafficNPCs){if(v.scooter===ignore)continue;const b=trafficBox(v);
+  if(mover){const a=trafficBox(mover,x,z);if(Math.abs(a.x-b.x)<a.hx+b.hx&&Math.abs(a.z-b.z)<a.hz+b.hz)return true}
+  else if(boxCircleHit(x,z,r,b.x,b.z,b.hx,b.hz))return true;
+ }
+ for(const o of npcs){if(o.n!==ignore&&o.health>0){
+  if(mover){const a=trafficBox(mover,x,z);if(Math.abs(a.x-o.n.position.x)<a.hx+.58&&Math.abs(a.z-o.n.position.z)<a.hz+.58)return true}
+  else if(circleHit(x,z,r,o.n.position.x,o.n.position.z,.58))return true;
+ }}
+ const fixed=[shopkeeper,shopCustomer];
+ for(const n of fixed){if(n!==ignore){if(mover){const a=trafficBox(mover,x,z);if(Math.abs(a.x-n.position.x)<a.hx+.58&&Math.abs(a.z-n.position.z)<a.hz+.58)return true}else if(circleHit(x,z,r,n.position.x,n.position.z,.58))return true}}
+ for(const g of displayVehicles){if(g!==ignore&&circleHit(x,z,r,g.position.x,g.position.z,.92))return true}
+ if(riding){if(ignore!==bike&&circleHit(x,z,r,bike.position.x,bike.position.z,1.08))}
+ else if(ignore!==player&&circleHit(x,z,r,player.position.x,player.position.z,.72))return true;
+ return false
+}
+function npcOrVehicleBlocked(x,z,r,ignore){return vehicleBlocked(x,z,r,ignore)}
 function makeNPC(i){
  const n=new THREE.Group(),female=i%2===1,shirtMat=material([0xb85d43,0x456e9b,0x688a52,0x987a4d,0x8b5c91,0xeee2ce,0x263c50,0x9b3f36,0x3c786e,0xd2a34e,0x4a4b58,0x7592a0][i%12]),trouser=material([0x343b56,0x293b4a,0x4c4b43,0x20242b,0x6b6254,0x3c4f5e][i%6]),hairMat=material([0x211a18,0x30251f,0x51402f,0x171719][i%4]);
  n.scale.setScalar(.72);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.65,8,14),shirtMat);torso.position.y=1.25;n.add(torso);
@@ -577,10 +595,10 @@ if(precipitation.visible){precipitation.position.set(player.position.x,0,player.
 if(weather===4&&Math.random()<.006){sun.intensity=5;setTimeout(()=>{sun.intensity=2},90)}
 
 trafficNPCs.forEach(v=>{if(v.beacons){const redPhase=Math.floor(performance.now()/260)%2===0;v.beacons.red.material.emissiveIntensity=redPhase?3.2:.08;v.beacons.blue.material.emissiveIntensity=redPhase?.08:3.2;v.beacons.redLight.intensity=redPhase?4.5:0;v.beacons.blueLight.intensity=redPhase?0:4.5}const nx=v.scooter.position.x+v.dir*v.speed*dt,nz=v.scooter.position.z;const hit=vehicleBlocked(nx,nz,v.radius||1.05,v.scooter);if(!hit){v.scooter.position.x=nx;if(v.scooter.position.x>155||v.scooter.position.x< -155){v.dir*=-1;v.scooter.rotation.y=v.dir===1?-Math.PI/2:Math.PI/2}}else{v.speed=Math.max(0,v.speed-dt*2);v.userData??={};v.userData.wait=(v.userData.wait||0)+dt;if(v.userData.wait>1.2){v.speed=v.type==='bus'?5.5:v.type==='pickup'?7:8.5;v.userData.wait=0}}});
-npcs.forEach(o=>{if(o.health<=0)return;o.t+=dt*.5;const nx=o.base.x+Math.sin(o.t)*3,nz=o.base.z+Math.sin(o.t*.7)*1.2;const crowdHit=npcs.some(q=>q!==o&&circleHit(nx,nz,.5,q.n.position.x,q.n.position.z,.5));const vehicleHit=trafficNPCs.some(v=>circleHit(nx,nz,.5,v.scooter.position.x,v.scooter.position.z,1));if(!isBlocked(nx,nz,.48)&&!crowdHit&&!vehicleHit){o.n.position.set(nx,0,nz);o.last.set(nx,0,nz)}else{o.n.position.copy(o.last);o.t+=dt*1.5}o.n.rotation.y=Math.atan2(Math.cos(o.t)*3,Math.cos(o.t*.7)*.84);const stride=Math.sin(o.t*5)*.42;o.n.userData.walkLegs.forEach((l,k)=>l.rotation.x=stride*(k===0?1:-1));o.n.userData.walkArms.forEach(a=>a.rotation.x=-stride*.65*(a.userData.side))});
+npcs.forEach(o=>{if(o.health<=0)return;o.t+=dt*.5;const nx=o.base.x+Math.sin(o.t)*3,nz=o.base.z+Math.sin(o.t*.7)*1.2;const blocked=vehicleBlocked(nx,nz,.52,o.n);if(!blocked){o.n.position.set(nx,0,nz);o.last.set(nx,0,nz)}else{o.n.position.copy(o.last);o.t+=dt*1.5}o.n.rotation.y=Math.atan2(Math.cos(o.t)*3,Math.cos(o.t*.7)*.84);const stride=Math.sin(o.t*5)*.42;o.n.userData.walkLegs.forEach((l,k)=>l.rotation.x=stride*(k===0?1:-1));o.n.userData.walkArms.forEach(a=>a.rotation.x=-stride*.65*(a.userData.side))});
 let x=jx+(keys.d?1:0)-(keys.a?1:0),y=jy+(keys.s?1:0)-(keys.w?1:0),len=Math.hypot(x,y);if(len>1){x/=len;y/=len}
 const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)),right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));const move=right.multiplyScalar(x).add(forward.multiplyScalar(-y));
-if(move.lengthSq()>.001){move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;const target=boating?playerBoat:(riding?bike:player);const speed=(boating?8.5:(running?7:3.8))*(riding?1.8:1)*dt;const nx=target.position.x+move.x*speed,nz=target.position.z+move.z*speed;if(boating){target.position.x=THREE.MathUtils.clamp(nx,-145,145);target.position.z=THREE.MathUtils.clamp(nz,-180,-42);target.rotation.y=Math.atan2(-move.x,-move.z)}else{const vehicleRadius=riding?1.05:.62;const dynamicBlocked=(x,z)=>npcOrVehicleBlocked(x,z,riding?1.02:.58,player);if(!isBlocked(nx,target.position.z,vehicleRadius)&&!dynamicBlocked(nx,target.position.z))target.position.x=nx;if(!isBlocked(target.position.x,nz,vehicleRadius)&&!dynamicBlocked(target.position.x,nz))target.position.z=nz;if(riding){bike.rotation.y=Math.atan2(-move.x,-move.z);player.rotation.y=bike.rotation.y}}walk+=dt*9;legs[0].rotation.x=Math.sin(walk)*.55;legs[1].rotation.x=-Math.sin(walk)*.55;arms[0].rotation.x=-Math.sin(walk)*.42;arms[1].rotation.x=Math.sin(walk)*.42}else{legs.forEach(l=>l.rotation.x*=.78);arms.forEach(a=>a.rotation.x*=.78)}
+if(move.lengthSq()>.001){move.normalize();yaw=Math.atan2(move.x,move.z);player.rotation.y=yaw;const target=boating?playerBoat:(riding?bike:player);const speed=(boating?8.5:(running?7:3.8))*(riding?1.8:1)*dt;const nx=target.position.x+move.x*speed,nz=target.position.z+move.z*speed;if(boating){target.position.x=THREE.MathUtils.clamp(nx,-145,145);target.position.z=THREE.MathUtils.clamp(nz,-180,-42);target.rotation.y=Math.atan2(-move.x,-move.z)}else{const vehicleRadius=riding?1.08:.62;const mover= riding?bike:player;const dynamicBlocked=(x,z)=>vehicleBlocked(x,z,vehicleRadius,mover);if(!dynamicBlocked(nx,target.position.z))target.position.x=nx;if(!dynamicBlocked(target.position.x,nz))target.position.z=nz;if(riding){bike.rotation.y=Math.atan2(-move.x,-move.z);player.rotation.y=bike.rotation.y}}walk+=dt*9;legs[0].rotation.x=Math.sin(walk)*.55;legs[1].rotation.x=-Math.sin(walk)*.55;arms[0].rotation.x=-Math.sin(walk)*.42;arms[1].rotation.x=Math.sin(walk)*.42}else{legs.forEach(l=>l.rotation.x*=.78);arms.forEach(a=>a.rotation.x*=.78)}
 hunger=Math.max(0,hunger-dt*.035);if(hunger===0&&frameNo%180===0){say('Bạn đang rất đói. Hãy mua đồ ăn ở tiệm tạp hoá!')}if(boating){player.position.copy(playerBoat.position)}else if(!riding){jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;grounded=true}}else{
  const riderOffset=new THREE.Vector3(0,.58,.28).applyAxisAngle(new THREE.Vector3(0,1,0),bike.rotation.y);
  player.position.copy(bike.position).add(riderOffset);player.rotation.y=bike.rotation.y;

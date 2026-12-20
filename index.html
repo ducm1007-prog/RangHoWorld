@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.8.2</title>
+<title>RANGHO WORLD — Build 0.9.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -45,7 +45,7 @@
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.8.2 · SÔNG ĐỐC</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.9.0 · SÔNG ĐỐC</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b><br>ĐÓI: <b id="hunger">100%</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -109,6 +109,26 @@ const grassMap=surfaceTexture('#526f43','#b3c58a',3200),roadMap=detailTexture('#
 function block(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o}
 const land=new THREE.Mesh(new THREE.PlaneGeometry(420,420),grass);land.rotation.x=-Math.PI/2;land.position.y=-.15;scene.add(land);
 const river=new THREE.Mesh(new THREE.PlaneGeometry(420,65),water);river.rotation.x=-Math.PI/2;river.position.set(0,-.05,-90);scene.add(river);
+
+// CẦU SÔNG ĐỐC: cầu bê tông bắc qua sông, có mặt đường, lan can, trụ và đèn.
+const bridge=new THREE.Group();bridge.position.set(104,0,-90);scene.add(bridge);
+block(12,.65,82,cement,0,2,0,bridge);
+block(10,.08,80,asphalt,0,2.37,0,bridge);
+for(const side of [-1,1]){
+ block(.32,1.05,82,material(0xd4d2c8),side*5.65,2.95,0,bridge);
+ for(let z=-39;z<=39;z+=3.2){block(.18,.72,.18,material(0xe2dfd4),side*5.65,3.78,z,bridge)}
+ block(.22,.22,82,material(0xe2dfd4),side*5.65,4.17,0,bridge);
+}
+for(const z of [-27,-9,9,27]){
+ block(1.5,5,2.1,material(0x8e999b),0,-.45,z,bridge);
+}
+for(const z of [-35,-17,1,19,37]){
+ const pole=block(.14,4,.14,wetWood,-5.05,4.35,z,bridge);
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,9,8),new THREE.MeshStandardMaterial({color:0xffe1a0,emissive:0x99713b,emissiveIntensity:.8}));
+ lamp.position.set(-5.05,6.35,z,);bridge.add(lamp);
+}
+placeLabel('CẦU SÔNG ĐỐC',104,8,-47);
+
 block(420,.15,16,asphalt,0,-.03,0);block(420,.15,2,cement,0,.02,9);block(420,.15,2,cement,0,.02,-9);
 block(12,.12,300,asphalt,-58,-.04,-35);
 for(let x=-200;x<210;x+=15)block(7,.025,.2,cement,x,.06,0);
@@ -232,15 +252,40 @@ function makeBicycle(x,z){const g=new THREE.Group();g.position.set(x,0,z);const 
  for(const wz of [-.68,.68]){const w=new THREE.Mesh(new THREE.TorusGeometry(.34,.035,8,20),rub);w.rotation.y=Math.PI/2;w.position.set(0,.36,wz);g.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.12,8),chrome);hub.rotation.z=Math.PI/2;hub.position.set(0,.36,wz);g.add(hub)}
  block(.045,.05,1.12,frame,0,.63,0,g);block(.045,.48,.06,frame,0,.75,-.36,g);block(.045,.48,.06,frame,0,.75,.36,g);block(.42,.055,.06,bikeBlack,0,1.02,-.45,g);block(.48,.06,.08,bikeBlack,0,.83,.45,g);scene.add(g);displayVehicles.push(g);return g}
 makeBicycle(21,2);
-// NPC chạy xe máy tuần tra/đi lại trên đường, có người ngồi điều khiển
+// Giao thông NPC: xe máy nhiều kiểu và ô tô/pickup/xe khách có tài xế.
 const trafficNPCs=[];
-for(let i=0;i<2;i++){
- const scooter=makeScooter(i===0?-115:115,-5,i===0?0xc83225:0x1766bd,i===0?'vision':'sh');
- const driver=makeNPC(20+i);scene.remove(driver);scooter.add(driver);
- driver.position.set(0,.28,.12);driver.scale.set(.72,.72,.72);driver.rotation.y=Math.PI/2;
- driver.userData.walkLegs.forEach(l=>l.rotation.x=1.05);driver.userData.walkArms.forEach(a=>{a.rotation.x=.95;a.rotation.z=0});
- trafficNPCs.push({scooter,driver,dir:i===0?1:-1,speed:8+i});
+function seatDriver(vehicle,index,scale=.62){
+ const d=makeNPC(index);scene.remove(d);vehicle.add(d);d.position.set(0,.35,-.05);d.scale.setScalar(scale);d.rotation.y=Math.PI;
+ d.userData.walkLegs.forEach(l=>l.rotation.x=.9);d.userData.walkArms.forEach(a=>{a.rotation.x=.9;a.rotation.z=0});return d;
 }
+function makeTrafficCar(x,z,color,type='sedan',index=40){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const paint=material(color),glass=new THREE.MeshStandardMaterial({color:0x294b59,metalness:.25,roughness:.2}),rubber=material(0x17191c);
+ const dims=type==='bus'?[2.35,1.55,5.8]:type==='pickup'?[2.05,1.15,4.6]:[1.95,1.12,4.25];
+ block(dims[0],dims[1],dims[2],paint,0,.92,0,g);
+ block(dims[0]*.88,type==='bus'?1.2:.85,dims[2]*.48,glass,0,1.85,-.22,g);
+ if(type==='pickup')block(1.8,.55,1.5,paint,0,1.55,1.48,g);
+ if(type==='bus'){for(let z=-1.7;z<2.2;z+=.85)block(.035,.62,.06,paint,1.19,1.75,z,g)}
+ for(const wz of [-dims[2]*.34,dims[2]*.34])for(const sx of [-1,1]){
+  const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.18,14),rubber);w.rotation.z=Math.PI/2;w.position.set(sx*dims[0]*.51,.43,wz);g.add(w);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.2,12),chrome);hub.rotation.z=Math.PI/2;hub.position.copy(w.position);g.add(hub);
+ }
+ for(const sx of [-.65,.65]){
+  const lamp=new THREE.Mesh(new THREE.BoxGeometry(.34,.2,.06),lampMat);lamp.position.set(sx,.95,-dims[2]*.51);g.add(lamp);
+ }
+ const driver=seatDriver(g,index,.55);
+ return {scooter:g,driver,dir:index%2? -1:1,speed:type==='bus'?5.5:type==='pickup'?7:8.5,radius:type==='bus'?2.2:1.45,type};
+}
+for(let i=0;i<6;i++){
+ const x=-130+i*48,z=i%2?-5.8:-3.8;
+ const scooter=makeScooter(x,z,[0xc83225,0x1766bd,0xf0c52d,0x15936f,0xe9e9e9,0x7d4eae][i],i%3===0?'sh':'vision');
+ const driver=seatDriver(scooter,20+i,.72);
+ trafficNPCs.push({scooter,driver,dir:i%2? -1:1,speed:6.5+i*.7,radius:1.05,type:'motorbike'});
+}
+trafficNPCs.push(makeTrafficCar(-90,-7.1,0xeeeeea,'sedan',48));
+trafficNPCs.push(makeTrafficCar(20,-7.1,0x274b76,'pickup',49));
+trafficNPCs.push(makeTrafficCar(90,-2.0,0xc8c2ad,'bus',50));
+trafficNPCs.push(makeTrafficCar(-35,-2.0,0x8a3430,'sedan',51));
 
 function isBlocked(x,z,r=.62){return houseColliders.some(c=>Math.abs(x-c.x)<c.hx+r&&Math.abs(z-c.z)<c.hz+r)}
 function circleHit(x,z,r,ox,oz,or){const dx=x-ox,dz=z-oz,m=r+or;return dx*dx+dz*dz<m*m}
@@ -319,7 +364,7 @@ clouds.forEach((c,i)=>{c.position.x+=dt*(1.1+(i%3)*.18);if(c.position.x>225)c.po
 if(precipitation.visible){precipitation.position.set(player.position.x,0,player.position.z);const pos=precipGeo.attributes.position.array;for(let i=0;i<precipCount;i++){pos[i*3+1]-=dt*(precipitation.userData.mode===3?2.2:precipitation.userData.mode===4?18:12);if(pos[i*3+1]<0){pos[i*3+1]=24;pos[i*3]=(Math.random()-.5)*55;pos[i*3+2]=(Math.random()-.5)*55}}precipGeo.attributes.position.needsUpdate=true;precipitation.material.color.setHex(precipitation.userData.mode===3?0xf4fbff:0x9fc9e8);precipitation.material.size=precipitation.userData.mode===3?.2:.09;precipitation.material.opacity=precipitation.userData.mode===4?.48:.78}
 if(weather===4&&Math.random()<.006){sun.intensity=5;setTimeout(()=>{sun.intensity=2},90)}
 
-trafficNPCs.forEach(v=>{const nx=v.scooter.position.x+v.dir*v.speed*dt,nz=v.scooter.position.z;const hit=trafficNPCs.some(q=>q!==v&&circleHit(nx,nz,1,q.scooter.position.x,q.scooter.position.z,1.4))||npcs.some(q=>circleHit(nx,nz,1,q.n.position.x,q.n.position.z,.7))||circleHit(nx,nz,1,player.position.x,player.position.z,.8);if(hit){v.dir*=-1;v.scooter.rotation.y=v.dir===1?-Math.PI/2:Math.PI/2}else{v.scooter.position.x=nx;if(v.scooter.position.x>125||v.scooter.position.x< -125){v.dir*=-1;v.scooter.rotation.y=v.dir===1?-Math.PI/2:Math.PI/2}}});
+trafficNPCs.forEach(v=>{const nx=v.scooter.position.x+v.dir*v.speed*dt,nz=v.scooter.position.z;const hit=trafficNPCs.some(q=>q!==v&&circleHit(nx,nz,v.radius||1,q.scooter.position.x,q.scooter.position.z,q.radius||1.4))||npcs.some(q=>circleHit(nx,nz,v.radius||1,q.n.position.x,q.n.position.z,.7))||circleHit(nx,nz,v.radius||1,player.position.x,player.position.z,.8);if(hit){v.dir*=-1;v.scooter.rotation.y=v.dir===1?-Math.PI/2:Math.PI/2}else{v.scooter.position.x=nx;if(v.scooter.position.x>155||v.scooter.position.x< -155){v.dir*=-1;v.scooter.rotation.y=v.dir===1?-Math.PI/2:Math.PI/2}}});
 npcs.forEach(o=>{o.t+=dt*.5;const nx=o.base.x+Math.sin(o.t)*3,nz=o.base.z+Math.sin(o.t*.7)*1.2;const crowdHit=npcs.some(q=>q!==o&&circleHit(nx,nz,.5,q.n.position.x,q.n.position.z,.5));const vehicleHit=trafficNPCs.some(v=>circleHit(nx,nz,.5,v.scooter.position.x,v.scooter.position.z,1));if(!isBlocked(nx,nz,.48)&&!crowdHit&&!vehicleHit){o.n.position.set(nx,0,nz);o.last.set(nx,0,nz)}else{o.n.position.copy(o.last);o.t+=dt*1.5}o.n.rotation.y=Math.atan2(Math.cos(o.t)*3,Math.cos(o.t*.7)*.84);const stride=Math.sin(o.t*5)*.42;o.n.userData.walkLegs.forEach((l,k)=>l.rotation.x=stride*(k===0?1:-1));o.n.userData.walkArms.forEach(a=>a.rotation.x=-stride*.65*(a.userData.side))});
 let x=jx+(keys.d?1:0)-(keys.a?1:0),y=jy+(keys.s?1:0)-(keys.w?1:0),len=Math.hypot(x,y);if(len>1){x/=len;y/=len}
 const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)),right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));const move=right.multiplyScalar(x).add(forward.multiplyScalar(-y));

@@ -52,6 +52,7 @@ private:
     float DayLengthMinutes = 24.0f;
     float PoliceFlashTimer = 0.0f;
     bool bNightLightsOn = false;
+    bool bPoliceRedPhase = false;
 
     UPROPERTY(Transient)
     TArray<TObjectPtr<UPointLightComponent>> StreetLights;

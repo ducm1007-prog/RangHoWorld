@@ -1,0 +1,37 @@
+# RangHoWorld — Realism implementation status
+
+This document records what is actually implemented in the Unreal Engine C++ foundation.
+It is not a claim of GTA 6 visual or simulation parity.
+
+## Implemented in source
+
+- Procedural low-relief coastal-delta terrain mesh with configurable grid resolution and height amplitude.
+- Terrain height sampling includes broad natural undulation, a raised bank, a shallow canal depression, and a drainage depression.
+- A road mesh follows the sampled terrain profile instead of using a flat road slab.
+- Two sidewalk meshes are generated beside the road.
+- Separate physical-material overrides are assigned to soil, asphalt, and sidewalks.
+- Rain intensity can be set through `SetRainIntensity(0..1)`; it interpolates the configured dry/wet friction values.
+- Ground, asphalt, and sidewalk material slots are exposed for project-authored PBR materials.
+- The old oversized placeholder road slab was removed so it no longer covers the generated road.
+
+## Not yet implemented / not verified
+
+- No production PBR texture set is included or assigned. The exposed material slots still need authored materials with base colour, normal, roughness, ambient occlusion, and suitable tiling.
+- Terrain shape is procedural approximation, not a surveyed or GIS-derived Sông Đốc heightmap.
+- No puddle simulation, tire deformation, mud displacement, water flow, or physically based rain accumulation.
+- Rain intensity is not yet connected to a complete weather controller.
+- No Chaos vehicle class, suspension tuning, tire model, crash deformation, or vehicle handling tests are included in this change.
+- The procedural town buildings are still block-based placeholders; this change does not make them photorealistic.
+- The Unreal project has not been compiled or opened in Unreal Editor in this environment. Runtime behaviour and API compatibility must be verified in the target Unreal Engine version.
+
+## Editor setup required
+
+1. Open the project with an Unreal Engine version that includes the Procedural Mesh Component plugin.
+2. Build the C++ project and fix any engine-version API differences reported by the compiler.
+3. Create PBR materials for soil/mud, asphalt, and sidewalk, then assign them to the terrain actor's exposed material properties.
+4. Connect the weather system's rain value to `SetRainIntensity`.
+5. Test collision, slopes, road seams, wet/dry friction transitions, and mobile performance in a packaged build.
+
+## Performance note
+
+The terrain is one generated mesh section with a configurable grid (default 160 x 160). This is suitable as a foundation, not a final large-world streaming solution. Production terrain should be split into streamed tiles with level-of-detail and collision budgets.

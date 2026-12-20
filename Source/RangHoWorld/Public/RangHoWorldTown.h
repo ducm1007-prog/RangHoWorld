@@ -14,6 +14,8 @@ class RANGHOWORLD_API ARangHoWorldTown : public AActor
 
 public:
     ARangHoWorldTown();
+    virtual void BeginPlay() override;
+    virtual void Tick(float DeltaSeconds) override;
 
 protected:
     virtual void OnConstruction(const FTransform& Transform) override;
@@ -44,5 +46,8 @@ protected:
 
 private:
     void BuildTown();
+    void UpdateNightLights();
+    float DayClockHours = 6.0f;
+    float DayLengthMinutes = 24.0f;
     UStaticMeshComponent* AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision = true, UMaterialInterface* SurfaceMaterial = nullptr);
 };

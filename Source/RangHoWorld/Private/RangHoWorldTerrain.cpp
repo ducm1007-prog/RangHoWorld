@@ -3,6 +3,8 @@
 #include "PhysicsEngine/PhysicalMaterial.h"
 #include "Components/SceneComponent.h"
 #include "Materials/MaterialInterface.h"
+#include "Materials/Material.h"
+#include "Components/PrimitiveComponent.h"
 
 ARangHoWorldTerrain::ARangHoWorldTerrain()
 {

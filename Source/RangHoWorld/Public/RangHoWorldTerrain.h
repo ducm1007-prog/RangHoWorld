@@ -51,8 +51,8 @@ protected:
     UPROPERTY(EditAnywhere, Category="Terrain|Materials")
     TObjectPtr<UMaterialInterface> SidewalkPBR;
 
-    UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="16", ClampMax="256"))
-    int32 GridResolution = 160;
+    UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="16", ClampMax="1024"))
+    int32 GridResolution = 512;
 
     UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="5000.0"))
     float WorldWidth = 1400000.0f;

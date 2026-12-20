@@ -40,6 +40,13 @@ ARangHoWorldSky::ARangHoWorldSky()
     VolumetricClouds->SetMobility(EComponentMobility::Movable);
 }
 
+void ARangHoWorldSky::BeginPlay()
+{
+    Super::BeginPlay();
+    DayClockHours = FMath::Fmod(StartingHour, 24.0f);
+    UpdateSky();
+}
+
 void ARangHoWorldSky::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);

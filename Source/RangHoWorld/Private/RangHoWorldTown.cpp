@@ -73,10 +73,10 @@ void ARangHoWorldTown::BuildTown()
         if (Part) Part->DestroyComponent();
 
     // Flat coastal delta ground, paved arterial roads, side streets and canal.
-    AddBlock(TEXT("MarketStreet"), FVector(-1800,0,8), FVector(18,520,0.12f), FLinearColor::White, true, AsphaltMaterial);
-    AddBlock(TEXT("CanalWater"), FVector(0,3650,-18), FVector(720,82,0.12f), FLinearColor(0.035f,0.19f,0.24f), false);
-    AddBlock(TEXT("RiverPromenade"), FVector(0,3450,15), FVector(720,12,0.18f), FLinearColor::White, true, SidewalkMaterial);
-    AddBlock(TEXT("BridgeDeck"), FVector(0,3650,45), FVector(95,14,0.65f), FLinearColor(0.28f,0.29f,0.29f));
+    AddBlock(TEXT("MarketStreet"), FVector(-180000,0,8), FVector(18,520,0.12f), FLinearColor::White, true, AsphaltMaterial);
+    AddBlock(TEXT("CanalWater"), FVector(0,365000,-18), FVector(720,82,0.12f), FLinearColor(0.035f,0.19f,0.24f), false);
+    AddBlock(TEXT("RiverPromenade"), FVector(0,345000,15), FVector(720,12,0.18f), FLinearColor::White, true, SidewalkMaterial);
+    AddBlock(TEXT("BridgeDeck"), FVector(0,365000,45), FVector(95,14,0.65f), FLinearColor(0.28f,0.29f,0.29f));
 
     const FLinearColor WallA(0.72f,0.66f,0.53f);
     const FLinearColor WallB(0.58f,0.65f,0.62f);
@@ -90,8 +90,8 @@ void ARangHoWorldTown::BuildTown()
     {
         for (int32 I=0; I<HousesPerRow; ++I)
         {
-            const float X = -5600.0f + I*1450.0f;
-            const float Y = (Row<2 ? -1850.0f : 1850.0f) + (Row%2)*420.0f;
+            const float X = (-5600.0f + I*1450.0f)*100.0f;
+            const float Y = ((Row<2 ? -1850.0f : 1850.0f) + (Row%2)*420.0f)*100.0f;
             const float H = (I%3==0) ? 720.0f : 560.0f;
             const FLinearColor Wall = (I%3==0) ? WallA : ((I%3==1) ? WallB : WallC);
             const FName Prefix(*FString::Printf(TEXT("TubeHouse_%02d_%02d"),Row,I));
@@ -120,14 +120,14 @@ void ARangHoWorldTown::BuildTown()
     {
         const float Y=-3900.0f+Road*1250.0f;
         AddBlock(FName(*FString::Printf(TEXT("SaigonBoulevard_%02d"),Road)),
-            FVector(0.0f,Y*100.0f,12.0f),FVector(140.0f,5.8f,0.16f),
+            FVector(0.0f,Y*100.0f,12.0f),FVector(14000.0f,14.0f,0.16f),
             FLinearColor(0.105f,0.115f,0.12f),false,AsphaltMaterial);
     }
     for (int32 Road=0; Road<9; ++Road)
     {
         const float X=-6000.0f+Road*1450.0f;
         AddBlock(FName(*FString::Printf(TEXT("SaigonCrossStreet_%02d"),Road)),
-            FVector(X*100.0f,0.0f,13.0f),FVector(5.2f,98.0f,0.16f),
+            FVector(X*100.0f,0.0f,13.0f),FVector(12.0f,10000.0f,0.16f),
             FLinearColor(0.11f,0.12f,0.125f),false,AsphaltMaterial);
     }
 
@@ -227,36 +227,36 @@ void ARangHoWorldTown::BuildTown()
     }
 
     // Market hall, seafood stalls, fishing piers and simple waterfront sheds.
-    AddBlock(TEXT("MarketHall"), FVector(-1800,-900,240), FVector(10,8,4.8f), FLinearColor(0.64f,0.57f,0.43f));
-    AddBlock(TEXT("MarketRoof"), FVector(-1800,-900,500), FVector(10.8f,8.8f,0.38f), Roof);
+    AddBlock(TEXT("MarketHall"), FVector(-180000,-90000,240), FVector(10,8,4.8f), FLinearColor(0.64f,0.57f,0.43f));
+    AddBlock(TEXT("MarketRoof"), FVector(-180000,-90000,500), FVector(10.8f,8.8f,0.38f), Roof);
     for (int32 Stall=0; Stall<6; ++Stall)
     {
-        const float X=-2450.0f+Stall*260.0f;
-        AddBlock(FName(*FString::Printf(TEXT("SeafoodStall_%d"),Stall)),FVector(X,-1200,95),FVector(1.0f,1.1f,1.9f),FLinearColor(0.58f,0.39f,0.23f));
-        AddBlock(FName(*FString::Printf(TEXT("StallCanopy_%d"),Stall)),FVector(X,-1200,210),FVector(1.3f,1.4f,0.12f),FLinearColor(0.72f,0.22f,0.10f),false);
+        const float X=(-2450.0f+Stall*260.0f)*100.0f;
+        AddBlock(FName(*FString::Printf(TEXT("SeafoodStall_%d"),Stall)),FVector(X,-120000,95),FVector(1.0f,1.1f,1.9f),FLinearColor(0.58f,0.39f,0.23f));
+        AddBlock(FName(*FString::Printf(TEXT("StallCanopy_%d"),Stall)),FVector(X,-120000,210),FVector(1.3f,1.4f,0.12f),FLinearColor(0.72f,0.22f,0.10f),false);
     }
     for (int32 Pier=0; Pier<4; ++Pier)
     {
-        const float X=-3000.0f+Pier*1900.0f;
-        AddBlock(FName(*FString::Printf(TEXT("FishingPier_%d"),Pier)),FVector(X,3300,20),FVector(2.4f,10.0f,0.25f),FLinearColor(0.30f,0.20f,0.12f));
+        const float X=(-3000.0f+Pier*1900.0f)*100.0f;
+        AddBlock(FName(*FString::Printf(TEXT("FishingPier_%d"),Pier)),FVector(X,330000,20),FVector(2.4f,10.0f,0.25f),FLinearColor(0.30f,0.20f,0.12f));
         for (int32 Post=0; Post<5; ++Post)
-            AddBlock(FName(*FString::Printf(TEXT("PierPost_%d_%d"),Pier,Post)),FVector(X-180+Post*90,3300,100),FVector(0.16f,0.16f,1.8f),FLinearColor(0.20f,0.15f,0.10f));
+            AddBlock(FName(*FString::Printf(TEXT("PierPost_%d_%d"),Pier,Post)),FVector(X-180+Post*90,330000,100),FVector(0.16f,0.16f,1.8f),FLinearColor(0.20f,0.15f,0.10f));
     }
 
     // Roadside palms, utility poles and streetlights to establish the coastal streetscape.
     for (int32 I=0; I<18; ++I)
     {
-        const float X=-6200.0f+I*720.0f;
-        AddBlock(FName(*FString::Printf(TEXT("PalmTrunk_%d"),I)),FVector(X,520,210),FVector(0.30f,0.30f,4.2f),FLinearColor(0.28f,0.18f,0.09f));
-        AddBlock(FName(*FString::Printf(TEXT("PalmCrown_%d"),I)),FVector(X,520,455),FVector(1.8f,1.8f,0.42f),FLinearColor(0.10f,0.24f,0.10f),false);
-        AddBlock(FName(*FString::Printf(TEXT("PowerPole_%d"),I)),FVector(X, -420,340),FVector(0.12f,0.12f,6.8f),FLinearColor(0.20f,0.19f,0.16f));
+        const float X=(-6200.0f+I*720.0f)*100.0f;
+        AddBlock(FName(*FString::Printf(TEXT("PalmTrunk_%d"),I)),FVector(X,52000,210),FVector(0.30f,0.30f,4.2f),FLinearColor(0.28f,0.18f,0.09f));
+        AddBlock(FName(*FString::Printf(TEXT("PalmCrown_%d"),I)),FVector(X,52000,455),FVector(1.8f,1.8f,0.42f),FLinearColor(0.10f,0.24f,0.10f),false);
+        AddBlock(FName(*FString::Printf(TEXT("PowerPole_%d"),I)),FVector(X, -42000,340),FVector(0.12f,0.12f,6.8f),FLinearColor(0.20f,0.19f,0.16f));
     }
 \n
     // Warm street lighting with movable shadow-casting fixtures.
     for (int32 I=0; I<14; ++I)
     {
-        const float X=-6300.0f+I*950.0f;
-        const float Y=(I%2==0) ? -650.0f : 650.0f;
+        const float X=(-6300.0f+I*950.0f)*100.0f;
+        const float Y=((I%2==0) ? -650.0f : 650.0f)*100.0f;
         const float ArmSide=(Y<0.0f)?1.0f:-1.0f;
         AddBlock(FName(*FString::Printf(TEXT("LampPole_%02d"),I)),
             FVector(X,Y,390.0f),FVector(0.11f,0.11f,7.8f),FLinearColor(0.14f,0.15f,0.16f));
@@ -276,13 +276,13 @@ void ARangHoWorldTown::BuildTown()
     }
 
     // Police checkpoint and marked patrol-car blockout; replace with final licensed assets.
-    AddBlock(TEXT("PoliceCheckpoint"),FVector(3900.0f,-1050.0f,180.0f),
+    AddBlock(TEXT("PoliceCheckpoint"),FVector(390000.0f,-105000.0f,180.0f),
         FVector(8.0f,5.0f,3.6f),FLinearColor(0.78f,0.80f,0.82f));
-    AddBlock(TEXT("PoliceBlueBand"),FVector(3900.0f,-1310.0f,190.0f),
+    AddBlock(TEXT("PoliceBlueBand"),FVector(390000.0f,-131000.0f,190.0f),
         FVector(7.8f,0.12f,0.48f),FLinearColor(0.03f,0.12f,0.42f),false);
-    AddBlock(TEXT("PoliceSign"),FVector(3900.0f,-1320.0f,330.0f),
+    AddBlock(TEXT("PoliceSign"),FVector(390000.0f,-132000.0f,330.0f),
         FVector(3.2f,0.10f,0.55f),FLinearColor(0.04f,0.12f,0.28f),false);
-    const FVector Patrol(3300.0f,-720.0f,65.0f);
+    const FVector Patrol(330000.0f,-72000.0f,65.0f);
     AddBlock(TEXT("PolicePatrolBody"),Patrol,FVector(4.6f,2.0f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
     AddBlock(TEXT("PolicePatrolHood"),Patrol+FVector(145.0f,0.0f,42.0f),
         FVector(1.55f,1.95f,0.22f),FLinearColor(0.03f,0.12f,0.34f));

@@ -63,7 +63,9 @@ void ARangHoWorldSky::UpdateSky()
 
     const float SunHeight = FMath::Sin(FMath::DegreesToRadians(SolarPitch));
     const float Daylight = FMath::Clamp((SunHeight + 0.12f) / 0.42f, 0.015f, 1.0f);
-    // Keep the night genuinely dark; street lamps provide local pools of light.\n    Sun->SetIntensity(120000.0f * FMath::Square(Daylight));\n    SkyLight->SetIntensity(FMath::Lerp(0.035f, 1.0f, Daylight));
+    // Keep the night genuinely dark; street lamps provide local pools of light.
+    Sun->SetIntensity(120000.0f * FMath::Square(Daylight));
+    SkyLight->SetIntensity(FMath::Lerp(0.035f, 1.0f, Daylight));
     Sun->SetLightColor(FLinearColor::LerpUsingHSV(
         FLinearColor(0.32f, 0.40f, 0.62f),
         FLinearColor(1.0f, 0.91f, 0.76f),

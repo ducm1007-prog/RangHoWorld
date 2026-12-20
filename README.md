@@ -43,3 +43,7 @@ It now includes a procedural delta-terrain mesh, road and sidewalk meshes, and d
 - **Police traffic:** a moving patrol vehicle has alternating red/blue emergency beacons.
 
 These features are part of the browser prototype in index.html; they are not evidence of a finished Unreal build. They have passed a JavaScript module syntax check, but have not been play-tested in a browser or on iPhone.
+
+## Publish the browser prototype
+
+A GitHub Actions workflow is included at `.github/workflows/pages.yml`. To publish it, open the repository Settings → Pages and set the build/deployment source to **GitHub Actions**. The workflow then deploys the static prototype whenever the main branch receives a change to the game or its documentation. The public play URL should only be shared after the first deployment succeeds.

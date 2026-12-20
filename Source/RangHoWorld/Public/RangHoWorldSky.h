@@ -18,6 +18,7 @@ class RANGHOWORLD_API ARangHoWorldSky : public AActor
 
 public:
     ARangHoWorldSky();
+    virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
 
 protected:

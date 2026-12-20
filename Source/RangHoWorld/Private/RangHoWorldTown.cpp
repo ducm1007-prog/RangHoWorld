@@ -5,7 +5,6 @@
 #include "Components/PointLightComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/SceneComponent.h"
-#include "Engine/PointLight.h"
 #include "Engine/World.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -62,6 +61,12 @@ void ARangHoWorldTown::BuildTown()
     if (!CubeMesh) return;
 
     // Clear generated construction components before rebuilding in the editor.
+    TArray<UPointLightComponent*> ExistingLights;
+    GetComponents<UPointLightComponent>(ExistingLights);
+    for (UPointLightComponent* Light : ExistingLights)
+        if (Light) Light->DestroyComponent();
+    StreetLights.Reset();
+    PoliceFlashers.Reset();
     TArray<UStaticMeshComponent*> Existing;
     GetComponents<UStaticMeshComponent>(Existing);
     for (UStaticMeshComponent* Part : Existing)
@@ -149,6 +154,7 @@ void ARangHoWorldTown::BuildTown()
         Lamp->SetCastShadows(true);
         Lamp->SetCastVolumetricShadow(true);
         Lamp->RegisterComponent();
+        StreetLights.Add(Lamp);
     }
 
     // Police checkpoint and marked patrol-car blockout; replace with final licensed assets.
@@ -166,4 +172,71 @@ void ARangHoWorldTown::BuildTown()
         FVector(2.05f,1.65f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
     AddBlock(TEXT("PoliceLightBar"),Patrol+FVector(-10.0f,0.0f,125.0f),
         FVector(0.72f,0.34f,0.12f),FLinearColor(0.04f,0.12f,0.85f),false);
+
+    // Four dark wheels and front/rear bumpers make the patrol-car blockout readable.
+    for (int32 Wheel=0; Wheel<4; ++Wheel)
+    {
+        const float WheelX = (Wheel<2) ? -125.0f : 135.0f;
+        const float WheelY = (Wheel%2==0) ? -105.0f : 105.0f;
+        AddBlock(FName(*FString::Printf(TEXT("PoliceWheel_%d"),Wheel)),
+            Patrol+FVector(WheelX,WheelY,-12.0f),FVector(0.48f,0.20f,0.48f),
+            FLinearColor(0.025f,0.028f,0.03f),true);
+    }
+    AddBlock(TEXT("PoliceFrontBumper"),Patrol+FVector(245.0f,0.0f,-8.0f),
+        FVector(0.18f,2.05f,0.18f),FLinearColor(0.12f,0.13f,0.14f));
+    AddBlock(TEXT("PoliceRearBumper"),Patrol+FVector(-245.0f,0.0f,-8.0f),
+        FVector(0.18f,2.05f,0.18f),FLinearColor(0.12f,0.13f,0.14f));
+
+    const auto AddFlasher = [this, &Patrol](FName Name, FVector Offset, FLinearColor Color)
+    {
+        UPointLightComponent* Flasher = NewObject<UPointLightComponent>(this,Name);
+        Flasher->SetupAttachment(RootComponent);
+        Flasher->SetRelativeLocation(Patrol+Offset);
+        Flasher->SetMobility(EComponentMobility::Movable);
+        Flasher->SetLightColor(Color);
+        Flasher->SetIntensity(0.0f);
+        Flasher->SetAttenuationRadius(1150.0f);
+        Flasher->SetCastShadows(false);
+        Flasher->RegisterComponent();
+        PoliceFlashers.Add(Flasher);
+    };
+    AddFlasher(TEXT("PoliceRedFlasher"),FVector(-10.0f,-52.0f,145.0f),FLinearColor(1.0f,0.015f,0.01f));
+    AddFlasher(TEXT("PoliceBlueFlasher"),FVector(-10.0f,52.0f,145.0f),FLinearColor(0.015f,0.12f,1.0f));
+}
+
+void ARangHoWorldTown::BeginPlay()
+{
+    Super::BeginPlay();
+    DayClockHours = 6.0f;
+    UpdateNightLights();
+}
+
+void ARangHoWorldTown::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+
+    const float SafeDayLength = FMath::Max(1.0f,DayLengthMinutes);
+    DayClockHours = FMath::Fmod(DayClockHours + (DeltaSeconds/(SafeDayLength*60.0f))*24.0f,24.0f);
+    const bool bShouldBeNight = (DayClockHours >= 18.0f || DayClockHours < 6.0f);
+    if (bShouldBeNight != bNightLightsOn)
+        UpdateNightLights();
+
+    PoliceFlashTimer += DeltaSeconds;
+    if (PoliceFlashTimer >= 0.28f)
+    {
+        PoliceFlashTimer = 0.0f;
+        const bool bRedPhase = (FMath::Fmod(DayClockHours*3600.0f + GetWorld()->GetTimeSeconds(),0.56f) < 0.28f);
+        for (int32 Index=0; Index<PoliceFlashers.Num(); ++Index)
+        {
+            if (PoliceFlashers[Index])
+                PoliceFlashers[Index]->SetIntensity((Index==0)==bRedPhase ? 18000.0f : 0.0f);
+        }
+    }
+}
+
+void ARangHoWorldTown::UpdateNightLights()
+{
+    bNightLightsOn = (DayClockHours >= 18.0f || DayClockHours < 6.0f);
+    for (UPointLightComponent* Lamp : StreetLights)
+        if (Lamp) Lamp->SetVisibility(bNightLightsOn);
 }

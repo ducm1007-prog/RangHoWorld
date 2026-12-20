@@ -82,8 +82,45 @@ try {
   }
 }
 let GLTFLoader=null;
-try{({GLTFLoader}=await import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js'))}catch(e){console.warn('GLTFLoader unavailable; imported vehicle models disabled',e)}
+try{({GLTFLoader}=await import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js'))}catch(e){console.warn('GLTFLoader unavailable; imported vehicle and NPC models disabled',e)}
 const gltfLoader=GLTFLoader?new GLTFLoader():null;
+let SkeletonUtils=null;
+try{({clone:cloneSkinned}=await import('https://esm.sh/three@0.160.0/examples/jsm/utils/SkeletonUtils.js'))}catch(e){console.warn('Skeleton clone helper unavailable',e)}
+let cloneSkinned=null;
+const npcModelUrls=[
+ 'https://models.vinish.dev/people/casual-man.glb',
+ 'https://models.vinish.dev/people/casual-woman.glb',
+ 'https://models.vinish.dev/people/business-man.glb',
+ 'https://models.vinish.dev/people/business-woman.glb',
+ 'https://models.vinish.dev/people/construction-worker.glb',
+ 'https://models.vinish.dev/people/doctor.glb',
+ 'https://models.vinish.dev/people/runner.glb'
+];
+const npcModelCache=new Map(),npcMixers=[];
+async function loadClothedNPC(n,index){
+ if(!gltfLoader)return false;
+ const url=npcModelUrls[index%npcModelUrls.length];
+ try{
+  let promise=npcModelCache.get(url);if(!promise){promise=gltfLoader.loadAsync(url);npcModelCache.set(url,promise)}
+  const gltf=await promise;const model=cloneSkinned?cloneSkinned(gltf.scene):gltf.scene.clone(true);
+  const bounds=new THREE.Box3().setFromObject(model),height=bounds.max.y-bounds.min.y;
+  if(height>0)model.scale.setScalar(1.78/height);
+  model.position.y=0;
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  while(n.children.length){const child=n.children[0];n.remove(child)}
+  n.add(model);
+  if(gltf.animations?.length){
+   const mixer=new THREE.AnimationMixer(model);
+   const find=name=>gltf.animations.find(a=>a.name.toLowerCase()===name.toLowerCase());
+   const idle=find('Idle'),walk=find('Walk'),run=find('Run');
+   const idleAction=idle?mixer.clipAction(idle):null,walkAction=walk?mixer.clipAction(walk):null,runAction=run?mixer.clipAction(run):null;
+   (idleAction||walkAction||runAction)?.play();
+   npcMixers.push(mixer);n.userData.animation={mixer,idleAction,walkAction,runAction,current:idleAction||walkAction||runAction};
+  }
+  n.userData.realClothedModel=true;return true;
+ }catch(err){console.warn('Clothed NPC model load failed',url,err);return false}
+}
+
 const vehicleModelUrls={
  sedan:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/sedan/sedan.glb',
  pickup:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/truck_flat/truck_flat.glb',
@@ -288,7 +325,7 @@ makeBicycle(21,2);
 // Giao thông NPC: xe máy nhiều kiểu và ô tô/pickup/xe khách có tài xế.
 const trafficNPCs=[];
 function seatDriver(vehicle,index,scale=.62){
- const d=makeNPC(index);scene.remove(d);vehicle.add(d);d.position.set(0,.35,-.05);d.scale.setScalar(scale);d.rotation.y=Math.PI;
+ const d=makeNPC(index);loadClothedNPC(d,index);scene.remove(d);vehicle.add(d);d.position.set(0,.35,-.05);d.scale.setScalar(scale);d.rotation.y=Math.PI;
  d.userData.walkLegs.forEach(l=>l.rotation.x=.9);d.userData.walkArms.forEach(a=>{a.rotation.x=.9;a.rotation.z=0});return d;
 }
 function makeTrafficCar(x,z,color,type='sedan',index=40){
@@ -345,7 +382,7 @@ function makeNPC(i){
  n.userData.walkLegs=walkLegs;n.userData.walkArms=walkArms;
  n.position.set(-130+(i%5)*58,0,i%2?12:-12);scene.add(n);return n;
 }
-const npcs=[];for(let i=0;i<36;i++){const n=makeNPC(i);npcs.push({n,base:n.position.clone(),t:i*.8,last:n.position.clone()})}
+const npcs=[];for(let i=0;i<36;i++){const n=makeNPC(i);loadClothedNPC(n,i);npcs.push({n,base:n.position.clone(),t:i*.8,last:n.position.clone()})}
 // Tiệm tạp hoá ven đường, có quầy và kệ bim bim tương tác
 const shop=new THREE.Group();shop.position.set(0,0,-19);
 block(9,3.8,7,material(0xe5d4ad),0,1.9,0,shop);block(9.4,.35,7.4,roof,0,3.95,0,shop);
@@ -356,7 +393,7 @@ const signTex=new THREE.CanvasTexture(sign);const signMesh=new THREE.Mesh(new TH
 for(let row=0;row<2;row++){block(5,.12,.65,boatMetal,-.5,.9+row*.9,2.65,shop);for(let j=0;j<9;j++){const packet=block(.32,.48,.18,material([0xe94c31,0xf2c83d,0x42a5d4,0x5aa45b][j%4]),-2.55+j*.52,1.2+row*.9,2.55,shop);packet.rotation.z=(j%3-1)*.08}}
 scene.add(shop);
 const shopkeeper=makeNPC(31);shopkeeper.position.set(0,0,-17.0);shopkeeper.rotation.y=Math.PI;scene.add(shopkeeper);
-const shopCustomer=makeNPC(32);shopCustomer.position.set(-1.35,0,-17.4);shopCustomer.rotation.y=.5;scene.add(shopCustomer);
+const shopCustomer=makeNPC(32);loadClothedNPC(shopCustomer,32);shopCustomer.position.set(-1.35,0,-17.4);shopCustomer.rotation.y=.5;scene.add(shopCustomer);
 const snackItems=[{name:'Bim bim',price:500},{name:'Nước ngọt',price:1000},{name:'Kẹo',price:300}];
 let cash=5000,stockBought=0;
 const inventory={};let hunger=100;let saveClock=0;

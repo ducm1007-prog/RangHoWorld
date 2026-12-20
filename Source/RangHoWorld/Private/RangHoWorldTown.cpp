@@ -120,14 +120,14 @@ void ARangHoWorldTown::BuildTown()
     {
         const float Y=-3900.0f+Road*1250.0f;
         AddBlock(FName(*FString::Printf(TEXT("SaigonBoulevard_%02d"),Road)),
-            FVector(0.0f,Y,12.0f),FVector(140.0f,5.8f,0.16f),
+            FVector(0.0f,Y*100.0f,12.0f),FVector(140.0f,5.8f,0.16f),
             FLinearColor(0.105f,0.115f,0.12f),false,AsphaltMaterial);
     }
     for (int32 Road=0; Road<9; ++Road)
     {
         const float X=-6000.0f+Road*1450.0f;
         AddBlock(FName(*FString::Printf(TEXT("SaigonCrossStreet_%02d"),Road)),
-            FVector(X,0.0f,13.0f),FVector(5.2f,98.0f,0.16f),
+            FVector(X*100.0f,0.0f,13.0f),FVector(5.2f,98.0f,0.16f),
             FLinearColor(0.11f,0.12f,0.125f),false,AsphaltMaterial);
     }
 
@@ -136,9 +136,9 @@ void ARangHoWorldTown::BuildTown()
     {
         const int32 Col=Tower%5, Row=Tower/5;
         const float X=-1050.0f+Col*520.0f, Y=-1150.0f+Row*620.0f;
-        const float H=1050.0f+(Tower%4)*390.0f;
+        const float H=105000.0f+(Tower%4)*39000.0f;
         AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Core"),Tower)),
-            FVector(X,Y,H*0.5f),FVector(2.0f+(Tower%2)*0.35f,1.8f+(Tower%3)*0.2f,H/100.0f),
+            FVector(X*100.0f,Y*100.0f,H*0.5f),FVector(2.0f+(Tower%2)*0.35f,1.8f+(Tower%3)*0.2f,H/100.0f),
             (Tower%3==0)?TowerGlass:Concrete);
         AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Crown"),Tower)),
             FVector(X,Y,H+18.0f),FVector(2.12f,1.92f,0.28f),
@@ -150,17 +150,17 @@ void ARangHoWorldTown::BuildTown()
     }
 
     // Landmark tower silhouette and riverside mixed-use neighborhood.
-    AddBlock(TEXT("SaigonLandmarkPodium"),FVector(2250.0f,1550.0f,210.0f),
+    AddBlock(TEXT("SaigonLandmarkPodium"),FVector(225000.0f,155000.0f,210.0f),
         FVector(8.0f,7.0f,4.2f),Concrete);
-    AddBlock(TEXT("SaigonLandmarkTower"),FVector(2250.0f,1550.0f,1040.0f),
-        FVector(2.5f,2.4f,16.0f),TowerGlass);
-    AddBlock(TEXT("SaigonLandmarkCrown"),FVector(2250.0f,1550.0f,1880.0f),
+    AddBlock(TEXT("SaigonLandmarkTower"),FVector(225000.0f,155000.0f,104000.0f),
+        FVector(2.5f,2.4f,160.0f),TowerGlass);
+    AddBlock(TEXT("SaigonLandmarkCrown"),FVector(225000.0f,155000.0f,188000.0f),
         FVector(0.75f,0.75f,1.0f),WarmFacade,false);
     for (int32 Block=0; Block<8; ++Block)
     {
         const float X=2850.0f+(Block%4)*680.0f;
         const float Y=1050.0f+(Block/4)*720.0f;
-        const float H=280.0f+(Block%3)*95.0f;
+        const float H=28000.0f+(Block%3)*9500.0f;
         AddBlock(FName(*FString::Printf(TEXT("RiversideMixedUse_%02d"),Block)),
             FVector(X,Y,H*0.5f),FVector(4.8f,3.8f,H/100.0f),
             (Block%2==0)?WarmFacade:WallB);
@@ -171,7 +171,7 @@ void ARangHoWorldTown::BuildTown()
     {
         const int32 Row=Shop/8, Col=Shop%8;
         const float X=-5550.0f+Col*360.0f, Y=2450.0f+Row*470.0f;
-        const float H=260.0f+(Shop%4)*55.0f;
+        const float H=2600.0f+(Shop%4)*550.0f;
         AddBlock(FName(*FString::Printf(TEXT("CholonShop_%02d"),Shop)),
             FVector(X,Y,H*0.5f),FVector(2.5f,2.0f,H/100.0f),
             (Shop%3==0)?WarmFacade:WallA);
@@ -189,25 +189,25 @@ void ARangHoWorldTown::BuildTown()
             FVector(X,Y,90.0f),FVector(5.8f,5.2f,1.8f),Concrete);
         for (int32 Tower=0; Tower<3; ++Tower)
         {
-            const float H=520.0f+(Tower%2)*180.0f;
+            const float H=52000.0f+(Tower%2)*18000.0f;
             AddBlock(FName(*FString::Printf(TEXT("NewCityTower_%02d_%02d"),Block,Tower)),
                 FVector(X-170.0f+Tower*170.0f,Y,H*0.5f),
                 FVector(1.15f,1.25f,H/100.0f),TowerGlass);
         }
         AddBlock(FName(*FString::Printf(TEXT("NewCityPark_%02d"),Block)),
-            FVector(X+340.0f,Y+280.0f,22.0f),FVector(2.4f,2.0f,0.18f),Green,false);
+            FVector((X+340.0f)*100.0f,(Y+280.0f)*100.0f,22.0f),FVector(2.4f,2.0f,0.18f),Green,false);
     }
 
     // Elevated expressway and additional river crossings.
-    AddBlock(TEXT("SaigonElevatedExpressway"),FVector(-500.0f,-2700.0f,185.0f),
+    AddBlock(TEXT("SaigonElevatedExpressway"),FVector(-50000.0f,-270000.0f,185.0f),
         FVector(72.0f,5.0f,0.42f),FLinearColor(0.25f,0.27f,0.28f),true,AsphaltMaterial);
     for (int32 Pier=0; Pier<12; ++Pier)
         AddBlock(FName(*FString::Printf(TEXT("ExpresswayPier_%02d"),Pier)),
-            FVector(-3800.0f+Pier*600.0f,-2700.0f,90.0f),
+            FVector((-3800.0f+Pier*600.0f)*100.0f,-270000.0f,90.0f),
             FVector(0.55f,0.65f,1.8f),Concrete);
-    AddBlock(TEXT("SaigonRiverBridgeWest"),FVector(-2600.0f,3650.0f,70.0f),
+    AddBlock(TEXT("SaigonRiverBridgeWest"),FVector(-260000.0f,365000.0f,70.0f),
         FVector(4.5f,22.0f,0.65f),Concrete);
-    AddBlock(TEXT("SaigonRiverBridgeEast"),FVector(2500.0f,3650.0f,82.0f),
+    AddBlock(TEXT("SaigonRiverBridgeEast"),FVector(250000.0f,365000.0f,82.0f),
         FVector(4.5f,22.0f,0.72f),Concrete);
 
     // Pocket parks and tree clusters.
@@ -215,14 +215,14 @@ void ARangHoWorldTown::BuildTown()
     {
         const float X=-5200.0f+(Park%5)*2450.0f, Y=-900.0f+(Park/5)*1900.0f;
         AddBlock(FName(*FString::Printf(TEXT("SaigonPocketPark_%02d"),Park)),
-            FVector(X,Y,18.0f),FVector(5.0f,3.6f,0.14f),Green,false);
+            FVector(X*100.0f,Y*100.0f,18.0f),FVector(5.0f,3.6f,0.14f),Green,false);
         for (int32 Tree=0; Tree<4; ++Tree)
         {
             const float TX=X-260.0f+(Tree%2)*520.0f, TY=Y-170.0f+(Tree/2)*340.0f;
             AddBlock(FName(*FString::Printf(TEXT("ParkTreeTrunk_%02d_%02d"),Park,Tree)),
-                FVector(TX,TY,115.0f),FVector(0.18f,0.18f,2.3f),FLinearColor(0.24f,0.14f,0.07f),false);
+                FVector(TX*100.0f,TY*100.0f,115.0f),FVector(0.18f,0.18f,2.3f),FLinearColor(0.24f,0.14f,0.07f),false);
             AddBlock(FName(*FString::Printf(TEXT("ParkTreeCanopy_%02d_%02d"),Park,Tree)),
-                FVector(TX,TY,250.0f),FVector(1.25f,1.25f,0.85f),Green,false);
+                FVector(TX*100.0f,TY*100.0f,250.0f),FVector(1.25f,1.25f,0.85f),Green,false);
         }
     }
 

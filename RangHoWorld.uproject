@@ -2,7 +2,7 @@
   "FileVersion": 3,
   "EngineAssociation": "",
   "Category": "Games",
-  "Description": "RangHoWorld - single-player open-world game set in Song Doc, Ca Mau.",
+  "Description": "RangHoWorld - single-player open world in a fictionalized high-detail Saigon.",
   "Modules": [
     { "Name": "RangHoWorld", "Type": "Runtime", "LoadingPhase": "Default" }
   ],

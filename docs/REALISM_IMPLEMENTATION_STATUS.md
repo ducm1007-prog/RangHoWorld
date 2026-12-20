@@ -35,3 +35,13 @@ It is not a claim of GTA 6 visual or simulation parity.
 ## Performance note
 
 The terrain is one generated mesh section with a configurable grid (default 160 x 160). This is suitable as a foundation, not a final large-world streaming solution. Production terrain should be split into streamed tiles with level-of-detail and collision budgets.
+
+
+## Police and night-light update
+
+- The town actor now advances its own 24-minute day cycle and toggles the 14 street fixtures on between 18:00 and 06:00.
+- Street fixtures are movable point lights with warm color, attenuation and shadow casting.
+- The police-car blockout now has four wheel shapes, bumpers, and alternating red/blue emergency point lights.
+- The police station/checkpoint and patrol car are still primitive-mesh blockouts, not final licensed vehicle/building assets.
+- Police NPC patrol routes, traffic stops, pursuit logic, siren audio, and a real police vehicle model are not implemented.
+- These changes have not been compiled or run in Unreal Editor; lighting quality, performance, and visual output remain unverified.

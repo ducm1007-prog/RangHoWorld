@@ -1,0 +1,36 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "RangHoWorldTown.generated.h"
+
+class UStaticMesh;
+class UMaterialInterface;
+
+UCLASS()
+class RANGHOWORLD_API ARangHoWorldTown : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    ARangHoWorldTown();
+
+protected:
+    virtual void OnConstruction(const FTransform& Transform) override;
+
+    UPROPERTY(EditAnywhere, Category="Town")
+    TObjectPtr<UStaticMesh> CubeMesh;
+
+    UPROPERTY(EditAnywhere, Category="Town")
+    TObjectPtr<UMaterialInterface> BuildingMaterial;
+
+    UPROPERTY(EditAnywhere, Category="Town")
+    int32 HouseRows = 4;
+
+    UPROPERTY(EditAnywhere, Category="Town")
+    int32 HousesPerRow = 8;
+
+private:
+    void BuildTown();
+    UStaticMeshComponent* AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision = true);
+};

@@ -11,4 +11,5 @@ class RANGHOWORLD_API ARangHoWorldGameMode : public AGameModeBase
 
 public:
     ARangHoWorldGameMode();
+    virtual void BeginPlay() override;
 };

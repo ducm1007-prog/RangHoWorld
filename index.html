@@ -146,7 +146,7 @@ async function loadVehicleModel(type,target){
   model.updateMatrixWorld(true);const b3=new THREE.Box3().setFromObject(model);
   model.position.x=-(b3.min.x+b3.max.x)/2;model.position.z=-(b3.min.z+b3.max.z)/2;model.position.y=-b3.min.y;
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if('roughness' in m)m.roughness=Math.max(.24,m.roughness);if('metalness' in m)m.metalness=Math.min(.55,m.metalness)})}}});
-  target.add(model);target.userData.importedModel=model;target.children.forEach(o=>{if(o!==model)o.visible=false});
+  target.add(model);target.userData.importedModel=model;target.children.forEach(o=>{if(o!==model&&!o.userData.keepVisible)o.visible=false});
   return true;
  }catch(err){console.warn('Vehicle GLB failed:',type,err);return false}
 }
@@ -396,7 +396,7 @@ const policeBlueMat=new THREE.MeshStandardMaterial({color:0x124cff,emissive:0x12
 const policeRedBeacon=block(.42,.14,.24,policeRedMat,-.27,2.48,-.18,policeUnit.scooter);
 const policeBlueBeacon=block(.42,.14,.24,policeBlueMat,.27,2.48,-.18,policeUnit.scooter);
 const policeRedLight=new THREE.PointLight(0xff1820,0,18,2);policeRedLight.position.set(-.27,2.65,-.18);policeUnit.scooter.add(policeRedLight);
-const policeBlueLight=new THREE.PointLight(0x174cff,0,18,2);policeBlueLight.position.set(.27,2.65,-.18);policeUnit.scooter.add(policeBlueLight);
+const policeBlueLight=new THREE.PointLight(0x174cff,0,18,2);policeBlueLight.position.set(.27,2.65,-.18);policeUnit.scooter.add(policeBlueLight);[policeRedBeacon,policeBlueBeacon,policeRedLight,policeBlueLight].forEach(o=>{o.userData.keepVisible=true});
 policeUnit.beacons={red:policeRedBeacon,blue:policeBlueBeacon,redLight:policeRedLight,blueLight:policeBlueLight};
 trafficNPCs.push(makeTrafficCar(-65,-2.0,0xe9e9e9,'ambulance',55));
 

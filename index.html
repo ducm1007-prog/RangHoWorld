@@ -483,21 +483,34 @@ function circleHit(x,z,r,ox,oz,or){const dx=x-ox,dz=z-oz,m=r+or;return dx*dx+dz*
 function boxCircleHit(x,z,r,cx,cz,hx,hz){const dx=Math.max(Math.abs(x-cx)-hx,0),dz=Math.max(Math.abs(z-cz)-hz,0);return dx*dx+dz*dz<r*r}
 function trafficBox(v,x=v.scooter.position.x,z=v.scooter.position.z){return {x,z,hx:v.halfLength||1.35,hz:v.halfWidth||.72}}
 function vehicleBlocked(x,z,r,ignore){
- if(isBlocked(x,z,r))return true;
  const mover=trafficNPCs.find(v=>v.scooter===ignore);
+ if(mover){for(const c of houseColliders){if(Math.abs(x-c.x)<c.hx+mover.halfLength&&Math.abs(z-c.z)<c.hz+mover.halfWidth)return true}}
+ else if(isBlocked(x,z,r))return true;
  for(const v of trafficNPCs){if(v.scooter===ignore)continue;const b=trafficBox(v);
   if(mover){const a=trafficBox(mover,x,z);if(Math.abs(a.x-b.x)<a.hx+b.hx&&Math.abs(a.z-b.z)<a.hz+b.hz)return true}
   else if(boxCircleHit(x,z,r,b.x,b.z,b.hx,b.hz))return true;
  }
  for(const o of npcs){if(o.n!==ignore&&o.health>0){
-  if(mover){const a=trafficBox(mover,x,z);if(Math.abs(a.x-o.n.position.x)<a.hx+.58&&Math.abs(a.z-o.n.position.z)<a.hz+.58)return true}
+  if(mover){if(Math.abs(x-o.n.position.x)<mover.halfLength+.58&&Math.abs(z-o.n.position.z)<mover.halfWidth+.58)return true}
   else if(circleHit(x,z,r,o.n.position.x,o.n.position.z,.58))return true;
  }}
- const fixed=[shopkeeper,shopCustomer];
- for(const n of fixed){if(n!==ignore){if(mover){const a=trafficBox(mover,x,z);if(Math.abs(a.x-n.position.x)<a.hx+.58&&Math.abs(a.z-n.position.z)<a.hz+.58)return true}else if(circleHit(x,z,r,n.position.x,n.position.z,.58))return true}}
- for(const g of displayVehicles){if(g!==ignore&&circleHit(x,z,r,g.position.x,g.position.z,.92))return true}
- if(riding){if(ignore!==bike&&circleHit(x,z,r,bike.position.x,bike.position.z,1.08))}
- else if(ignore!==player&&circleHit(x,z,r,player.position.x,player.position.z,.72))return true;
+ for(const n of [shopkeeper,shopCustomer]){if(n!==ignore){
+  if(mover){if(Math.abs(x-n.position.x)<mover.halfLength+.58&&Math.abs(z-n.position.z)<mover.halfWidth+.58)return true}
+  else if(circleHit(x,z,r,n.position.x,n.position.z,.58))return true;
+ }}
+ for(const g of displayVehicles){if(g!==ignore){
+  if(mover){if(boxCircleHit(g.position.x,g.position.z,.92,x,z,mover.halfLength,mover.halfWidth))return true}
+  else if(circleHit(x,z,r,g.position.x,g.position.z,.92))return true;
+ }}
+ if(riding){
+  if(ignore!==bike){
+   if(mover){if(boxCircleHit(bike.position.x,bike.position.z,1.08,x,z,mover.halfLength,mover.halfWidth))return true}
+   else if(circleHit(x,z,r,bike.position.x,bike.position.z,1.08))return true;
+  }
+ }else if(ignore!==player){
+  if(mover){if(boxCircleHit(player.position.x,player.position.z,.72,x,z,mover.halfLength,mover.halfWidth))return true}
+  else if(circleHit(x,z,r,player.position.x,player.position.z,.72))return true;
+ }
  return false
 }
 function npcOrVehicleBlocked(x,z,r,ignore){return vehicleBlocked(x,z,r,ignore)}

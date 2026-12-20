@@ -24,3 +24,11 @@ Tải toàn bộ thư mục lên dịch vụ hosting tĩnh có HTTPS (ví dụ G
 
 ## Lưu ý phạm vi
 Đây là prototype nền tảng, chưa phải bản đồ địa lý chính xác hay game hoàn chỉnh. Tài sản 3D đang được dựng thủ tục để kiểm chứng điều khiển và hiệu năng. Chưa có lưu tiến trình bền vững, kinh tế/nhà cửa, âm thanh, va chạm nâng cao hoặc multiplayer. Multiplayer cần máy chủ riêng và đồng bộ trạng thái thực tế ở giai đoạn sau.
+
+
+## Unreal Engine foundation (experimental)
+
+The repository also contains an experimental Unreal Engine C++ foundation under `Source/RangHoWorld`.
+It now includes a procedural delta-terrain mesh, road and sidewalk meshes, and dry/wet surface-friction parameters. This is separate from the browser prototype described above.
+
+**Important:** the Unreal project has not yet been compiled or tested in Unreal Editor. The terrain currently uses placeholder/default materials unless PBR materials are assigned in the editor. The town buildings remain procedural block placeholders. See [the realism implementation status](docs/REALISM_IMPLEMENTATION_STATUS.md) for the exact implemented scope and remaining work.

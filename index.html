@@ -84,9 +84,8 @@ try {
 let GLTFLoader=null;
 try{({GLTFLoader}=await import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js'))}catch(e){console.warn('GLTFLoader unavailable; imported vehicle and NPC models disabled',e)}
 const gltfLoader=GLTFLoader?new GLTFLoader():null;
-let SkeletonUtils=null;
-try{({clone:cloneSkinned}=await import('https://esm.sh/three@0.160.0/examples/jsm/utils/SkeletonUtils.js'))}catch(e){console.warn('Skeleton clone helper unavailable',e)}
 let cloneSkinned=null;
+try{({clone:cloneSkinned}=await import('https://esm.sh/three@0.160.0/examples/jsm/utils/SkeletonUtils.js'))}catch(e){console.warn('Skeleton clone helper unavailable',e)}
 const npcModelUrls=[
  'https://models.vinish.dev/people/casual-man.glb',
  'https://models.vinish.dev/people/casual-woman.glb',
@@ -97,7 +96,7 @@ const npcModelUrls=[
  'https://models.vinish.dev/people/runner.glb'
 ];
 const npcModelCache=new Map(),npcMixers=[];
-async function loadClothedNPC(n,index){
+async function loadClothedNPC(n,index,seated=false){
  if(!gltfLoader)return false;
  const url=npcModelUrls[index%npcModelUrls.length];
  try{
@@ -114,8 +113,8 @@ async function loadClothedNPC(n,index){
    const find=name=>gltf.animations.find(a=>a.name.toLowerCase()===name.toLowerCase());
    const idle=find('Idle'),walk=find('Walk'),run=find('Run');
    const idleAction=idle?mixer.clipAction(idle):null,walkAction=walk?mixer.clipAction(walk):null,runAction=run?mixer.clipAction(run):null;
-   (idleAction||walkAction||runAction)?.play();
-   npcMixers.push(mixer);n.userData.animation={mixer,idleAction,walkAction,runAction,current:idleAction||walkAction||runAction};
+   const firstAction=seated?(idleAction||walkAction||runAction):(walkAction||idleAction||runAction);firstAction?.play();
+   npcMixers.push(mixer);n.userData.animation={mixer,idleAction,walkAction,runAction,current:firstAction};
   }
   n.userData.realClothedModel=true;return true;
  }catch(err){console.warn('Clothed NPC model load failed',url,err);return false}
@@ -325,7 +324,7 @@ makeBicycle(21,2);
 // Giao thông NPC: xe máy nhiều kiểu và ô tô/pickup/xe khách có tài xế.
 const trafficNPCs=[];
 function seatDriver(vehicle,index,scale=.62){
- const d=makeNPC(index);loadClothedNPC(d,index);scene.remove(d);vehicle.add(d);d.position.set(0,.35,-.05);d.scale.setScalar(scale);d.rotation.y=Math.PI;
+ const d=makeNPC(index);loadClothedNPC(d,index,true);scene.remove(d);vehicle.add(d);d.position.set(0,.35,-.05);d.scale.setScalar(scale);d.rotation.y=Math.PI;
  d.userData.walkLegs.forEach(l=>l.rotation.x=.9);d.userData.walkArms.forEach(a=>{a.rotation.x=.9;a.rotation.z=0});return d;
 }
 function makeTrafficCar(x,z,color,type='sedan',index=40){
@@ -393,7 +392,7 @@ const signTex=new THREE.CanvasTexture(sign);const signMesh=new THREE.Mesh(new TH
 for(let row=0;row<2;row++){block(5,.12,.65,boatMetal,-.5,.9+row*.9,2.65,shop);for(let j=0;j<9;j++){const packet=block(.32,.48,.18,material([0xe94c31,0xf2c83d,0x42a5d4,0x5aa45b][j%4]),-2.55+j*.52,1.2+row*.9,2.55,shop);packet.rotation.z=(j%3-1)*.08}}
 scene.add(shop);
 const shopkeeper=makeNPC(31);shopkeeper.position.set(0,0,-17.0);shopkeeper.rotation.y=Math.PI;scene.add(shopkeeper);
-const shopCustomer=makeNPC(32);loadClothedNPC(shopCustomer,32);shopCustomer.position.set(-1.35,0,-17.4);shopCustomer.rotation.y=.5;scene.add(shopCustomer);
+const shopCustomer=makeNPC(32);loadClothedNPC(shopCustomer,32,true);shopCustomer.position.set(-1.35,0,-17.4);shopCustomer.rotation.y=.5;scene.add(shopCustomer);
 const snackItems=[{name:'Bim bim',price:500},{name:'Nước ngọt',price:1000},{name:'Kẹo',price:300}];
 let cash=5000,stockBought=0;
 const inventory={};let hunger=100;let saveClock=0;
@@ -434,7 +433,7 @@ document.getElementById('sensitivity').oninput=e=>window.sens=Number(e.target.va
 const map=document.getElementById('map'),ctx=map.getContext('2d');
 function drawMap(){ctx.fillStyle='#16434a';ctx.fillRect(0,0,180,180);ctx.fillStyle='#287f99';ctx.fillRect(0,0,180,26);ctx.fillStyle='#287f99';ctx.fillRect(0,0,180,70);ctx.fillStyle='#50585a';ctx.fillRect(0,80,180,17);ctx.fillRect(66,25,12,155);ctx.fillStyle='#a98a60';ctx.fillRect(73,30,34,20);ctx.fillStyle='#d4c49a';ctx.font='bold 8px sans-serif';ctx.fillText('CANG CA',75,42);ctx.fillStyle='#e5d8a8';ctx.fillText('CHO CA',17,63);ctx.fillText('TRUONG',133,55);ctx.fillText('TRAM XANG',5,122);ctx.fillStyle='#fff0b5';ctx.font='bold 8px sans-serif';ctx.fillText('KHOM 9',112,75);ctx.fillText('KHOM 10',112,92);ctx.fillText('KHOM 11',112,109);ctx.fillText('KHOM 12',112,126);const sx=90+shop.position.x*.3,sy=90+shop.position.z*.3;ctx.fillStyle='#ffd84a';ctx.beginPath();ctx.arc(sx,sy,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#382b0b';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff4b0';ctx.font='bold 10px sans-serif';ctx.fillText('BIM BIM',sx+8,sy+3);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(90+player.position.x*.3,90+player.position.z*.3,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172329';ctx.lineWidth=1;ctx.stroke()}
 const timer=new THREE.Clock();let lastMapDraw=0,lastRender=0;let frameNo=0;
-function frame(){requestAnimationFrame(frame);const dt=Math.min(timer.getDelta(),.04);clock=(clock+dt*2)%1440;document.getElementById('clock').textContent=String(Math.floor(clock/60)).padStart(2,'0')+':'+String(Math.floor(clock%60)).padStart(2,'0');
+function frame(){requestAnimationFrame(frame);const dt=Math.min(timer.getDelta(),.04);npcMixers.forEach(m=>m.update(dt));clock=(clock+dt*2)%1440;document.getElementById('clock').textContent=String(Math.floor(clock/60)).padStart(2,'0')+':'+String(Math.floor(clock%60)).padStart(2,'0');
 clouds.forEach((c,i)=>{c.position.x+=dt*(1.1+(i%3)*.18);if(c.position.x>225)c.position.x=-225});
 if(precipitation.visible){precipitation.position.set(player.position.x,0,player.position.z);const pos=precipGeo.attributes.position.array;for(let i=0;i<precipCount;i++){pos[i*3+1]-=dt*(precipitation.userData.mode===3?2.2:precipitation.userData.mode===4?18:12);if(pos[i*3+1]<0){pos[i*3+1]=24;pos[i*3]=(Math.random()-.5)*55;pos[i*3+2]=(Math.random()-.5)*55}}precipGeo.attributes.position.needsUpdate=true;precipitation.material.color.setHex(precipitation.userData.mode===3?0xf4fbff:0x9fc9e8);precipitation.material.size=precipitation.userData.mode===3?.2:.09;precipitation.material.opacity=precipitation.userData.mode===4?.48:.78}
 if(weather===4&&Math.random()<.006){sun.intensity=5;setTimeout(()=>{sun.intensity=2},90)}

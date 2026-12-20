@@ -123,7 +123,7 @@ for(const z of [-27,-9,9,27]){
  block(1.5,5,2.1,material(0x8e999b),0,-.45,z,bridge);
 }
 for(const z of [-35,-17,1,19,37]){
- const pole=block(.14,4,.14,wetWood,-5.05,4.35,z,bridge);
+ const pole=block(.14,4,.14,material(0x493f34),-5.05,4.35,z,bridge);
  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,9,8),new THREE.MeshStandardMaterial({color:0xffe1a0,emissive:0x99713b,emissiveIntensity:.8}));
  lamp.position.set(-5.05,6.35,z,);bridge.add(lamp);
 }
@@ -291,7 +291,7 @@ function isBlocked(x,z,r=.62){return houseColliders.some(c=>Math.abs(x-c.x)<c.hx
 function circleHit(x,z,r,ox,oz,or){const dx=x-ox,dz=z-oz,m=r+or;return dx*dx+dz*dz<m*m}
 function npcOrVehicleBlocked(x,z,r,ignore){for(const o of npcs){if(o.n!==ignore&&circleHit(x,z,r,o.n.position.x,o.n.position.z,.52))return true}for(const v of trafficNPCs){if(circleHit(x,z,r,v.scooter.position.x,v.scooter.position.z,.95))return true}if(circleHit(x,z,r,shopkeeper.position.x,shopkeeper.position.z,.48)||circleHit(x,z,r,shopCustomer.position.x,shopCustomer.position.z,.48))return true;return false}
 function makeNPC(i){
- const n=new THREE.Group(),female=i%2===1,shirtMat=material([0xb85d43,0x456e9b,0x688a52,0x987a4d,0x8b5c91][i%5]),trouser=material(female?0x343b56:0x293b4a),hairMat=material(female?0x211a18:0x30251f);
+ const n=new THREE.Group(),female=i%2===1,shirtMat=material([0xb85d43,0x456e9b,0x688a52,0x987a4d,0x8b5c91,0xeee2ce,0x263c50,0x9b3f36,0x3c786e,0xd2a34e,0x4a4b58,0x7592a0][i%12]),trouser=material([0x343b56,0x293b4a,0x4c4b43,0x20242b,0x6b6254,0x3c4f5e][i%6]),hairMat=material([0x211a18,0x30251f,0x51402f,0x171719][i%4]);
  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.65,4,9),shirtMat);torso.position.y=1.25;n.add(torso);
  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.18,8),skin);neck.position.y=1.78;n.add(neck);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.255,12,10),skin);head.scale.set(.9,1.08,.9);head.position.set(0,2.02,0);n.add(head);
@@ -303,7 +303,7 @@ function makeNPC(i){
 
  const walkLegs=[],walkArms=[];
  for(const x of [-.43,.43]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.43,3,7),skin);arm.position.set(x,1.22,0);arm.userData.side=x<0?-1:1;n.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.085,7,6),skin);hand.position.set(x*1.12,.91,.02);n.add(hand);walkArms.push(arm)}
- for(const x of [-.17,.17]){const leg=new THREE.Group();leg.position.set(x,.75,0);const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.32,3,7),trouser);thigh.position.y=-.17;leg.add(thigh);const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.28,3,7),trouser);shin.position.y=-.48;leg.add(shin);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.18,.1,.28),shoeMat);shoe.position.set(0,-.66,.07);leg.add(shoe);n.add(leg);walkLegs.push(leg)}
+ for(const x of [-.17,.17]){const leg=new THREE.Group();leg.position.set(x,.75,0);const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.32,3,7),trouser);thigh.position.y=-.17;leg.add(thigh);const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.28,3,7),trouser);shin.position.y=-.48;leg.add(shin);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.18,.1,.28),material([0x242326,0x49382d,0xddd8ca,0x263b4c,0x5a302b][i%5]));shoe.position.set(0,-.66,.07);leg.add(shoe);n.add(leg);walkLegs.push(leg)}
  n.userData.walkLegs=walkLegs;n.userData.walkArms=walkArms;
  n.position.set(-130+(i%5)*58,0,i%2?12:-12);scene.add(n);return n;
 }

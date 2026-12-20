@@ -136,7 +136,7 @@ void ARangHoWorldTown::BuildTown()
     {
         const int32 Col=Tower%5, Row=Tower/5;
         const float X=-1050.0f+Col*520.0f, Y=-1150.0f+Row*620.0f;
-        const float H=105000.0f+(Tower%4)*39000.0f;
+        const float H=10500.0f+(Tower%4)*3900.0f;
         AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Core"),Tower)),
             FVector(X*100.0f,Y*100.0f,H*0.5f),FVector(2.0f+(Tower%2)*0.35f,1.8f+(Tower%3)*0.2f,H/100.0f),
             (Tower%3==0)?TowerGlass:Concrete);
@@ -152,15 +152,15 @@ void ARangHoWorldTown::BuildTown()
     // Landmark tower silhouette and riverside mixed-use neighborhood.
     AddBlock(TEXT("SaigonLandmarkPodium"),FVector(225000.0f,155000.0f,210.0f),
         FVector(8.0f,7.0f,4.2f),Concrete);
-    AddBlock(TEXT("SaigonLandmarkTower"),FVector(225000.0f,155000.0f,104000.0f),
+    AddBlock(TEXT("SaigonLandmarkTower"),FVector(225000.0f,155000.0f,9000.0f),
         FVector(2.5f,2.4f,160.0f),TowerGlass);
-    AddBlock(TEXT("SaigonLandmarkCrown"),FVector(225000.0f,155000.0f,188000.0f),
+    AddBlock(TEXT("SaigonLandmarkCrown"),FVector(225000.0f,155000.0f,18100.0f),
         FVector(0.75f,0.75f,1.0f),WarmFacade,false);
     for (int32 Block=0; Block<8; ++Block)
     {
         const float X=2850.0f+(Block%4)*680.0f;
         const float Y=1050.0f+(Block/4)*720.0f;
-        const float H=28000.0f+(Block%3)*9500.0f;
+        const float H=2800.0f+(Block%3)*950.0f;
         AddBlock(FName(*FString::Printf(TEXT("RiversideMixedUse_%02d"),Block)),
             FVector(X,Y,H*0.5f),FVector(4.8f,3.8f,H/100.0f),
             (Block%2==0)?WarmFacade:WallB);
@@ -189,7 +189,7 @@ void ARangHoWorldTown::BuildTown()
             FVector(X,Y,90.0f),FVector(5.8f,5.2f,1.8f),Concrete);
         for (int32 Tower=0; Tower<3; ++Tower)
         {
-            const float H=52000.0f+(Tower%2)*18000.0f;
+            const float H=5200.0f+(Tower%2)*1800.0f;
             AddBlock(FName(*FString::Printf(TEXT("NewCityTower_%02d_%02d"),Block,Tower)),
                 FVector(X-170.0f+Tower*170.0f,Y,H*0.5f),
                 FVector(1.15f,1.25f,H/100.0f),TowerGlass);

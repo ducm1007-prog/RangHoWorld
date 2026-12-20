@@ -4,6 +4,8 @@
 #include "GameFramework/Actor.h"
 #include "RangHoWorldTerrain.generated.h"
 
+class USceneComponent;
+class UPrimitiveComponent;
 class UProceduralMeshComponent;
 class UMaterialInterface;
 class UPhysicalMaterial;

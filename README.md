@@ -32,3 +32,14 @@ The repository also contains an experimental Unreal Engine C++ foundation under 
 It now includes a procedural delta-terrain mesh, road and sidewalk meshes, and dry/wet surface-friction parameters. This is separate from the browser prototype described above.
 
 **Important:** the Unreal project has not yet been compiled or tested in Unreal Editor. The terrain currently uses placeholder/default materials unless PBR materials are assigned in the editor. The town buildings remain procedural block placeholders. See [the realism implementation status](docs/REALISM_IMPLEMENTATION_STATUS.md) for the exact implemented scope and remaining work.
+
+
+## Gameplay additions in the browser prototype
+
+- **Home interior:** press TƯƠNG TÁC near the blue house marked NHA CUA TOI to enter the furnished room; press TƯƠNG TÁC again to leave.
+- **Delivery job:** open NHIỆM VỤ, accept the seafood delivery, collect it at BẾN CẢNG CÁ, then deliver it to TẠP HOÁ SÔNG ĐỐC for 20,000đ. The destination is marked on the minimap and progress is saved locally.
+- **People:** approach a pedestrian and press TƯƠNG TÁC for short Vietnamese dialogue.
+- **Day/night:** the sun, sky, fog and 14 streetlights respond to the in-game clock and selected weather.
+- **Police traffic:** a moving patrol vehicle has alternating red/blue emergency beacons.
+
+These features are part of the browser prototype in index.html; they are not evidence of a finished Unreal build. They have passed a JavaScript module syntax check, but have not been play-tested in a browser or on iPhone.

@@ -112,22 +112,22 @@ const river=new THREE.Mesh(new THREE.PlaneGeometry(420,65),water);river.rotation
 
 // CẦU SÔNG ĐỐC: cầu bê tông bắc qua sông, có mặt đường, lan can, trụ và đèn.
 const bridge=new THREE.Group();bridge.position.set(104,0,-90);scene.add(bridge);
-block(12,.65,82,cement,0,2,0,bridge);
-block(10,.08,80,asphalt,0,2.37,0,bridge);
+block(12,.65,82,cement,0,-.4,0,bridge);
+block(10,.08,80,asphalt,0,-.03,0,bridge);
 for(const side of [-1,1]){
- block(.32,1.05,82,material(0xd4d2c8),side*5.65,2.95,0,bridge);
- for(let z=-39;z<=39;z+=3.2){block(.18,.72,.18,material(0xe2dfd4),side*5.65,3.78,z,bridge)}
- block(.22,.22,82,material(0xe2dfd4),side*5.65,4.17,0,bridge);
+ block(.32,1.05,82,material(0xd4d2c8),side*5.65,.55,0,bridge);
+ for(let z=-39;z<=39;z+=3.2){block(.18,.72,.18,material(0xe2dfd4),side*5.65,1.38,z,bridge)}
+ block(.22,.22,82,material(0xe2dfd4),side*5.65,1.77,0,bridge);
 }
 for(const z of [-27,-9,9,27]){
- block(1.5,5,2.1,material(0x8e999b),0,-.45,z,bridge);
+ block(1.5,5,2.1,material(0x8e999b),0,-2.85,z,bridge);
 }
 for(const z of [-35,-17,1,19,37]){
- const pole=block(.14,4,.14,material(0x493f34),-5.05,4.35,z,bridge);
+ const pole=block(.14,4,.14,material(0x493f34),-5.05,1.95,z,bridge);
  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,9,8),new THREE.MeshStandardMaterial({color:0xffe1a0,emissive:0x99713b,emissiveIntensity:.8}));
  lamp.position.set(-5.05,6.35,z,);bridge.add(lamp);
 }
-placeLabel('CẦU SÔNG ĐỐC',104,8,-47);
+placeLabel('CẦU SÔNG ĐỐC',104,5.6,-47);
 
 block(420,.15,16,asphalt,0,-.03,0);block(420,.15,2,cement,0,.02,9);block(420,.15,2,cement,0,.02,-9);
 block(12,.12,300,asphalt,-58,-.04,-35);

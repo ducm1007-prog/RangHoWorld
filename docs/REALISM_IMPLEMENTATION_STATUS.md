@@ -1,7 +1,19 @@
 # RangHoWorld — Realism implementation status
 
 This document records what is actually implemented in the Unreal Engine C++ foundation.
-It is not a claim of GTA 6 visual or simulation parity.
+It is not a claim of GTA 5 visual or simulation parity.
+
+## Visual quality and storage target
+
+- The previous 2–5 GB install-size target is withdrawn. There is no fixed maximum game size; visual quality and world detail take priority.
+- Storage should be spent on licensed high-quality environment, architecture, vehicle, character, animation, audio, and PBR texture assets—not duplicated or unused files.
+- Target asset quality: high-detail hero assets and buildings with 2K–4K texture sets where they visibly matter; smaller props use appropriately sized textures and LODs.
+- Build the Sông Đốc environment from detailed modular assets: varied houses and shopfronts, roads, sidewalks, market, school, fishing port, docks, boats, vegetation, signs, street furniture, and enterable interiors.
+- Use physically based materials (base colour, normal, roughness, ambient occlusion; metallic where appropriate), realistic scale, collision, and proper light response.
+- Prioritize a high-quality Unreal Engine presentation, but retain scalable mobile settings. Large assets and world areas should stream on demand; use LODs, texture streaming, mesh instancing, and level/World Partition streaming where appropriate.
+- iPhone hardware remains a performance limit regardless of install size. Provide device-scaled quality presets and measure frame time, memory, thermal behaviour, and storage use on actual target devices.
+- A larger download does not itself improve graphics. The visual upgrade requires replacing blockout geometry and placeholder materials with authored or properly licensed production assets, then lighting and testing the scene.
+- This is a target specification, not a claim that the assets or visual quality described below have already been delivered.
 
 ## Implemented in source
 
@@ -36,7 +48,6 @@ It is not a claim of GTA 6 visual or simulation parity.
 
 The terrain is one generated mesh section with a configurable grid (default 160 x 160). This is suitable as a foundation, not a final large-world streaming solution. Production terrain should be split into streamed tiles with level-of-detail and collision budgets.
 
-
 ## Police and night-light update
 
 - The town actor now advances its own 24-minute day cycle and toggles the 14 street fixtures on between 18:00 and 06:00.
@@ -45,7 +56,6 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The police station/checkpoint and patrol car are still primitive-mesh blockouts, not final licensed vehicle/building assets.
 - Police NPC patrol routes, traffic stops, pursuit logic, siren audio, and a real police vehicle model are not implemented.
 - These changes have not been compiled or run in Unreal Editor; lighting quality, performance, and visual output remain unverified.
-
 
 ## Browser prototype update — December 2026
 

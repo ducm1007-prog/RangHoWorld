@@ -34,8 +34,8 @@ void ARangHoWorldTerrain::OnConstruction(const FTransform& Transform)
     Super::OnConstruction(Transform);
     BuildTerrain();
     BuildRoad();
-    BuildSidewalk(LeftSidewalk, -650.0f);
-    BuildSidewalk(RightSidewalk, 650.0f);
+    BuildSidewalk(LeftSidewalk, -1450.0f);
+    BuildSidewalk(RightSidewalk, 1450.0f);
     UpdateSurfacePhysics();
 }
 
@@ -46,9 +46,9 @@ float ARangHoWorldTerrain::SampleHeight(float X, float Y) const
                            + 0.15f * FMath::Cos(Y * 0.00031f)
                            + 0.10f * FMath::Sin((X + Y) * 0.00019f));
     // A shallow drainage profile and raised river bank typical of a low coastal delta.
-    const float Bank = 0.42f*A * FMath::Exp(-FMath::Square((Y - 3650.0f) / 520.0f));
-    const float Canal = -0.70f*A * FMath::Exp(-FMath::Square((Y - 3650.0f) / 245.0f));
-    const float Drainage = -0.16f*A * FMath::Exp(-FMath::Square((Y + 650.0f) / 150.0f));
+    const float Bank = 0.42f*A * FMath::Exp(-FMath::Square((Y - 365000.0f) / 52000.0f));
+    const float Canal = -0.70f*A * FMath::Exp(-FMath::Square((Y - 365000.0f) / 24500.0f));
+    const float Drainage = -0.16f*A * FMath::Exp(-FMath::Square((Y + 65000.0f) / 15000.0f));
     return Broad + Bank + Canal + Drainage;
 }
 
@@ -76,7 +76,7 @@ void ARangHoWorldTerrain::BuildTerrain()
             const float WY = -HalfD + WorldDepth * (float)Y / N;
             V.Add(FVector(WX, WY, SampleHeight(WX, WY)));
             UV.Add(FVector2D((float)X / N * 18.0f, (float)Y / N * 14.0f));
-            const float WetZone = FMath::Exp(-FMath::Square((WY-3650.0f)/800.0f));
+            const float WetZone = FMath::Exp(-FMath::Square((WY-365000.0f)/80000.0f));
             const float Variation = 0.5f + 0.5f*FMath::Sin(WX*0.0011f)*FMath::Cos(WY*0.0014f);
             Colors.Add(FLinearColor(0.30f+0.12f*Variation,0.34f+0.12f*Variation,0.20f+0.08f*Variation,WetZone));
         }
@@ -105,7 +105,7 @@ void ARangHoWorldTerrain::BuildRoad()
     if (!MainRoad) return;
     // Road follows the terrain profile instead of floating as a flat slab.
     const float HalfLength = WorldWidth*0.5f;
-    const float HalfRoad = 480.0f;
+    const float HalfRoad = 1200.0f;
     TArray<FVector> V;
     const int32 Segments = 96;
     for (int32 S=0; S<=Segments; ++S)

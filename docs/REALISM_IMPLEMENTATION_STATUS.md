@@ -45,3 +45,14 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The police station/checkpoint and patrol car are still primitive-mesh blockouts, not final licensed vehicle/building assets.
 - Police NPC patrol routes, traffic stops, pursuit logic, siren audio, and a real police vehicle model are not implemented.
 - These changes have not been compiled or run in Unreal Editor; lighting quality, performance, and visual output remain unverified.
+
+
+## Browser prototype update — December 2026
+
+- Added a playable delivery-job loop: accept the seafood delivery, collect the order at the fishing-port marker, deliver it to the grocery shop, and receive 20,000đ.
+- Delivery progress and completion are stored with the browser save data; older v0.8 save data is still read on migration.
+- The browser scene now updates sun position/intensity, ambient lighting, sky colour and fog from its in-game clock to create a visible day/night cycle.
+- The moving police traffic vehicle now has alternating red/blue emissive beacons and point-light spill.
+- Nearby pedestrians can respond to the interact button with short Vietnamese dialogue.
+- Weather option labelled “SƯƠNG” replaces the unrealistic snow option for the Sông Đốc setting.
+- This is browser-prototype functionality. It does not establish that the separate Unreal Engine project has these systems, and it has not been runtime-tested on iPhone or in Unreal Editor.

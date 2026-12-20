@@ -108,6 +108,124 @@ void ARangHoWorldTown::BuildTown()
         }
     }
 
+    // SAIGON WORLD BLOCKOUT: 14 x 10 km planning footprint.
+    // These are district silhouettes only; production meshes/materials are still required.
+    const FLinearColor Concrete(0.43f,0.46f,0.47f);
+    const FLinearColor TowerGlass(0.045f,0.13f,0.19f);
+    const FLinearColor WarmFacade(0.68f,0.52f,0.37f);
+    const FLinearColor Green(0.08f,0.22f,0.10f);
+
+    // Connected boulevard grid.
+    for (int32 Road=0; Road<7; ++Road)
+    {
+        const float Y=-3900.0f+Road*1250.0f;
+        AddBlock(FName(*FString::Printf(TEXT("SaigonBoulevard_%02d"),Road)),
+            FVector(0.0f,Y,12.0f),FVector(140.0f,5.8f,0.16f),
+            FLinearColor(0.105f,0.115f,0.12f),false,AsphaltMaterial);
+    }
+    for (int32 Road=0; Road<9; ++Road)
+    {
+        const float X=-6000.0f+Road*1450.0f;
+        AddBlock(FName(*FString::Printf(TEXT("SaigonCrossStreet_%02d"),Road)),
+            FVector(X,0.0f,13.0f),FVector(5.2f,98.0f,0.16f),
+            FLinearColor(0.11f,0.12f,0.125f),false,AsphaltMaterial);
+    }
+
+    // Downtown skyline with varied tower heights and facade bands.
+    for (int32 Tower=0; Tower<15; ++Tower)
+    {
+        const int32 Col=Tower%5, Row=Tower/5;
+        const float X=-1050.0f+Col*520.0f, Y=-1150.0f+Row*620.0f;
+        const float H=1050.0f+(Tower%4)*390.0f;
+        AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Core"),Tower)),
+            FVector(X,Y,H*0.5f),FVector(2.0f+(Tower%2)*0.35f,1.8f+(Tower%3)*0.2f,H/100.0f),
+            (Tower%3==0)?TowerGlass:Concrete);
+        AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Crown"),Tower)),
+            FVector(X,Y,H+18.0f),FVector(2.12f,1.92f,0.28f),
+            (Tower%2==0)?WarmFacade:TowerGlass,false);
+        for (int32 Floor=1; Floor<5; ++Floor)
+            AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Band_%02d"),Tower,Floor)),
+                FVector(X,Y,Floor*H/5.0f),FVector(2.04f,1.84f,0.045f),
+                FLinearColor(0.12f,0.20f,0.23f),false);
+    }
+
+    // Landmark tower silhouette and riverside mixed-use neighborhood.
+    AddBlock(TEXT("SaigonLandmarkPodium"),FVector(2250.0f,1550.0f,210.0f),
+        FVector(8.0f,7.0f,4.2f),Concrete);
+    AddBlock(TEXT("SaigonLandmarkTower"),FVector(2250.0f,1550.0f,1040.0f),
+        FVector(2.5f,2.4f,16.0f),TowerGlass);
+    AddBlock(TEXT("SaigonLandmarkCrown"),FVector(2250.0f,1550.0f,1880.0f),
+        FVector(0.75f,0.75f,1.0f),WarmFacade,false);
+    for (int32 Block=0; Block<8; ++Block)
+    {
+        const float X=2850.0f+(Block%4)*680.0f;
+        const float Y=1050.0f+(Block/4)*720.0f;
+        const float H=280.0f+(Block%3)*95.0f;
+        AddBlock(FName(*FString::Printf(TEXT("RiversideMixedUse_%02d"),Block)),
+            FVector(X,Y,H*0.5f),FVector(4.8f,3.8f,H/100.0f),
+            (Block%2==0)?WarmFacade:WallB);
+    }
+
+    // Cholon-inspired commercial quarter.
+    for (int32 Shop=0; Shop<24; ++Shop)
+    {
+        const int32 Row=Shop/8, Col=Shop%8;
+        const float X=-5550.0f+Col*360.0f, Y=2450.0f+Row*470.0f;
+        const float H=260.0f+(Shop%4)*55.0f;
+        AddBlock(FName(*FString::Printf(TEXT("CholonShop_%02d"),Shop)),
+            FVector(X,Y,H*0.5f),FVector(2.5f,2.0f,H/100.0f),
+            (Shop%3==0)?WarmFacade:WallA);
+        AddBlock(FName(*FString::Printf(TEXT("CholonAwning_%02d"),Shop)),
+            FVector(X,Y-112.0f,145.0f),FVector(2.55f,0.55f,0.12f),
+            (Shop%2==0)?FLinearColor(0.62f,0.12f,0.08f):FLinearColor(0.08f,0.24f,0.34f),false);
+    }
+
+    // Thu Duc-inspired residential towers and green superblocks.
+    for (int32 Block=0; Block<12; ++Block)
+    {
+        const int32 Col=Block%4, Row=Block/4;
+        const float X=3000.0f+Col*720.0f, Y=-3300.0f+Row*820.0f;
+        AddBlock(FName(*FString::Printf(TEXT("NewCityPodium_%02d"),Block)),
+            FVector(X,Y,90.0f),FVector(5.8f,5.2f,1.8f),Concrete);
+        for (int32 Tower=0; Tower<3; ++Tower)
+        {
+            const float H=520.0f+(Tower%2)*180.0f;
+            AddBlock(FName(*FString::Printf(TEXT("NewCityTower_%02d_%02d"),Block,Tower)),
+                FVector(X-170.0f+Tower*170.0f,Y,H*0.5f),
+                FVector(1.15f,1.25f,H/100.0f),TowerGlass);
+        }
+        AddBlock(FName(*FString::Printf(TEXT("NewCityPark_%02d"),Block)),
+            FVector(X+340.0f,Y+280.0f,22.0f),FVector(2.4f,2.0f,0.18f),Green,false);
+    }
+
+    // Elevated expressway and additional river crossings.
+    AddBlock(TEXT("SaigonElevatedExpressway"),FVector(-500.0f,-2700.0f,185.0f),
+        FVector(72.0f,5.0f,0.42f),FLinearColor(0.25f,0.27f,0.28f),true,AsphaltMaterial);
+    for (int32 Pier=0; Pier<12; ++Pier)
+        AddBlock(FName(*FString::Printf(TEXT("ExpresswayPier_%02d"),Pier)),
+            FVector(-3800.0f+Pier*600.0f,-2700.0f,90.0f),
+            FVector(0.55f,0.65f,1.8f),Concrete);
+    AddBlock(TEXT("SaigonRiverBridgeWest"),FVector(-2600.0f,3650.0f,70.0f),
+        FVector(4.5f,22.0f,0.65f),Concrete);
+    AddBlock(TEXT("SaigonRiverBridgeEast"),FVector(2500.0f,3650.0f,82.0f),
+        FVector(4.5f,22.0f,0.72f),Concrete);
+
+    // Pocket parks and tree clusters.
+    for (int32 Park=0; Park<10; ++Park)
+    {
+        const float X=-5200.0f+(Park%5)*2450.0f, Y=-900.0f+(Park/5)*1900.0f;
+        AddBlock(FName(*FString::Printf(TEXT("SaigonPocketPark_%02d"),Park)),
+            FVector(X,Y,18.0f),FVector(5.0f,3.6f,0.14f),Green,false);
+        for (int32 Tree=0; Tree<4; ++Tree)
+        {
+            const float TX=X-260.0f+(Tree%2)*520.0f, TY=Y-170.0f+(Tree/2)*340.0f;
+            AddBlock(FName(*FString::Printf(TEXT("ParkTreeTrunk_%02d_%02d"),Park,Tree)),
+                FVector(TX,TY,115.0f),FVector(0.18f,0.18f,2.3f),FLinearColor(0.24f,0.14f,0.07f),false);
+            AddBlock(FName(*FString::Printf(TEXT("ParkTreeCanopy_%02d_%02d"),Park,Tree)),
+                FVector(TX,TY,250.0f),FVector(1.25f,1.25f,0.85f),Green,false);
+        }
+    }
+
     // Market hall, seafood stalls, fishing piers and simple waterfront sheds.
     AddBlock(TEXT("MarketHall"), FVector(-1800,-900,240), FVector(10,8,4.8f), FLinearColor(0.64f,0.57f,0.43f));
     AddBlock(TEXT("MarketRoof"), FVector(-1800,-900,500), FVector(10.8f,8.8f,0.38f), Roof);

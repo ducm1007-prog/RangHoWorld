@@ -1,6 +1,11 @@
 #include "RangHoWorldTown.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/SpotLightComponent.h"
+#include "Components/SceneComponent.h"
+#include "Engine/PointLight.h"
+#include "Engine/World.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
@@ -32,6 +37,10 @@ UStaticMeshComponent* ARangHoWorldTown::AddBlock(FName Name, FVector Location, F
     Part->SetRelativeLocation(Location);
     Part->SetRelativeScale3D(Scale);
     Part->SetMobility(EComponentMobility::Static);
+    Part->SetCastShadow(true);
+    Part->bCastDynamicShadow = true;
+    Part->bAffectDynamicIndirectLighting = true;
+    Part->bReceivesDecals = true;
     Part->SetCollisionEnabled(bCollision ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
     Part->SetCollisionObjectType(ECC_WorldStatic);
     Part->SetCollisionResponseToAllChannels(ECR_Block);

@@ -24,7 +24,7 @@ void ARangHoWorldTown::OnConstruction(const FTransform& Transform)
     BuildTown();
 }
 
-UStaticMeshComponent* ARangHoWorldTown::AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision)
+UStaticMeshComponent* ARangHoWorldTown::AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision, UMaterialInterface* SurfaceMaterial)
 {
     UStaticMeshComponent* Part = NewObject<UStaticMeshComponent>(this, Name);
     Part->SetupAttachment(RootComponent);
@@ -35,9 +35,10 @@ UStaticMeshComponent* ARangHoWorldTown::AddBlock(FName Name, FVector Location, F
     Part->SetCollisionEnabled(bCollision ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
     Part->SetCollisionObjectType(ECC_WorldStatic);
     Part->SetCollisionResponseToAllChannels(ECR_Block);
-    if (BuildingMaterial)
+    UMaterialInterface* ChosenMaterial = SurfaceMaterial ? SurfaceMaterial : BuildingMaterial;
+    if (ChosenMaterial)
     {
-        UMaterialInstanceDynamic* MI = UMaterialInstanceDynamic::Create(BuildingMaterial, this);
+        UMaterialInstanceDynamic* MI = UMaterialInstanceDynamic::Create(ChosenMaterial, this);
         MI->SetVectorParameterValue(TEXT("Color"), Tint);
         MI->SetVectorParameterValue(TEXT("BaseColor"), Tint);
         Part->SetMaterial(0, MI);
@@ -57,11 +58,11 @@ void ARangHoWorldTown::BuildTown()
         if (Part) Part->DestroyComponent();
 
     // Flat coastal delta ground, paved arterial roads, side streets and canal.
-    AddBlock(TEXT("SandyDeltaGround"), FVector(0,0,-90), FVector(720,520,1.8f), FLinearColor(0.28f,0.30f,0.24f));
-    AddBlock(TEXT("MainAsphaltRoad"), FVector(0,0,5), FVector(720,24,0.12f), FLinearColor(0.055f,0.060f,0.065f));
-    AddBlock(TEXT("MarketStreet"), FVector(-1800,0,8), FVector(18,520,0.12f), FLinearColor(0.07f,0.075f,0.08f));
+    AddBlock(TEXT("SandyDeltaGround"), FVector(0,0,-90), FVector(720,520,1.8f), FLinearColor::White, true, GroundMaterial ? GroundMaterial : WetMudMaterial);
+    AddBlock(TEXT("MainAsphaltRoad"), FVector(0,0,5), FVector(720,24,0.12f), FLinearColor::White, true, AsphaltMaterial);
+    AddBlock(TEXT("MarketStreet"), FVector(-1800,0,8), FVector(18,520,0.12f), FLinearColor::White, true, AsphaltMaterial);
     AddBlock(TEXT("CanalWater"), FVector(0,3650,-18), FVector(720,82,0.12f), FLinearColor(0.035f,0.19f,0.24f), false);
-    AddBlock(TEXT("RiverPromenade"), FVector(0,3450,15), FVector(720,12,0.18f), FLinearColor(0.52f,0.50f,0.42f));
+    AddBlock(TEXT("RiverPromenade"), FVector(0,3450,15), FVector(720,12,0.18f), FLinearColor::White, true, SidewalkMaterial);
     AddBlock(TEXT("BridgeDeck"), FVector(0,3650,45), FVector(95,14,0.65f), FLinearColor(0.28f,0.29f,0.29f));
 
     const FLinearColor WallA(0.72f,0.66f,0.53f);

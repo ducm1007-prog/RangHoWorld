@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.9.0</title>
+<title>RANGHO WORLD — Build 0.9.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -41,12 +41,12 @@
 </style>
 </head>
 <body>
-<div id="intro"><div id="introCard"><div id="introKicker">LOS SANTOS-STYLE CITY · RANGHO</div><h1>RANGHO<br>WORLD</h1><p>Khám phá thành phố thế giới mở RangHo.<br>Đi bộ, lái xe và tương tác với thế giới xung quanh.</p><button id="startGame" disabled>ĐANG TẢI THẾ GIỚI…</button><div id="introNote">Màn chơi sẽ mở khi đồ họa khởi tạo xong.</div></div></div>
+<div id="intro"><div id="introCard"><div id="introKicker">SAIGON-INSPIRED CITY · RANGHO</div><h1>RANGHO<br>WORLD</h1><p>Khám phá thành phố Sài Gòn hư cấu trong thế giới mở RangHo.<br>Đi bộ, lái xe và tương tác với thế giới xung quanh.</p><button id="startGame" disabled>ĐANG TẢI THẾ GIỚI…</button><div id="introNote">Màn chơi sẽ mở khi đồ họa khởi tạo xong.</div></div></div>
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
  <div id="brand">RANGHO WORLD · OPEN WORLD CITY</div>
- <div id="status">LOS SANTOS-STYLE CITY · RANGHO<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
+ <div id="status">SAIGON-INSPIRED CITY · RANGHO<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b><br>ĐÓI: <b id="hunger">100%</b><br>CÁ: <b id="fishLots">0 lô cá</b></div>
  <canvas id="map" width="180" height="180"></canvas>
  <div id="hint">Vuốt quanh màn hình để xoay camera 360°</div>
@@ -238,8 +238,8 @@ function addCityDistrict(){
   [22,105,15,14,20,0x9b8c78],[22,165,16,15,24,0x7c8883]
  ];
  for(const b of towers)cityTower(...b);
- placeLabel('DOWNTOWN',116,61,82,'#ffffff');
- placeLabel('SUBURBS',22,9,165,'#ffffff');
+ placeLabel('TRUNG TÂM SÀI GÒN',116,61,82,'#ffffff');
+ placeLabel('KHU NGOẠI Ô',22,9,165,'#ffffff');
 }
 
 addCityDistrict();
@@ -299,7 +299,7 @@ const market=new THREE.Group();market.position.set(-34,0,-43);scene.add(market);
 block(17,4.5,9,material(0xd2b98d),0,2.25,0,market);block(18,.35,10,roof,0,4.65,0,market);
 for(let x=-6;x<=6;x+=4){block(2.2,1.4,.16,material(0x5b4937),x,1.25,4.56,market);block(2.1,.12,.2,material(0x75b8c9),x,2.05,4.66,market)}
 for(let i=0;i<8;i++){block(.9,.65,.8,material([0x7b9b9d,0x9b7650,0xb7a16c][i%3]),-7+i*2, .6,2.8,market)}
-placeLabel('CHỢ TRUNG TÂM',-34,6,-38);
+placeLabel('CHỢ BẾN THÀNH',-34,6,-38);
 const iceStore=new THREE.Group();iceStore.position.set(33,0,-42);scene.add(iceStore);
 block(12,4,8,material(0xb9d2d3),0,2,0,iceStore);block(12.8,.35,8.8,material(0x397184),0,4.15,0,iceStore);
 for(let x of [-3,0,3])block(1.2,2,.15,material(0x547f8c),x,1.3,4.05,iceStore);
@@ -315,7 +315,7 @@ for(let x of [-4,0,4]){block(.22,3.8,.22,boatMetal,x,2,0,gas);block(2.8,.18,8,ma
 placeLabel('TRAM XANG',-80,6,30);
 for(let i=0;i<16;i++){const x=-105+(i%8)*30,z= i<8?-5:45; if(Math.abs(x-18)<13&&z<15)continue;house(x,z,[0xe1c9a7,0xbfd2c9,0xe7d7c2,0xc6b9d5][i%4])}
 for(let i=0;i<16;i++){const x=-92+(i%8)*26,z= i<8?-39:67;if(Math.abs(x)<28&&z<0)continue;const crate=block(1.1,.9,.9,material([0x9a7049,0x6e8b8b,0x9a9a70][i%3]),x,.45,z);crate.rotation.y=(i%4)*.3}
-placeLabel('CẢNG THÀNH PHỐ',0,8,-49);
+placeLabel('CẢNG SÀI GÒN',0,8,-49);
 
 
 const treeTrunkMat=material(0x76503a),treeCrownMat=material(0x347448);for(let i=0;i<24;i++){const x=-195+Math.random()*390,z=-185+Math.random()*360;if(Math.abs(z)<15||Math.abs(z+90)<36)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,3,5),treeTrunkMat);trunk.position.set(x,1.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(2.3,6,5),treeCrownMat);crown.position.set(x,4,z);scene.add(crown)}
@@ -469,7 +469,7 @@ const inventory={};let hunger=100;let saveClock=0;
 const questState={delivery:0,completed:false};
 function updateQuestUI(){
  const desc=document.getElementById('questDescription'),progress=document.getElementById('questProgress'),action=document.getElementById('questAction');
- if(questState.completed){desc.textContent='Đã giao chuyến hải sản ở chợ RangHo City. Cảm ơn mày đã giúp bà con!';progress.textContent='Đã nhận 20.000đ tiền công.';action.textContent='ĐÃ HOÀN THÀNH';action.disabled=true;return}
+ if(questState.completed){desc.textContent='Đã giao chuyến hải sản tại chợ Sài Gòn. Cảm ơn mày đã giúp bà con!';progress.textContent='Đã nhận 20.000đ tiền công.';action.textContent='ĐÃ HOÀN THÀNH';action.disabled=true;return}
  action.disabled=false;
  if(questState.delivery===0){desc.textContent='Việc làm: nhận thùng hải sản ở BẾN CẢNG CÁ, sau đó giao đến CỬA HÀNG TRUNG TÂM.';progress.textContent='Bước 1/2 · Đến bến cảng cá ở phía nam khu chợ.';action.textContent='NHẬN VIỆC GIAO HÀNG'}
  else if(questState.delivery===1){desc.textContent='Đã nhận đơn hàng. Hãy đến BẾN CẢNG CÁ để lấy thùng hải sản.';progress.textContent='Bước 1/2 · Đi đến khu bến cảng.';action.textContent='ĐANG LÀM'}
@@ -539,7 +539,7 @@ hunger=Math.max(0,hunger-dt*.035);if(hunger===0&&frameNo%180===0){say('Bạn đa
 }
 for(let i=bloodEffects.length-1;i>=0;i--){const p=bloodEffects[i];p.life-=dt;p.mesh.position.addScaledVector(p.velocity,dt);p.velocity.y-=5*dt;p.mesh.scale.multiplyScalar(Math.max(.01,1-dt*2.2));if(p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();bloodEffects.splice(i,1)}}if(weaponCooldown>0)weaponCooldown=Math.max(0,weaponCooldown-dt);if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}updateEngineSound();if(frameNo%420===0)npcTalk();const focus=boating?playerBoat.position:(riding?bike.position:player.position);let desired;if(first){desired=focus.clone().add(new THREE.Vector3(0,1.68,0));const lookDir=new THREE.Vector3(-Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch),-Math.cos(camYaw)*Math.cos(camPitch));camera.position.copy(desired);camera.lookAt(desired.clone().add(lookDir.multiplyScalar(40)))}else{desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+1.5,focus.z)}if(frameNo%120===0){updateInventoryUI();saveGame()}if(frameNo++%8===0)drawMap();const now=performance.now();if(now-lastRender>12.5){renderer.render(scene,camera);lastRender=now}}
 updateQuestUI();frame();window.ranghoGameReady=true;const startButton=document.getElementById('startGame');if(startButton){startButton.disabled=false;startButton.textContent='VÀO THẾ GIỚI';document.getElementById('introNote').textContent='Chạm để bắt đầu chơi.'}startButton?.addEventListener('click',()=>{document.getElementById('intro').style.display='none'});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?1.05:1.35))});
-say('Đã vào thế giới RangHo City. Tiến trình sẽ tự lưu trên thiết bị.');
+say('Đã vào thế giới Sài Gòn của RangHo. Tiến trình sẽ tự lưu trên thiết bị.');
 addEventListener('beforeunload',saveGame);
 </script>
 </body>

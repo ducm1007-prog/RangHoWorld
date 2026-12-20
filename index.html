@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RANGHO WORLD">
-<title>RANGHO WORLD — Build 0.8.0</title>
+<title>RANGHO WORLD — Build 0.8.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232b;font-family:system-ui,sans-serif;touch-action:none;overscroll-behavior:none}button,#hud,#map{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -30,13 +30,22 @@
 @media (display-mode:standalone){html,body,#game{height:100dvh}#hud{padding-top:env(safe-area-inset-top)}}
 @media(orientation:portrait){#rotate{display:flex}}#rotate{display:none;position:fixed;inset:0;z-index:5;background:#10232b;color:white;align-items:center;justify-content:center;text-align:center;padding:30px}
 @media(max-height:480px){#stickBase{width:105px;height:105px;left:12px;bottom:12px}#stick{left:26px;top:26px;width:49px;height:49px}.actions{right:12px;bottom:12px;grid-template-columns:repeat(2,55px);gap:6px}.btn{width:55px;height:55px}#map{width:92px;height:92px;top:94px}}
+#intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,#285b65 0%,#102d37 48%,#07151d 100%);color:#fff;text-align:center;font-family:system-ui,sans-serif}
+#introCard{width:min(560px,100%);padding:clamp(24px,6vw,48px);border:1px solid #ffffff35;border-radius:24px;background:#071923d9;box-shadow:0 18px 70px #0008}
+#introKicker{font-size:11px;letter-spacing:4px;color:#9bd9df;font-weight:800}
+#intro h1{font-size:clamp(34px,9vw,64px);line-height:1;margin:16px 0 10px;letter-spacing:2px}
+#intro p{color:#c4d8dc;line-height:1.6;margin:0 0 24px}
+#startGame{width:100%;max-width:300px;padding:15px 22px;border:0;border-radius:14px;background:#e7c46a;color:#17252a;font-size:16px;font-weight:900;letter-spacing:1px}
+#startGame:disabled{opacity:.55}
+#introNote{font-size:12px;color:#9eb8bd;margin-top:14px}
 </style>
 </head>
 <body>
+<div id="intro"><div id="introCard"><div id="introKicker">SÔNG ĐỐC · CÀ MAU</div><h1>RANGHO<br>WORLD</h1><p>Khám phá thế giới mở Sông Đốc.<br>Đi bộ, lái xe và tương tác với thế giới xung quanh.</p><button id="startGame" disabled>ĐANG TẢI THẾ GIỚI…</button><div id="introNote">Màn chơi sẽ mở khi đồ họa khởi tạo xong.</div></div></div>
 <div id="game"></div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;inset:0;background:#10232b;color:white;padding:28px;align-items:center;justify-content:center;text-align:center;font:16px system-ui"><div><h2>RANGHO WORLD chưa tải được</h2><p id="bootErrorText">Đang thử tải lại thư viện đồ họa…</p><button onclick="location.reload()" style="padding:12px 18px;border-radius:10px;border:0;font-weight:700">TẢI LẠI GAME</button></div></div>
 <div id="hud">
- <div id="brand">RANGHO WORLD · BUILD 0.8.0 · SÔNG ĐỐC</div>
+ <div id="brand">RANGHO WORLD · BUILD 0.8.1 · SÔNG ĐỐC</div>
  <div id="status">SÔNG ĐỐC · CÀ MAU<br><span id="clock">08:00</span> · <span id="weather">NẮNG</span></div>
  <div id="wallet">TIỀN: <b id="money">5.000đ</b><br>HP: <b id="hp">100</b><br>ĐÓI: <b id="hunger">100%</b></div>
  <canvas id="map" width="180" height="180"></canvas>
@@ -318,7 +327,7 @@ hunger=Math.max(0,hunger-dt*.035);if(hunger===0&&frameNo%180===0){say('Bạn đa
  legs[0].rotation.x=1.0;legs[1].rotation.x=1.0;arms[0].rotation.x=.82;arms[1].rotation.x=.82;
 }
 if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}updateEngineSound();if(frameNo%420===0)npcTalk();const focus=riding?bike.position:player.position;let desired;if(first){desired=focus.clone().add(new THREE.Vector3(0,1.68,0));const lookDir=new THREE.Vector3(-Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch),-Math.cos(camYaw)*Math.cos(camPitch));camera.position.copy(desired);camera.lookAt(desired.clone().add(lookDir.multiplyScalar(40)))}else{desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+1.5,focus.z)}if(frameNo%120===0){updateInventoryUI();saveGame()}if(frameNo++%8===0)drawMap();const now=performance.now();if(now-lastRender>12.5){renderer.render(scene,camera);lastRender=now}}
-frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?1.05:1.35))});
+frame();window.ranghoGameReady=true;const startButton=document.getElementById('startGame');if(startButton){startButton.disabled=false;startButton.textContent='VÀO THẾ GIỚI';document.getElementById('introNote').textContent='Chạm để bắt đầu chơi.'}startButton?.addEventListener('click',()=>{document.getElementById('intro').style.display='none'});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?1.05:1.35))});
 say('Đã vào thế giới Sông Đốc. Tiến trình sẽ tự lưu trên thiết bị.');
 addEventListener('beforeunload',saveGame);
 </script>

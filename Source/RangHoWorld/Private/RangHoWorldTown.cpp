@@ -1,5 +1,6 @@
 #include "RangHoWorldTown.h"
 #include "Components/SceneComponent.h"
+#include "Engine/World.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SpotLightComponent.h"
@@ -12,7 +13,7 @@
 
 ARangHoWorldTown::ARangHoWorldTown()
 {
-    PrimaryActorTick.bCanEverTick = false;
+    PrimaryActorTick.bCanEverTick = true;
     USceneComponent* SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("TownRoot"));
     RootComponent = SceneRoot;
 
@@ -127,4 +128,42 @@ void ARangHoWorldTown::BuildTown()
         AddBlock(FName(*FString::Printf(TEXT("PalmCrown_%d"),I)),FVector(X,520,455),FVector(1.8f,1.8f,0.42f),FLinearColor(0.10f,0.24f,0.10f),false);
         AddBlock(FName(*FString::Printf(TEXT("PowerPole_%d"),I)),FVector(X, -420,340),FVector(0.12f,0.12f,6.8f),FLinearColor(0.20f,0.19f,0.16f));
     }
+\n
+    // Warm street lighting with movable shadow-casting fixtures.
+    for (int32 I=0; I<14; ++I)
+    {
+        const float X=-6300.0f+I*950.0f;
+        const float Y=(I%2==0) ? -650.0f : 650.0f;
+        const float ArmSide=(Y<0.0f)?1.0f:-1.0f;
+        AddBlock(FName(*FString::Printf(TEXT("LampPole_%02d"),I)),
+            FVector(X,Y,390.0f),FVector(0.11f,0.11f,7.8f),FLinearColor(0.14f,0.15f,0.16f));
+        AddBlock(FName(*FString::Printf(TEXT("LampArm_%02d"),I)),
+            FVector(X,Y+ArmSide*105.0f,775.0f),FVector(0.12f,1.35f,0.12f),FLinearColor(0.14f,0.15f,0.16f));
+        UPointLightComponent* Lamp=NewObject<UPointLightComponent>(this,FName(*FString::Printf(TEXT("LampLight_%02d"),I)));
+        Lamp->SetupAttachment(RootComponent);
+        Lamp->SetRelativeLocation(FVector(X,Y+ArmSide*190.0f,735.0f));
+        Lamp->SetMobility(EComponentMobility::Movable);
+        Lamp->SetIntensity(5200.0f);
+        Lamp->SetAttenuationRadius(1850.0f);
+        Lamp->SetLightColor(FLinearColor(1.0f,0.78f,0.52f));
+        Lamp->SetCastShadows(true);
+        Lamp->SetCastVolumetricShadow(true);
+        Lamp->RegisterComponent();
+    }
+
+    // Police checkpoint and marked patrol-car blockout; replace with final licensed assets.
+    AddBlock(TEXT("PoliceCheckpoint"),FVector(3900.0f,-1050.0f,180.0f),
+        FVector(8.0f,5.0f,3.6f),FLinearColor(0.78f,0.80f,0.82f));
+    AddBlock(TEXT("PoliceBlueBand"),FVector(3900.0f,-1310.0f,190.0f),
+        FVector(7.8f,0.12f,0.48f),FLinearColor(0.03f,0.12f,0.42f),false);
+    AddBlock(TEXT("PoliceSign"),FVector(3900.0f,-1320.0f,330.0f),
+        FVector(3.2f,0.10f,0.55f),FLinearColor(0.04f,0.12f,0.28f),false);
+    const FVector Patrol(3300.0f,-720.0f,65.0f);
+    AddBlock(TEXT("PolicePatrolBody"),Patrol,FVector(4.6f,2.0f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
+    AddBlock(TEXT("PolicePatrolHood"),Patrol+FVector(145.0f,0.0f,42.0f),
+        FVector(1.55f,1.95f,0.22f),FLinearColor(0.03f,0.12f,0.34f));
+    AddBlock(TEXT("PolicePatrolCabin"),Patrol+FVector(-25.0f,0.0f,78.0f),
+        FVector(2.05f,1.65f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
+    AddBlock(TEXT("PoliceLightBar"),Patrol+FVector(-10.0f,0.0f,125.0f),
+        FVector(0.72f,0.34f,0.12f),FLinearColor(0.04f,0.12f,0.85f),false);
 }

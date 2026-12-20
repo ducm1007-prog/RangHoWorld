@@ -225,11 +225,11 @@ void ARangHoWorldTown::Tick(float DeltaSeconds)
     if (PoliceFlashTimer >= 0.28f)
     {
         PoliceFlashTimer = 0.0f;
-        const bool bRedPhase = (FMath::Fmod(DayClockHours*3600.0f + GetWorld()->GetTimeSeconds(),0.56f) < 0.28f);
+        bPoliceRedPhase = !bPoliceRedPhase;
         for (int32 Index=0; Index<PoliceFlashers.Num(); ++Index)
         {
             if (PoliceFlashers[Index])
-                PoliceFlashers[Index]->SetIntensity((Index==0)==bRedPhase ? 18000.0f : 0.0f);
+                PoliceFlashers[Index]->SetIntensity((Index==0)==bPoliceRedPhase ? 18000.0f : 0.0f);
         }
     }
 }

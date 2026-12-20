@@ -19,6 +19,18 @@ This catalog records external sources suitable for the Sông Đốc world. Check
 - [Poly Haven](https://polyhaven.com/) — CC0 PBR materials, HDRIs and scanned props; useful for realistic surfaces and environment dressing.
 - [Quaternius](https://quaternius.com/) — character and environment packs; verify each pack's license and animation/rig compatibility.
 
+## High-quality ground and road PBR materials (CC0)
+
+Use these scanned PBR sets for the Sông Đốc terrain and streets. Import the 2K set for mobile and 4K for desktop; bring in Albedo/Base Color, Normal (DirectX for Unreal), Roughness, Ambient Occlusion and optional Displacement. Build Unreal Material assets with tiled UVs and puddle/wetness variation for the rainy coastal climate.
+
+- [Asphalt 01 — worn, dirty road aggregate](https://polyhaven.com/a/asphalt_01) — CC0; asphalt road surface.
+- [Asphalt 04 — cracked weathered road](https://polyhaven.com/a/asphalt_04) — CC0; older patched roads and alley edges.
+- [Dirt — compacted soil and grit](https://polyhaven.com/a/dirt) — CC0; unpaved lots and road shoulders.
+- [Dirt Floor — uneven muddy soil](https://polyhaven.com/a/dirt_floor) — CC0; muddy yards and waterside paths.
+- [Rocks Ground 08 — damp mud and gravel](https://polyhaven.com/a/rocks_ground_08) — CC0; wet ground around docks and canals.
+
+The Unreal town actor exposes separate editable material slots for Ground, Asphalt, Sidewalk and Wet Mud. The material assets themselves still need to be imported and assigned in the Unreal Editor; the source textures are not yet bundled in this repository.
+
 ## Import and quality rules
 
 1. Prefer GLB/glTF for the current Three.js prototype; keep source files and license metadata in the repository's asset manifest.

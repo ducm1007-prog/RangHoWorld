@@ -363,33 +363,33 @@ const treeTrunkMat=material(0x76503a),treeCrownMat=material(0x347448);for(let i=
 // Detailed player character: face, ears, neck, articulated arms, hands, legs and shoes
 const player=new THREE.Group();scene.add(player);player.position.set(0,0,4);player.scale.setScalar(.68);
 const shirt=material(0x171a20),pants=material(0x24262b),shoeMat=material(0xe8e8e2),eyeWhite=material(0xf4eee4),iris=material(0x241b16),lip=material(0x713d35);
-const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.8,5,10),shirt);torso.position.y=1.5;player.add(torso);
-const neck=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.22,10),skin);neck.position.y=2.12;player.add(neck);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,14),skin);head.position.y=2.48;head.scale.set(.92,1.08,.9);player.add(head);
-const hair=new THREE.Mesh(new THREE.SphereGeometry(.355,14,10),dark);hair.scale.set(1,.82,.98);hair.position.set(0,2.78,-.015);player.add(hair);const topHair=new THREE.Mesh(new THREE.SphereGeometry(.25,12,9),dark);topHair.scale.set(1,.7,1.1);topHair.position.set(0,2.91,-.045);player.add(topHair);
-for(const x of [-.29,.29]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.095,10,8),skin);ear.position.set(x,2.46,0);player.add(ear)}
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.8,10,18),shirt);torso.position.y=1.5;player.add(torso);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.22,18),skin);neck.position.y=2.12;player.add(neck);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,28,22),skin);head.position.y=2.48;head.scale.set(.92,1.08,.9);player.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.355,24,18),dark);hair.scale.set(1,.82,.98);hair.position.set(0,2.78,-.015);player.add(hair);const topHair=new THREE.Mesh(new THREE.SphereGeometry(.25,20,16),dark);topHair.scale.set(1,.7,1.1);topHair.position.set(0,2.91,-.045);player.add(topHair);
+for(const x of [-.29,.29]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.095,16,12),skin);ear.position.set(x,2.46,0);player.add(ear)}
 for(const x of [-.125,.125]){
  const brow=new THREE.Mesh(new THREE.BoxGeometry(.105,.035,.035),dark);brow.position.set(x,2.57,.285);player.add(brow);
- const eye=new THREE.Mesh(new THREE.SphereGeometry(.064,10,8),eyeWhite);eye.scale.set(1,.78,.45);eye.position.set(x,2.49,.296);player.add(eye);
- const pupil=new THREE.Mesh(new THREE.SphereGeometry(.031,8,6),iris);pupil.position.set(x,2.49,.324);player.add(pupil);
+ const eye=new THREE.Mesh(new THREE.SphereGeometry(.064,16,12),eyeWhite);eye.scale.set(1,.78,.45);eye.position.set(x,2.49,.296);player.add(eye);
+ const pupil=new THREE.Mesh(new THREE.SphereGeometry(.031,12,10),iris);pupil.position.set(x,2.49,.324);player.add(pupil);
 }
 const nose=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),skin);nose.scale.set(.7,.8,1);nose.position.set(0,2.405,.33);player.add(nose);
 const mouth=new THREE.Mesh(new THREE.SphereGeometry(.055,10,6),lip);mouth.scale.set(1,.22,.28);mouth.position.set(0,2.325,.305);player.add(mouth);
 const arms=[],hands=[];
 for(const x of [-.57,.57]){
  const arm=new THREE.Group();arm.position.set(x,1.86,0);player.add(arm);
- const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.135,.43,4,8),shirt);upper.position.y=-.27;arm.add(upper);
+ const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.135,.43,8,14),shirt);upper.position.y=-.27;arm.add(upper);
  const elbow=new THREE.Mesh(new THREE.SphereGeometry(.115,8,7),skin);elbow.position.y=-.53;arm.add(elbow);
- const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.38,4,8),skin);fore.position.y=-.75;arm.add(fore);
+ const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.38,8,14),skin);fore.position.y=-.75;arm.add(fore);
  const hand=new THREE.Mesh(new THREE.SphereGeometry(.115,9,7),skin);hand.scale.set(.85,1.15,.7);hand.position.y=-1.02;arm.add(hand);
  const sleeveStripe=new THREE.Mesh(new THREE.BoxGeometry(.075,.42,.16),material(0xb92f35));sleeveStripe.position.set(x>0?-.105:.105,-.29,.015);arm.add(sleeveStripe);arms.push(arm);hands.push(hand);
 }
 const legs=[],feet=[];
 for(const x of [-.22,.22]){
  const leg=new THREE.Group();leg.position.set(x,1.02,0);player.add(leg);
- const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.48,4,8),pants);thigh.position.y=-.3;leg.add(thigh);
+ const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.48,8,14),pants);thigh.position.y=-.3;leg.add(thigh);
  const knee=new THREE.Mesh(new THREE.SphereGeometry(.135,8,7),pants);knee.position.y=-.57;leg.add(knee);
- const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.42,4,8),pants);shin.position.y=-.79;leg.add(shin);
+ const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.42,8,14),pants);shin.position.y=-.79;leg.add(shin);
  const foot=new THREE.Mesh(new THREE.BoxGeometry(.25,.14,.38),shoeMat);foot.position.set(0,-1.04,.09);leg.add(foot);
  legs.push(leg);feet.push(foot);
 }
@@ -477,17 +477,17 @@ function circleHit(x,z,r,ox,oz,or){const dx=x-ox,dz=z-oz,m=r+or;return dx*dx+dz*
 function npcOrVehicleBlocked(x,z,r,ignore){for(const o of npcs){if(o.n!==ignore&&circleHit(x,z,r,o.n.position.x,o.n.position.z,.52))return true}for(const v of trafficNPCs){if(circleHit(x,z,r,v.scooter.position.x,v.scooter.position.z,.95))return true}if(circleHit(x,z,r,shopkeeper.position.x,shopkeeper.position.z,.48)||circleHit(x,z,r,shopCustomer.position.x,shopCustomer.position.z,.48))return true;return false}
 function makeNPC(i){
  const n=new THREE.Group(),female=i%2===1,shirtMat=material([0xb85d43,0x456e9b,0x688a52,0x987a4d,0x8b5c91,0xeee2ce,0x263c50,0x9b3f36,0x3c786e,0xd2a34e,0x4a4b58,0x7592a0][i%12]),trouser=material([0x343b56,0x293b4a,0x4c4b43,0x20242b,0x6b6254,0x3c4f5e][i%6]),hairMat=material([0x211a18,0x30251f,0x51402f,0x171719][i%4]);
- n.scale.setScalar(.72);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.65,4,9),shirtMat);torso.position.y=1.25;n.add(torso);
+ n.scale.setScalar(.72);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.65,8,14),shirtMat);torso.position.y=1.25;n.add(torso);
  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.18,8),skin);neck.position.y=1.78;n.add(neck);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.255,12,10),skin);head.scale.set(.9,1.08,.9);head.position.set(0,2.02,0);n.add(head);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.265,10,8),hairMat);hair.scale.set(1,.55,1);hair.position.set(0,2.19,-.015);n.add(hair);const fringe=new THREE.Mesh(new THREE.SphereGeometry(.19,10,8),hairMat);fringe.scale.set(1.35,.48,.72);fringe.position.set(.045,2.245,.205);fringe.rotation.z=-.28;n.add(fringe);const sideLock=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.22,3,6),hairMat);sideLock.position.set(.205,2.08,.115);sideLock.rotation.z=-.18;n.add(sideLock);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.255,20,16),skin);head.scale.set(.9,1.08,.9);head.position.set(0,2.02,0);n.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.265,18,14),hairMat);hair.scale.set(1,.55,1);hair.position.set(0,2.19,-.015);n.add(hair);const fringe=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),hairMat);fringe.scale.set(1.35,.48,.72);fringe.position.set(.045,2.245,.205);fringe.rotation.z=-.28;n.add(fringe);const sideLock=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.22,3,6),hairMat);sideLock.position.set(.205,2.08,.115);sideLock.rotation.z=-.18;n.add(sideLock);
  if(female){const backHair=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.32,3,7),hairMat);backHair.position.set(0,1.94,-.19);n.add(backHair)}
  for(const x of [-.105,.105]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.027,7,6),eyeWhite);eye.position.set(x,2.04,.225);n.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.014,6,5),iris);pupil.position.set(x,2.04,.248);n.add(pupil)}
  const nose=new THREE.Mesh(new THREE.SphereGeometry(.035,7,6),skin);nose.position.set(0,1.98,.24);n.add(nose);
  const mouth=new THREE.Mesh(new THREE.BoxGeometry(.075,.018,.018),lip);mouth.position.set(0,1.91,.23);n.add(mouth);
 
  const walkLegs=[],walkArms=[];
- for(const x of [-.43,.43]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.43,3,7),skin);arm.position.set(x,1.22,0);arm.userData.side=x<0?-1:1;n.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.085,7,6),skin);hand.position.set(x*1.12,.91,.02);n.add(hand);walkArms.push(arm)}
+ for(const x of [-.43,.43]){const arm=new THREE.Group();arm.position.set(x,1.43,0);arm.userData.side=x<0?-1:1;const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.34,7,12),shirtMat);sleeve.position.y=-.17;arm.add(sleeve);const forearm=new THREE.Mesh(new THREE.CapsuleGeometry(.082,.31,7,12),skin);forearm.position.set(0,-.53,.015);arm.add(forearm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.078,12,10),skin);hand.position.set(0,-.76,.025);arm.add(hand);n.add(arm);walkArms.push(arm)}
  for(const x of [-.17,.17]){const leg=new THREE.Group();leg.position.set(x,.75,0);const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.32,3,7),trouser);thigh.position.y=-.17;leg.add(thigh);const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.28,3,7),trouser);shin.position.y=-.48;leg.add(shin);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.18,.1,.28),material([0x242326,0x49382d,0xddd8ca,0x263b4c,0x5a302b][i%5]));shoe.position.set(0,-.66,.07);leg.add(shoe);n.add(leg);walkLegs.push(leg)}
  n.userData.walkLegs=walkLegs;n.userData.walkArms=walkArms;
  n.position.set(-130+(i%5)*58,0,i%2?12:-12);scene.add(n);return n;

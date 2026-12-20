@@ -214,6 +214,12 @@ block(12,.12,300,asphalt,-58,-.04,-35);
 for(let x=-200;x<210;x+=15)block(7,.025,.2,cement,x,.06,0);
 const grassBladeMat=new THREE.MeshStandardMaterial({color:0x78a95a,roughness:1,side:THREE.DoubleSide});const grassBlades=new THREE.InstancedMesh(new THREE.ConeGeometry(.055,.48,3),grassBladeMat,1100);const grassDummy=new THREE.Object3D();for(let i=0;i<1100;i++){const gx=-205+Math.random()*410,gz=-205+Math.random()*410;const onRoad=Math.abs(gz+90)<35||Math.abs(gz)<10||Math.abs(gx+58)<8;grassDummy.position.set(gx,onRoad?-10:.08,gz);grassDummy.rotation.set((Math.random()-.5)*.18,Math.random()*Math.PI*2,(Math.random()-.5)*Math.PI*.18);grassDummy.scale.set(onRoad?0:.7+Math.random()*.8,onRoad?0:.65+Math.random()*.8,onRoad?0:.7+Math.random()*.8);grassDummy.updateMatrix();grassBlades.setMatrixAt(i,grassDummy.matrix)}grassBlades.instanceMatrix.needsUpdate=true;scene.add(grassBlades);const houseColliders=[];
 function house(x,z,col=0xd8c7aa){
+ // Keep authored buildings out of the main boulevard and north-south arterials.
+ // The clearance includes the full building footprint plus a pedestrian safety margin.
+ const onMainBoulevard=Math.abs(z)<32;
+ const onCrossStreet=Math.abs(z-62)<15||Math.abs(z-126)<15;
+ const onVerticalArterial=Math.abs(x+58)<13||Math.abs(x-92)<13||Math.abs(x-154)<13;
+ if(onMainBoulevard||onCrossStreet||onVerticalArterial)return null;
  houseColliders.push({x,z,hx:4.7,hz:4.55});
  const g=new THREE.Group();g.position.set(x,0,z);
  const plaster=material(col),warm=material(0xe8dfca),darkTrim=material(0x4b4540),glass=new THREE.MeshPhysicalMaterial({color:0x6d9eae,roughness:.16,metalness:.18,transparent:true,opacity:.88}),wood=material(0x76503a),awning=material(0xb84d39);

@@ -1,4 +1,4 @@
-# SÔNG ĐỐC CITY — Kế hoạch phát triển
+# RangHoWorld — SÔNG ĐỐC CITY | Kế hoạch phát triển
 
 ## Mục tiêu
 Phát triển RANGHO WORLD thành game thế giới mở chơi đơn, lấy cảm hứng từ Sông Đốc, Trần Văn Thời, Cà Mau. NPC thay cho người chơi trực tuyến. Ưu tiên gameplay có thể kiểm thử trước chất lượng hình ảnh. Mục tiêu dung lượng nội dung dài hạn khoảng 2–5 GB, tải tài nguyên theo khu vực.
@@ -54,3 +54,9 @@ Repository hiện có prototype Three.js chạy trên trình duyệt, điều kh
 
 ## Tiêu chí bàn giao
 Không gọi là hoàn chỉnh cho tới khi có build iPhone cài/chạy được và checklist kiểm thử đạt: collision player/NPC/vehicle, cửa và interior, NPC stuck recovery, phương tiện, hoạt động, save/load, hiệu năng và crash/resume. Mọi tính năng chưa triển khai phải được ghi rõ là chưa có, không mô phỏng bằng nút giả.
+
+## Bổ sung: thống nhất tên dự án
+- **RangHoWorld và SÔNG ĐỐC CITY là cùng một trò chơi/dự án**, không phải hai game, hai chế độ hay hai repository khác nhau.
+- Tên dự án/repository dùng trong mã nguồn, quản lý công việc và phát hành là **RangHoWorld**.
+- **SÔNG ĐỐC CITY** là tên gọi/thương hiệu của thế giới mở và bối cảnh Sông Đốc bên trong chính RangHoWorld.
+- Toàn bộ yêu cầu gameplay, nội dung, địa điểm, đồ họa, NPC, phương tiện, kinh tế, nhiệm vụ, điều khiển iPhone và các tiêu chí kiểm thử đã nêu trước đây đều tiếp tục áp dụng cho **RangHoWorld**. Phần bổ sung này chỉ làm rõ cách gọi, không thay thế, thu hẹp hay xóa bất kỳ yêu cầu nào.

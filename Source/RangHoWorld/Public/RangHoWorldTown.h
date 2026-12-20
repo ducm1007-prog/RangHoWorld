@@ -21,8 +21,20 @@ protected:
     UPROPERTY(EditAnywhere, Category="Town")
     TObjectPtr<UStaticMesh> CubeMesh;
 
-    UPROPERTY(EditAnywhere, Category="Town")
+    UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
     TObjectPtr<UMaterialInterface> BuildingMaterial;
+
+    UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
+    TObjectPtr<UMaterialInterface> GroundMaterial;
+
+    UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
+    TObjectPtr<UMaterialInterface> AsphaltMaterial;
+
+    UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
+    TObjectPtr<UMaterialInterface> SidewalkMaterial;
+
+    UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
+    TObjectPtr<UMaterialInterface> WetMudMaterial;
 
     UPROPERTY(EditAnywhere, Category="Town")
     int32 HouseRows = 4;
@@ -32,5 +44,5 @@ protected:
 
 private:
     void BuildTown();
-    UStaticMeshComponent* AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision = true);
+    UStaticMeshComponent* AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision = true, UMaterialInterface* SurfaceMaterial = nullptr);
 };

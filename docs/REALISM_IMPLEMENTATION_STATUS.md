@@ -8,7 +8,7 @@ It is not a claim of GTA 5 visual or simulation parity.
 - The previous 2–5 GB install-size target is withdrawn. There is no fixed maximum game size; visual quality and world detail take priority.
 - Storage should be spent on licensed high-quality environment, architecture, vehicle, character, animation, audio, and PBR texture assets—not duplicated or unused files.
 - Target asset quality: high-detail hero assets and buildings with 2K–4K texture sets where they visibly matter; smaller props use appropriately sized textures and LODs.
-- Build an original coastal metropolis inspired by Los Santos' district variety: downtown towers, suburbs, hillside neighborhoods, coastline, airport, harbor, industrial areas, highway interchanges, roads, shops, landmarks, vegetation, street furniture, and enterable interiors. Do not copy GTA V's exact map or proprietary assets.
+- Build a vast original fictionalized Saigon as the primary GTA Việt Nam-inspired world: downtown towers, Chợ Lớn-inspired commercial quarter, tube-house neighborhoods, Thu Duc-style new-city districts, riverside boulevards, bridges, expressways, green spaces, outer suburbs, ports and coastal regions. Do not copy real Saigon block-for-block or reproduce GTA V's exact map or proprietary assets.
 - Use physically based materials (base colour, normal, roughness, ambient occlusion; metallic where appropriate), realistic scale, collision, and proper light response.
 - Prioritize a high-quality Unreal Engine presentation, but retain scalable mobile settings. Large assets and world areas should stream on demand; use LODs, texture streaming, mesh instancing, and level/World Partition streaming where appropriate.
 - iPhone hardware remains a performance limit regardless of install size. Provide device-scaled quality presets and measure frame time, memory, thermal behaviour, and storage use on actual target devices.
@@ -70,8 +70,9 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 
 ## World setting change — December 2026
 
-- The Sông Đốc setting has been retired. RangHoWorld now targets an original fictional coastal metropolis inspired by the scale and district variety of Los Santos in GTA V.
-- Planned districts: dense downtown, residential suburbs, hillside neighborhoods, coast/beaches, airport, harbor, industrial district, and highway interchanges.
-- The browser prototype has an initial road-grid and skyline blockout for downtown/suburbs. These buildings are still primitive procedural meshes, not final photorealistic assets.
-- This is an original map direction; do not reproduce GTA V's exact map layout, named places, proprietary models, or distinctive protected designs.
-- This direction is not a claim that the full map or GTA-level visuals are complete.
+- RangHoWorld's main world is now a vast fictionalized Saigon / Ho Chi Minh City, under the GTA Việt Nam direction. The earlier Sông Đốc and Los Santos settings are retired as primary maps.
+- The Unreal terrain footprint is configured to 14 km x 10 km. The Unreal town blockout now lays out connected boulevard and cross-street grids, a downtown tower cluster, a landmark-tower silhouette, a Chợ Lớn-inspired commercial quarter, Thu Duc-style residential superblocks, an elevated expressway, river crossings and pocket parks.
+- Existing tube-house rows, market stalls, piers, streetlights and police checkpoint are distributed on the larger city coordinate layout.
+- The Unreal blockout still uses primitive cube meshes. This is a district layout/proportion pass, not production art or a photorealistic city. It has not been compiled or tested in Unreal Editor.
+- The browser prototype remains a separate older prototype and has not yet been rebuilt to show this Unreal Saigon layout.
+- Build original fictionalized districts; do not reproduce real Saigon block-for-block or copy GTA V's exact map, assets, or protected designs.

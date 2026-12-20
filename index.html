@@ -121,13 +121,14 @@ async function loadClothedNPC(n,index,seated=false){
 }
 
 const vehicleModelUrls={
- sedan:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/sedan/sedan.glb',
- pickup:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/truck_flat/truck_flat.glb',
- bus:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/truck/truck.glb',
- suv:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/suv/suv.glb',
- taxi:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/taxi/taxi.glb',
- police:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/police/police.glb',
- ambulance:'https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/ambulance/ambulance.glb'
+ sedan:'https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922',
+ pickup:'https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922',
+ bus:'https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922',
+ suv:'https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922',
+ taxi:'https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922',
+ police:'https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922',
+ ambulance:'https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd9f',
+ motorcycle:'https://cdn.mint.gg/owned-artifacts/9038aeb64f021beff3d91a4d1485ec095ddbf77fa885dc6372aa889acb7efeeb'
 };
 const vehicleModelCache=new Map();
 async function loadVehicleModel(type,target){
@@ -141,7 +142,7 @@ async function loadVehicleModel(type,target){
   if(!Number.isFinite(size.x)||!Number.isFinite(size.z)||Math.max(size.x,size.z)<.01)return false;
   if(size.x>size.z*1.15)model.rotation.y=Math.PI/2;
   model.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(model),s=b2.getSize(new THREE.Vector3());
-  const desired=type==='bus'?5.7:type==='pickup'?4.6:4.25;
+  const desired=type==='motorcycle'?1.85:type==='bus'?5.7:type==='pickup'?4.6:4.25;
   model.scale.setScalar(desired/Math.max(s.x,s.z));
   model.updateMatrixWorld(true);const b3=new THREE.Box3().setFromObject(model);
   model.position.x=-(b3.min.x+b3.max.x)/2;model.position.z=-(b3.min.z+b3.max.z)/2;model.position.y=-b3.min.y;
@@ -347,7 +348,7 @@ function makeScooter(x,z,color,style='vision'){
  else{block(.5,.55,.18,paint,0,1.02,-.62,g)}
  block(.72,.055,.07,metal,0,1.47,-.7,g);
  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),lampMat);lamp.position.set(0,1.27,-.76);g.add(lamp);
- scene.add(g);displayVehicles.push(g);return g;
+ scene.add(g);displayVehicles.push(g);loadVehicleModel('motorcycle',g);return g;
 }
 makeScooter(9,2,0x1766bd,'vision');makeScooter(13,2,0xf0c52d,'vision');makeScooter(17,2,0xe9e9e9,'sh');
 function makeBicycle(x,z){const g=new THREE.Group();g.position.set(x,0,z);const frame=material(0x287c65),rub=material(0x17191c);

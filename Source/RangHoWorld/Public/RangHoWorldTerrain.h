@@ -55,10 +55,10 @@ protected:
     int32 GridResolution = 160;
 
     UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="5000.0"))
-    float WorldWidth = 14000.0f;
+    float WorldWidth = 1400000.0f;
 
     UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="5000.0"))
-    float WorldDepth = 10000.0f;
+    float WorldDepth = 1000000.0f;
 
     UPROPERTY(EditAnywhere, Category="Terrain|Shape", meta=(ClampMin="1.0", ClampMax="250.0"))
     float HeightAmplitude = 85.0f;

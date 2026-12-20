@@ -284,7 +284,7 @@ function addCityDistrict(){
 }
 
 addCityDistrict();
-for(let i=0;i<20;i++){const hx=-190+i*20;if(Math.abs(hx+58)<10)continue;house(hx,23,[0xe0c8a4,0xc7d8ce,0xe5d8c2,0xd7b8a8][i%4]);house(hx,-26,[0xd7c6a9,0xb8d0c9,0xe4d7c0,0xc8b7d9][i%4])}
+for(let i=0;i<20;i++){const hx=-190+i*20;if(Math.abs(hx+58)<10)continue;const clearNorth=!(Math.abs(hx-65)<18||Math.abs(hx+80)<15);const clearSouth=Math.abs(hx)>=15;if(clearNorth)house(hx,23,[0xe0c8a4,0xc7d8ce,0xe5d8c2,0xd7b8a8][i%4]);if(clearSouth)house(hx,-26,[0xd7c6a9,0xb8d0c9,0xe4d7c0,0xc8b7d9][i%4])}
 const myHome= new THREE.Group();myHome.position.set(18,0,42);scene.add(myHome);
 block(8.8,4.4,7.4,material(0xb8d1d8),0,2.2,0,myHome);
 const homeRoof=new THREE.Mesh(new THREE.ConeGeometry(6.4,2.8,4),material(0x34536a));homeRoof.rotation.y=Math.PI/4;homeRoof.position.y=5.8;myHome.add(homeRoof);

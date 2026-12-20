@@ -58,7 +58,6 @@ void ARangHoWorldTown::BuildTown()
         if (Part) Part->DestroyComponent();
 
     // Flat coastal delta ground, paved arterial roads, side streets and canal.
-    AddBlock(TEXT("MainAsphaltRoad"), FVector(0,0,5), FVector(720,24,0.12f), FLinearColor::White, true, AsphaltMaterial);
     AddBlock(TEXT("MarketStreet"), FVector(-1800,0,8), FVector(18,520,0.12f), FLinearColor::White, true, AsphaltMaterial);
     AddBlock(TEXT("CanalWater"), FVector(0,3650,-18), FVector(720,82,0.12f), FLinearColor(0.035f,0.19f,0.24f), false);
     AddBlock(TEXT("RiverPromenade"), FVector(0,3450,15), FVector(720,12,0.18f), FLinearColor::White, true, SidewalkMaterial);

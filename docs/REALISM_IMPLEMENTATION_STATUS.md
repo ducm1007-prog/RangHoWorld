@@ -8,7 +8,7 @@ It is not a claim of GTA 5 visual or simulation parity.
 - The previous 2–5 GB install-size target is withdrawn. There is no fixed maximum game size; visual quality and world detail take priority.
 - Storage should be spent on licensed high-quality environment, architecture, vehicle, character, animation, audio, and PBR texture assets—not duplicated or unused files.
 - Target asset quality: high-detail hero assets and buildings with 2K–4K texture sets where they visibly matter; smaller props use appropriately sized textures and LODs.
-- Build the Sông Đốc environment from detailed modular assets: varied houses and shopfronts, roads, sidewalks, market, school, fishing port, docks, boats, vegetation, signs, street furniture, and enterable interiors.
+- Build an original coastal metropolis inspired by Los Santos' district variety: downtown towers, suburbs, hillside neighborhoods, coastline, airport, harbor, industrial areas, highway interchanges, roads, shops, landmarks, vegetation, street furniture, and enterable interiors. Do not copy GTA V's exact map or proprietary assets.
 - Use physically based materials (base colour, normal, roughness, ambient occlusion; metallic where appropriate), realistic scale, collision, and proper light response.
 - Prioritize a high-quality Unreal Engine presentation, but retain scalable mobile settings. Large assets and world areas should stream on demand; use LODs, texture streaming, mesh instancing, and level/World Partition streaming where appropriate.
 - iPhone hardware remains a performance limit regardless of install size. Provide device-scaled quality presets and measure frame time, memory, thermal behaviour, and storage use on actual target devices.
@@ -29,7 +29,7 @@ It is not a claim of GTA 5 visual or simulation parity.
 ## Not yet implemented / not verified
 
 - No production PBR texture set is included or assigned. The exposed material slots still need authored materials with base colour, normal, roughness, ambient occlusion, and suitable tiling.
-- Terrain shape is procedural approximation, not a surveyed or GIS-derived Sông Đốc heightmap.
+- Terrain shape is procedural approximation, not a surveyed or GIS-derived RangHo City heightmap.
 - No puddle simulation, tire deformation, mud displacement, water flow, or physically based rain accumulation.
 - Rain intensity is not yet connected to a complete weather controller.
 - No Chaos vehicle class, suspension tuning, tire model, crash deformation, or vehicle handling tests are included in this change.
@@ -64,5 +64,14 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The browser scene now updates sun position/intensity, ambient lighting, sky colour and fog from its in-game clock to create a visible day/night cycle.
 - The moving police traffic vehicle now has alternating red/blue emissive beacons and point-light spill.
 - Nearby pedestrians can respond to the interact button with short Vietnamese dialogue.
-- Weather option labelled “SƯƠNG” replaces the unrealistic snow option for the Sông Đốc setting.
+- Weather option labelled “SƯƠNG” replaces the unrealistic snow option for the RangHo City setting.
 - This is browser-prototype functionality. It does not establish that the separate Unreal Engine project has these systems, and it has not been runtime-tested on iPhone or in Unreal Editor.
+
+
+## World setting change — December 2026
+
+- The Sông Đốc setting has been retired. RangHoWorld now targets an original fictional coastal metropolis inspired by the scale and district variety of Los Santos in GTA V.
+- Planned districts: dense downtown, residential suburbs, hillside neighborhoods, coast/beaches, airport, harbor, industrial district, and highway interchanges.
+- The browser prototype has an initial road-grid and skyline blockout for downtown/suburbs. These buildings are still primitive procedural meshes, not final photorealistic assets.
+- This is an original map direction; do not reproduce GTA V's exact map layout, named places, proprietary models, or distinctive protected designs.
+- This direction is not a claim that the full map or GTA-level visuals are complete.

@@ -6,6 +6,7 @@
 
 class UStaticMesh;
 class UMaterialInterface;
+class UPointLightComponent;
 
 UCLASS()
 class RANGHOWORLD_API ARangHoWorldTown : public AActor
@@ -49,5 +50,13 @@ private:
     void UpdateNightLights();
     float DayClockHours = 6.0f;
     float DayLengthMinutes = 24.0f;
+    float PoliceFlashTimer = 0.0f;
+    bool bNightLightsOn = false;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UPointLightComponent>> StreetLights;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UPointLightComponent>> PoliceFlashers;
     UStaticMeshComponent* AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision = true, UMaterialInterface* SurfaceMaterial = nullptr);
 };

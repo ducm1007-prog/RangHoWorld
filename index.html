@@ -155,18 +155,18 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fc5dc);scene.f
 const camera=new THREE.PerspectiveCamera(78,innerWidth/innerHeight,.08,900);
 let renderer;
 try {
-  renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 } catch (webglError) {
   const panel=document.getElementById('bootError');
   document.getElementById('bootErrorText').textContent='Thiết bị hoặc trình duyệt không khởi tạo được đồ họa WebGL. Hãy mở bằng Safari mới nhất và bật tăng tốc phần cứng.';
   panel.style.display='flex';
   throw webglError;
 }
-const mobileDevice=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const basePixelRatio=Math.min(devicePixelRatio,mobileDevice?1.05:1.35);renderer.setPixelRatio(basePixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(0x91b8c8,1);root.appendChild(renderer.domElement);
+const mobileDevice=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const basePixelRatio=Math.min(devicePixelRatio,mobileDevice?1.2:1.65);renderer.setPixelRatio(basePixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(0x91b8c8,1);root.appendChild(renderer.domElement);
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const p=document.getElementById('bootError');document.getElementById('bootErrorText').textContent='Đồ họa bị ngắt do thiết bị thiếu tài nguyên. Hãy tải lại trang.';p.style.display='flex';});
 const hemi=new THREE.HemisphereLight(0xd8efff,0x43513a,1.65);scene.add(hemi);
 const fillLight=new THREE.AmbientLight(0xffffff,.22);scene.add(fillLight);
-const sun=new THREE.DirectionalLight(0xffe6c7,3.0);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(mobileDevice?1024:1536,mobileDevice?1024:1536);sun.shadow.bias=-0.00018;sun.shadow.normalBias=.025;sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe6c7,3.0);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(mobileDevice?1536:2048,mobileDevice?1536:2048);sun.shadow.bias=-0.00018;sun.shadow.normalBias=.025;sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
 const sunBall=new THREE.Mesh(new THREE.SphereGeometry(7,16,12),new THREE.MeshBasicMaterial({color:0xffdf87}));sunBall.position.set(-72,78,-125);scene.add(sunBall);
 const sunGlow=new THREE.Mesh(new THREE.SphereGeometry(11,12,10),new THREE.MeshBasicMaterial({color:0xffd66b,transparent:true,opacity:.12,depthWrite:false}));sunGlow.position.copy(sunBall.position);scene.add(sunGlow);
 const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.92});
@@ -213,7 +213,48 @@ block(420,.15,16,asphalt,0,-.03,0);block(420,.15,2,cement,0,.02,9);block(420,.15
 block(12,.12,300,asphalt,-58,-.04,-35);
 for(let x=-200;x<210;x+=15)block(7,.025,.2,cement,x,.06,0);
 const grassBladeMat=new THREE.MeshStandardMaterial({color:0x78a95a,roughness:1,side:THREE.DoubleSide});const grassBlades=new THREE.InstancedMesh(new THREE.ConeGeometry(.055,.48,3),grassBladeMat,1100);const grassDummy=new THREE.Object3D();for(let i=0;i<1100;i++){const gx=-205+Math.random()*410,gz=-205+Math.random()*410;const onRoad=Math.abs(gz+90)<35||Math.abs(gz)<10||Math.abs(gx+58)<8;grassDummy.position.set(gx,onRoad?-10:.08,gz);grassDummy.rotation.set((Math.random()-.5)*.18,Math.random()*Math.PI*2,(Math.random()-.5)*Math.PI*.18);grassDummy.scale.set(onRoad?0:.7+Math.random()*.8,onRoad?0:.65+Math.random()*.8,onRoad?0:.7+Math.random()*.8);grassDummy.updateMatrix();grassBlades.setMatrixAt(i,grassDummy.matrix)}grassBlades.instanceMatrix.needsUpdate=true;scene.add(grassBlades);const houseColliders=[];
-function house(x,z,col=0xd8c7aa){houseColliders.push({x,z,hx:4.7,hz:4.2});const g=new THREE.Group();g.position.set(x,0,z);block(8,4.2,7,material(col),0,2.1,0,g);const r=new THREE.Mesh(new THREE.ConeGeometry(6,2.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=5.35;g.add(r);block(1.2,2.4,.14,material(0x76503a),0,1.2,3.56,g);for(const wx of [-2.3,2.3])block(1.2,1,.14,material(0x75b5c8),wx,2.6,3.58,g);scene.add(g)}
+function house(x,z,col=0xd8c7aa){
+ houseColliders.push({x,z,hx:4.7,hz:4.55});
+ const g=new THREE.Group();g.position.set(x,0,z);
+ const plaster=material(col),warm=material(0xe8dfca),darkTrim=material(0x4b4540),glass=new THREE.MeshPhysicalMaterial({color:0x6d9eae,roughness:.16,metalness:.18,transparent:true,opacity:.88}),wood=material(0x76503a),awning=material(0xb84d39);
+ // Narrow Vietnamese tube-house facade, with a recessed shopfront and two upper floors.
+ block(8,7.7,8,plaster,0,3.85,0,g);
+ block(8.18,.22,8.18,darkTrim,0,7.82,0,g);
+ block(8.35,.38,8.35,warm,0,8.08,0,g);
+ block(7.9,.2,.18,warm,0,.12,4.08,g);
+ // Ground-floor recessed shopfront, piers, glazing and roll-up shutter.
+ block(.48,3.15,.22,warm,-3.72,1.7,4.08,g);block(.48,3.15,.22,warm,3.72,1.7,4.08,g);
+ block(2.8,2.55,.08,glass,-1.72,1.62,4.04,g);block(2.8,2.55,.08,glass,1.72,1.62,4.04,g);
+ block(.12,2.6,.12,wood,0,1.62,4.13,g);
+ block(7.55,.18,.32,awning,0,3.28,4.15,g);
+ for(let k=-3;k<=3;k++)block(.045,.16,.04,warm,k*1.05,3.28,4.34,g);
+ // Upper windows with deep reveals, lintels and sills.
+ for(const floor of [4.65,6.45]){
+  for(const side of [-1,1]){
+   const px=side*1.85;
+   block(2.15,1.28,.12,darkTrim,px,floor,4.06,g);
+   block(1.86,1.02,.07,glass,px,floor,4.14,g);
+   block(.075,1.08,.08,warm,px,floor,4.2,g);
+   block(1.98,.09,.18,warm,px,floor-.61,4.19,g);
+   block(2.1,.1,.18,warm,px,floor+.68,4.18,g);
+  }
+  // Balcony slab and slim metal balustrade.
+  block(7.9,.16,1.15,cement,0,floor-.83,4.48,g);
+  block(7.8,.08,.08,darkTrim,0,floor-.12,5.02,g);
+  for(let px=-3.7;px<=3.71;px+=.42)block(.045,.68,.045,darkTrim,px,floor-.48,5.02,g);
+  for(const px of [-3.8,3.8])block(.08,.72,.08,darkTrim,px,floor-.48,5.02,g);
+ }
+ // Rooftop parapet, water tank, AC compressors and exposed service pipes.
+ block(8.15,.62,.2,warm,0,8.42,3.98,g);block(8.15,.62,.2,warm,0,8.42,-3.98,g);
+ for(const px of [-3.9,3.9])block(.2,.62,8,warm,px,8.42,0,g);
+ const tank=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,1.25,16),material(0x9ba9a7));tank.position.set(2.55,9.0,-1.7);g.add(tank);
+ for(const floor of [4.9,6.7]){const ac=block(.82,.52,.38,material(0xc4c9c7),3.1,floor,3.68,g);block(.42,.035,.025,darkTrim,3.1,floor,3.89,g);for(let n=-2;n<=2;n++)block(.025,.32,.025,darkTrim,3.1+n*.11,floor,3.9,g)}
+ block(.12,8.3,.12,wood,3.62,4.2,3.82,g);
+ // Shop signboard with generated Vietnamese lettering.
+ const sign=document.createElement('canvas');sign.width=512;sign.height=96;const q=sign.getContext('2d');q.fillStyle='#173c43';q.fillRect(0,0,512,96);q.fillStyle='#f4d89a';q.font='bold 38px sans-serif';q.textAlign='center';q.fillText('TẠP HÓA • SÀI GÒN',256,62);
+ const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(6.7,1.05),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sign)}));signMesh.position.set(0,3.75,4.18);g.add(signMesh);
+ scene.add(g);
+}
 function cityTower(x,z,w,d,h,color){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  block(w,h,d,material(color),0,h/2,0,g);
@@ -313,7 +354,7 @@ const gas=new THREE.Group();gas.position.set(-80,0,25);scene.add(gas);
 block(14,.3,9,cement,0,.15,0,gas);block(12,.35,8,material(0xd7d8ce),0,4.1,0,gas);
 for(let x of [-4,0,4]){block(.22,3.8,.22,boatMetal,x,2,0,gas);block(2.8,.18,8,material(0xd8d6c8),x,4,0,gas);block(.8,1.2,.7,material(0xb33b32),x,1.05,0,gas)}
 placeLabel('TRAM XANG',-80,6,30);
-for(let i=0;i<16;i++){const x=-105+(i%8)*30,z= i<8?-5:45; if(Math.abs(x-18)<13&&z<15)continue;house(x,z,[0xe1c9a7,0xbfd2c9,0xe7d7c2,0xc6b9d5][i%4])}
+for(const [i,x] of [-105,-75,-45,-15,45,75].entries())house(x,45,[0xe1c9a7,0xbfd2c9,0xe7d7c2,0xc6b9d5][i%4]);
 for(let i=0;i<16;i++){const x=-92+(i%8)*26,z= i<8?-39:67;if(Math.abs(x)<28&&z<0)continue;const crate=block(1.1,.9,.9,material([0x9a7049,0x6e8b8b,0x9a9a70][i%3]),x,.45,z);crate.rotation.y=(i%4)*.3}
 placeLabel('CẢNG SÀI GÒN',0,8,-49);
 
@@ -516,7 +557,7 @@ document.getElementById('interact').onclick=()=>{if(boating){const harborDistanc
 document.getElementById('inventoryBtn').onclick=()=>{updateInventoryUI();document.getElementById('inventoryPanel').style.display='block'};document.getElementById('inventoryClose').onclick=()=>document.getElementById('inventoryPanel').style.display='none';document.getElementById('eatBtn').onclick=()=>{const entries=Object.entries(inventory).filter(([,n])=>n>0);if(!entries.length){say('Ba lô chưa có đồ ăn. Đến tiệm tạp hoá mua nhé.');return}const [name]=entries[0];inventory[name]--;hunger=Math.min(100,hunger+(name==='Nước ngọt'?12:name==='Kẹo'?8:18));updateInventoryUI();saveGame();say('Đã dùng '+name+'. Độ đói giảm xuống!')};
 document.getElementById('weatherBtn').onclick=()=>{weather=(weather+1)%5;const names=['NẮNG','MÂY','MƯA','SƯƠNG','BÃO SẤM SÉT'],colors=[0x8fc5dc,0x8799a0,0x71828e,0x9aaab4,0x35414c];document.getElementById('weather').textContent=names[weather];scene.fog.color.setHex(colors[weather]);scene.background.copy(scene.fog.color);precipitation.visible=weather>=2;precipitation.userData.mode=weather;say('Thời tiết: '+names[weather])};
 document.getElementById('settings').onclick=()=>document.getElementById('panel').style.display='block';document.getElementById('close').onclick=()=>document.getElementById('panel').style.display='none';
-document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),mobileDevice?1.25:1.6));renderer.setSize(innerWidth,innerHeight)};document.getElementById('shadows').checked=true;document.getElementById('shadows').onchange=e=>{renderer.shadowMap.enabled=e.target.checked;sun.castShadow=e.target.checked;scene.traverse(o=>{if(o.isMesh){o.castShadow=e.target.checked;o.receiveShadow=e.target.checked}})};scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+document.getElementById('quality').onchange=e=>{renderer.setPixelRatio(Math.min(devicePixelRatio*Number(e.target.value),mobileDevice?1.35:1.8));renderer.setSize(innerWidth,innerHeight)};document.getElementById('shadows').checked=true;document.getElementById('shadows').onchange=e=>{renderer.shadowMap.enabled=e.target.checked;sun.castShadow=e.target.checked;scene.traverse(o=>{if(o.isMesh){o.castShadow=e.target.checked;o.receiveShadow=e.target.checked}})};scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
 document.getElementById('sensitivity').oninput=e=>window.sens=Number(e.target.value)/1000;window.sens=.006;let audioCtx=null,engineOsc=null,engineGain=null,soundEnabled=true,lastNpcSpeech=0;function startAudio(){if(!soundEnabled||audioCtx)return;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();engineOsc=audioCtx.createOscillator();engineGain=audioCtx.createGain();const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;engineOsc.type='sawtooth';engineOsc.frequency.value=48;engineGain.gain.value=.0001;engineOsc.connect(filter);filter.connect(engineGain);engineGain.connect(audioCtx.destination);engineOsc.start()}catch(e){}}function updateEngineSound(){if(!audioCtx||!engineOsc||!engineGain)return;const moving=riding&&Math.hypot(jx,jy)>.12;engineOsc.frequency.setTargetAtTime(moving?82+Math.hypot(jx,jy)*42:48,audioCtx.currentTime,.12);engineGain.gain.setTargetAtTime((riding&&soundEnabled)? .035:.0001,audioCtx.currentTime,.18)}window.addEventListener('pointerdown',startAudio,{once:true});window.addEventListener('touchstart',startAudio,{once:true,passive:true});document.getElementById('soundOn').onchange=e=>{soundEnabled=e.target.checked;if(soundEnabled)startAudio();else if(engineGain&&audioCtx)engineGain.gain.setTargetAtTime(.0001,audioCtx.currentTime,.1)};function npcTalk(){if(!soundEnabled||!('speechSynthesis'in window)||riding)return;const now=performance.now();if(now-lastNpcSpeech<11000)return;lastNpcSpeech=now;const lines=['Chào buổi sáng nha!','Ngoài chợ hôm nay đông ghê.','Đi mua bim bim không?','Trời nay đẹp quá!'];const u=new SpeechSynthesisUtterance(lines[Math.floor(Math.random()*lines.length)]);u.lang='vi-VN';u.rate=.92;u.volume=.45;window.speechSynthesis.speak(u)}
 const map=document.getElementById('map'),ctx=map.getContext('2d');
 function drawMap(){ctx.fillStyle='#16434a';ctx.fillRect(0,0,180,180);ctx.fillStyle='#287f99';ctx.fillRect(0,0,180,26);ctx.fillStyle='#287f99';ctx.fillRect(0,0,180,70);ctx.fillStyle='#50585a';ctx.fillRect(0,80,180,17);ctx.fillRect(66,25,12,155);ctx.fillStyle='#a98a60';ctx.fillRect(73,30,34,20);ctx.fillStyle='#d4c49a';ctx.font='bold 8px sans-serif';ctx.fillText('CANG CA',75,42);ctx.fillStyle='#e5d8a8';ctx.fillText('CHO CA',17,63);ctx.fillText('TRUONG',133,55);ctx.fillText('TRAM XANG',5,122);ctx.fillStyle='#fff0b5';ctx.font='bold 8px sans-serif';ctx.fillText('KHU PHỐ 9',112,75);ctx.fillText('KHU PHỐ 10',112,92);ctx.fillText('KHU PHỐ 11',112,109);ctx.fillText('KHU PHỐ 12',112,126);const sx=90+shop.position.x*.3,sy=90+shop.position.z*.3;ctx.fillStyle='#ffd84a';ctx.beginPath();ctx.arc(sx,sy,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#382b0b';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff4b0';ctx.font='bold 10px sans-serif';ctx.fillText('BIM BIM',sx+8,sy+3);ctx.fillStyle=boating?'#ff9a45':'#fff';ctx.beginPath();ctx.arc(90+(boating?playerBoat.position.x:player.position.x)*.3,90+(boating?playerBoat.position.z:player.position.z)*.3,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172329';ctx.lineWidth=1;ctx.stroke();if(!questState.completed&&questState.delivery>0){const target=questState.delivery===1?new THREE.Vector3(0,0,-51):shop.position;const tx=90+target.x*.3,ty=90+target.z*.3;ctx.fillStyle='#ff7c45';ctx.beginPath();ctx.arc(tx,ty,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 9px sans-serif';ctx.fillText('ĐIỂM GIAO',Math.min(125,tx+7),ty-7)}}
@@ -538,7 +579,7 @@ hunger=Math.max(0,hunger-dt*.035);if(hunger===0&&frameNo%180===0){say('Bạn đa
  legs[0].rotation.x=1.0;legs[1].rotation.x=1.0;arms[0].rotation.x=.82;arms[1].rotation.x=.82;
 }
 for(let i=bloodEffects.length-1;i>=0;i--){const p=bloodEffects[i];p.life-=dt;p.mesh.position.addScaledVector(p.velocity,dt);p.velocity.y-=5*dt;p.mesh.scale.multiplyScalar(Math.max(.01,1-dt*2.2));if(p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();bloodEffects.splice(i,1)}}if(weaponCooldown>0)weaponCooldown=Math.max(0,weaponCooldown-dt);if(riding&&bikeWheels.length){bikeWheels.forEach(w=>{w.rotation.x+=dt*7})}updateEngineSound();if(frameNo%420===0)npcTalk();const focus=boating?playerBoat.position:(riding?bike.position:player.position);let desired;if(first){desired=focus.clone().add(new THREE.Vector3(0,1.68,0));const lookDir=new THREE.Vector3(-Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch),-Math.cos(camYaw)*Math.cos(camPitch));camera.position.copy(desired);camera.lookAt(desired.clone().add(lookDir.multiplyScalar(40)))}else{desired=focus.clone().add(new THREE.Vector3(Math.sin(camYaw)*8,3.5+camPitch*4,Math.cos(camYaw)*8));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(focus.x,focus.y+1.5,focus.z)}if(frameNo%120===0){updateInventoryUI();saveGame()}if(frameNo++%8===0)drawMap();const now=performance.now();if(now-lastRender>12.5){renderer.render(scene,camera);lastRender=now}}
-updateQuestUI();frame();window.ranghoGameReady=true;const startButton=document.getElementById('startGame');if(startButton){startButton.disabled=false;startButton.textContent='VÀO THẾ GIỚI';document.getElementById('introNote').textContent='Chạm để bắt đầu chơi.'}startButton?.addEventListener('click',()=>{document.getElementById('intro').style.display='none'});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?1.05:1.35))});
+updateQuestUI();frame();window.ranghoGameReady=true;const startButton=document.getElementById('startGame');if(startButton){startButton.disabled=false;startButton.textContent='VÀO THẾ GIỚI';document.getElementById('introNote').textContent='Chạm để bắt đầu chơi.'}startButton?.addEventListener('click',()=>{document.getElementById('intro').style.display='none'});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobileDevice?1.2:1.65))});
 say('Đã vào thế giới Sài Gòn của RangHo. Tiến trình sẽ tự lưu trên thiết bị.');
 addEventListener('beforeunload',saveGame);
 </script>

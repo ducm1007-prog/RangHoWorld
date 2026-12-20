@@ -11,6 +11,10 @@ This catalog records external sources suitable for the Sông Đốc world. Check
 
 ## Character and environment sources
 
+- [Vinish.dev rigged people](https://vinish.dev/free-3d-models/people) — eight rigged GLB people with textured clothes and Idle/Walk/Run clips (casual man/woman, business man/woman, construction worker, doctor, soldier, runner). CC BY 4.0; include the creator credit in the game credits.
+- [Vinish.dev character animation library](https://vinish.dev/free-3d-models/character-animations) — rigged man/woman with 36 clips. CC BY 4.0.
+- [Mint realistic character library](https://mint.gg/free-3d-models/realistic-male-character) — static realistic character GLBs under CC0; useful as background extras, not animated NPCs.
+
 - [Kenney asset library](https://kenney.nl/assets) — CC0 packs for city props, roads, furniture and vehicles.
 - [Poly Haven](https://polyhaven.com/) — CC0 PBR materials, HDRIs and scanned props; useful for realistic surfaces and environment dressing.
 - [Quaternius](https://quaternius.com/) — character and environment packs; verify each pack's license and animation/rig compatibility.
@@ -25,4 +29,10 @@ This catalog records external sources suitable for the Sông Đốc world. Check
 
 ## Current implementation status
 
-The current browser build has a procedural Sông Đốc bridge, varied procedural traffic vehicles and NPC clothing palettes. The external packs above are sourcing targets; their original GLB models have **not yet been imported** into the game. The current traffic should not be described as photorealistic or GTA V quality.
+The browser build now loads actual GLB vehicle models from the Kenney Car Kit CC0 collection (sedan, pickup/truck, SUV, taxi, police and ambulance variants) and seven rigged, textured, clothed human models from Vinish.dev. Pedestrian models include Idle/Walk/Run clips; the game uses the Walk clip for moving pedestrians and Idle for seated drivers/shop NPCs. Assets are fetched from their published HTTPS sources and cached per model at runtime. The current game is still not photorealistic or GTA V quality: the vehicle set is stylized, and NPC clothing/body variety is limited to the included pack. More realistic motorcycles, boats, local Vietnamese clothing, facial variation and animation blending remain to be integrated.
+
+## Required credits
+
+- Vehicles: Kenney, Car Kit, CC0 1.0 (credit appreciated, not required): https://kenney.nl/assets/car-kit
+- Human models: vinish.dev, Rigged People, CC BY 4.0: https://vinish.dev/free-3d-models/people
+

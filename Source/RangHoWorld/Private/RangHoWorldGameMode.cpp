@@ -1,6 +1,7 @@
 #include "RangHoWorldGameMode.h"
 #include "RangHoWorldCharacter.h"
 #include "RangHoWorldSky.h"
+#include "RangHoWorldTown.h"
 #include "Engine/World.h"
 
 ARangHoWorldGameMode::ARangHoWorldGameMode()
@@ -16,5 +17,6 @@ void ARangHoWorldGameMode::BeginPlay()
         FActorSpawnParameters SpawnParams;
         SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
         World->SpawnActor<ARangHoWorldSky>(ARangHoWorldSky::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
+        World->SpawnActor<ARangHoWorldTown>(ARangHoWorldTown::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
     }
 }

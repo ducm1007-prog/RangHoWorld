@@ -76,3 +76,12 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The Unreal blockout still uses primitive cube meshes. This is a district layout/proportion pass, not production art or a photorealistic city. It has not been compiled or tested in Unreal Editor.
 - The browser prototype remains a separate older prototype and has not yet been rebuilt to show this Unreal Saigon layout.
 - Build original fictionalized districts; do not reproduce real Saigon block-for-block or copy GTA V's exact map, assets, or protected designs.
+
+
+## Unreal high-fidelity renderer baseline — December 2026
+
+- Enabled the UE5 renderer baseline for Lumen dynamic global illumination and reflections, Virtual Shadow Maps, Nanite project support, Temporal Super Resolution, volumetric fog, virtual textures, and texture streaming through DefaultEngine.ini.
+- Added an Epic scalability profile as the desktop visual target. This is a renderer configuration baseline only; actual frame rate depends on the GPU, scene complexity, asset budgets, and engine version.
+- Corrected malformed escaped newline characters in RangHoWorldSky.cpp so the day/night light intensity statements are separate C++ statements.
+- No production vehicle, character, building, road, foliage, decal, or interior asset packs have been imported by this change. Existing town geometry remains blockout geometry until replaced with authored/licensed production assets.
+- No Unreal Editor compile, shader compile, packaged build, or visual runtime test was available here. Verify renderer settings and build compatibility in the installed Unreal Engine version before treating this baseline as validated.

@@ -51,6 +51,6 @@ A GitHub Actions workflow is included at `.github/workflows/pages.yml`. To publi
 
 ## New world direction — December 2026
 
-RangHoWorld is no longer set in Sông Đốc. The target setting is an original fictional coastal metropolis inspired by the scale and district variety of Los Santos in GTA V: downtown skyline, suburbs, hillside neighborhoods, coast, airport, harbor, industrial areas, and highway interchanges. The project must not reproduce GTA V's exact map, named locations, proprietary assets, or distinctive protected designs.
+RangHoWorld's primary setting is now a vast fictionalized Saigon / Ho Chi Minh City, as the main GTA Việt Nam-inspired world. Planned connected regions include a dense downtown skyline, Chợ Lớn-inspired commercial streets, Thu Duc-style new-city districts, tube-house neighborhoods, riverside boulevards, bridges, expressways, ports, suburbs, green spaces, and outer coastal regions. The map is designed as an original fictional city, not an exact copy of real-world Saigon or any copyrighted GTA map.
 
-The browser scene currently contains an early city-grid / skyline blockout only. It is not a finished large GTA-scale map, and its buildings still need production-quality licensed 3D assets, authored materials, roads, landmarks, and traversal testing.
+The Unreal C++ blockout has been expanded with district layouts and a 14 km x 10 km terrain footprint. This is still a procedural greybox: buildings, roads, parks and landmarks use primitive meshes. It is not photorealistic, has not been compiled or tested in Unreal Editor, and is not yet the playable browser build. Production-quality licensed meshes, 2K–4K PBR materials, authored interiors, vehicle assets, streaming tiles, lighting passes and device profiling remain necessary.

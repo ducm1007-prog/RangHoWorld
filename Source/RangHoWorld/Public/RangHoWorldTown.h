@@ -24,6 +24,11 @@ protected:
     UPROPERTY(EditAnywhere, Category="Town")
     TObjectPtr<UStaticMesh> CubeMesh;
 
+    // Assign the imported Content/Art/Buildings/SaigonTubeHouse_A.obj asset here
+    // in the Unreal Editor to use the authored facade mesh instead of blockout parts.
+    UPROPERTY(EditAnywhere, Category="Town|Production Meshes")
+    TObjectPtr<UStaticMesh> SaigonTubeHouseMesh;
+
     UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
     TObjectPtr<UMaterialInterface> BuildingMaterial;
 

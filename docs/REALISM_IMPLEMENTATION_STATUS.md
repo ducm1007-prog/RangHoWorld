@@ -85,3 +85,12 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - Corrected malformed escaped newline characters in RangHoWorldSky.cpp so the day/night light intensity statements are separate C++ statements.
 - No production vehicle, character, building, road, foliage, decal, or interior asset packs have been imported by this change. Existing town geometry remains blockout geometry until replaced with authored/licensed production assets.
 - No Unreal Editor compile, shader compile, packaged build, or visual runtime test was available here. Verify renderer settings and build compatibility in the installed Unreal Engine version before treating this baseline as validated.
+
+
+## Authored Saigon tube-house mesh integration — December 2026
+
+- Added an editor-assignable production mesh slot for the authored OBJ at Content/Art/Buildings/SaigonTubeHouse_A.obj.
+- When the imported mesh is assigned, the town generator places that mesh for each tube-house instance and skips the procedural cube facade. The procedural facade remains as a fallback when the property is unset.
+- The repository OBJ/MTL is source geometry, not yet an Unreal .uasset. Import it through the Unreal Editor (Content Browser > Import), inspect its material slots and collision, then assign the resulting Static Mesh to SaigonTubeHouseMesh on the town actor / class defaults.
+- This is one authored building family only; it does not yet replace towers, shops, roads, vehicles, foliage, NPCs, or interiors. Repeated placement uses one mesh and therefore needs material variation and instancing/streaming work for production scale.
+- The added facade-detail fallback is still blockout geometry and is not equivalent to a high-end authored model.

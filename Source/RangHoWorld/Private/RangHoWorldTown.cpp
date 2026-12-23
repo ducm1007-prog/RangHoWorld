@@ -102,6 +102,37 @@ void ARangHoWorldTown::BuildTown()
             AddBlock(FName(*(Prefix.ToString()+TEXT("_WindowLeft"))), FVector(X+105,Y-187,310), FVector(1.35f,0.10f,1.25f), Glass, false);
             AddBlock(FName(*(Prefix.ToString()+TEXT("_WindowUpper"))), FVector(X+115,Y-187,H-150), FVector(1.35f,0.10f,1.05f), Glass, false);
             AddBlock(FName(*(Prefix.ToString()+TEXT("_Awning"))), FVector(X,Y-245,255), FVector(5.9f,1.2f,0.12f), FLinearColor(0.60f,0.18f,0.10f), false);
+
+            // Facade detailing: recessed-looking window surrounds, sills, balcony,
+            // parapet and visible split A/C units. These remain lightweight blockout
+            // meshes until the production facade kit is imported.
+            const FLinearColor Frame(0.78f,0.75f,0.66f);
+            const FLinearColor Metal(0.16f,0.19f,0.20f);
+            for (int32 Floor=0; Floor<2; ++Floor)
+            {
+                const float WindowZ = (Floor==0) ? 330.0f : H-155.0f;
+                for (int32 Bay=0; Bay<2; ++Bay)
+                {
+                    const float WindowX = X + (Bay==0 ? -105.0f : 125.0f);
+                    const FString Tag = Prefix.ToString()+FString::Printf(TEXT("_F%d_B%d"),Floor,Bay);
+                    AddBlock(FName(*(Tag+TEXT("_Lintel"))),FVector(WindowX,Y-194,WindowZ+73),FVector(1.62f,0.13f,0.12f),Frame,false);
+                    AddBlock(FName(*(Tag+TEXT("_Sill"))),FVector(WindowX,Y-194,WindowZ-73),FVector(1.62f,0.18f,0.12f),Frame,false);
+                    AddBlock(FName(*(Tag+TEXT("_JambL"))),FVector(WindowX-78,Y-194,WindowZ),FVector(0.12f,0.13f,1.35f),Frame,false);
+                    AddBlock(FName(*(Tag+TEXT("_JambR"))),FVector(WindowX+78,Y-194,WindowZ),FVector(0.12f,0.13f,1.35f),Frame,false);
+                    AddBlock(FName(*(Tag+TEXT("_Mullion"))),FVector(WindowX,Y-198,WindowZ),FVector(0.045f,0.05f,1.22f),Metal,false);
+                }
+            }
+            AddBlock(FName(*(Prefix.ToString()+TEXT("_BalconySlab"))),FVector(X,Y-255,430),FVector(5.35f,0.62f,0.12f),Frame,false);
+            AddBlock(FName(*(Prefix.ToString()+TEXT("_BalconyRailTop"))),FVector(X,Y-286,490),FVector(5.25f,0.08f,0.07f),Metal,false);
+            AddBlock(FName(*(Prefix.ToString()+TEXT("_BalconyRailBottom"))),FVector(X,Y-286,390),FVector(5.25f,0.08f,0.07f),Metal,false);
+            for (int32 Rail=0; Rail<9; ++Rail)
+                AddBlock(FName(*(Prefix.ToString()+FString::Printf(TEXT("_BalconyRail_%d"),Rail))),
+                    FVector(X-260.0f+Rail*65.0f,Y-286,440),FVector(0.045f,0.07f,0.52f),Metal,false);
+            AddBlock(FName(*(Prefix.ToString()+TEXT("_ACUnit"))),FVector(X+245,Y-208,250),FVector(0.62f,0.38f,0.42f),FLinearColor(0.68f,0.70f,0.69f),false);
+            AddBlock(FName(*(Prefix.ToString()+TEXT("_ParapetFront"))),FVector(X,Y-180,H+68),FVector(5.9f,0.12f,0.38f),Frame,false);
+            AddBlock(FName(*(Prefix.ToString()+TEXT("_ShopSign"))),FVector(X,Y-202,175),FVector(4.9f,0.12f,0.42f),
+                (I%2==0)?FLinearColor(0.08f,0.22f,0.25f):FLinearColor(0.55f,0.12f,0.06f),false);
+
             // Roof water tank and rooftop utility detail common on coastal town buildings.
             if (I%2==0)
                 AddBlock(FName(*(Prefix.ToString()+TEXT("_WaterTank"))), FVector(X+170,Y+60,H+100), FVector(0.85f,0.85f,0.75f), FLinearColor(0.22f,0.29f,0.31f));
@@ -251,7 +282,8 @@ void ARangHoWorldTown::BuildTown()
         AddBlock(FName(*FString::Printf(TEXT("PalmCrown_%d"),I)),FVector(X,52000,455),FVector(1.8f,1.8f,0.42f),FLinearColor(0.10f,0.24f,0.10f),false);
         AddBlock(FName(*FString::Printf(TEXT("PowerPole_%d"),I)),FVector(X, -42000,340),FVector(0.12f,0.12f,6.8f),FLinearColor(0.20f,0.19f,0.16f));
     }
-\n
+
+
     // Warm street lighting with movable shadow-casting fixtures.
     for (int32 I=0; I<14; ++I)
     {

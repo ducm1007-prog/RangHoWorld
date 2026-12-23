@@ -96,6 +96,24 @@ void ARangHoWorldTown::BuildTown()
             const FLinearColor Wall = (I%3==0) ? WallA : ((I%3==1) ? WallB : WallC);
             const FName Prefix(*FString::Printf(TEXT("TubeHouse_%02d_%02d"),Row,I));
 
+            // Prefer the authored architectural mesh when it has been imported and
+            // assigned in the editor. The procedural facade below remains a fallback.
+            if (SaigonTubeHouseMesh)
+            {
+                UStaticMeshComponent* AuthoredHouse = NewObject<UStaticMeshComponent>(this,Prefix);
+                AuthoredHouse->SetupAttachment(RootComponent);
+                AuthoredHouse->SetStaticMesh(SaigonTubeHouseMesh);
+                AuthoredHouse->SetRelativeLocation(FVector(X,Y,0.0f));
+                AuthoredHouse->SetRelativeScale3D(FVector(0.65f));
+                AuthoredHouse->SetMobility(EComponentMobility::Static);
+                AuthoredHouse->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+                AuthoredHouse->SetCollisionObjectType(ECC_WorldStatic);
+                AuthoredHouse->SetCollisionResponseToAllChannels(ECR_Block);
+                AuthoredHouse->SetCastShadow(true);
+                AuthoredHouse->RegisterComponent();
+                continue;
+            }
+
             AddBlock(FName(* (Prefix.ToString()+TEXT("_Body"))), FVector(X,Y,H*0.5f+15), FVector(5.7f,3.6f,H/100.0f), Wall);
             AddBlock(FName(*(Prefix.ToString()+TEXT("_FlatRoof"))), FVector(X,Y,H+35), FVector(6.0f,3.9f,0.22f), Roof);
             AddBlock(FName(*(Prefix.ToString()+TEXT("_Door"))), FVector(X-170,Y-184,115), FVector(0.72f,0.12f,2.25f), Door);

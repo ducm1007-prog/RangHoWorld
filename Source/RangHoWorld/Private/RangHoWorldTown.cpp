@@ -18,6 +18,10 @@ ARangHoWorldTown::ARangHoWorldTown()
 
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (Cube.Succeeded()) CubeMesh = Cube.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cylinder(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    if (Cylinder.Succeeded()) TreeTrunkFallbackMesh = Cylinder.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    if (Sphere.Succeeded()) TreeCanopyFallbackMesh = Sphere.Object;
 
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMat(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     if (BasicMat.Succeeded()) BuildingMaterial = BasicMat.Object;
@@ -52,6 +56,25 @@ UStaticMeshComponent* ARangHoWorldTown::AddBlock(FName Name, FVector Location, F
         MI->SetVectorParameterValue(TEXT("BaseColor"), Tint);
         Part->SetMaterial(0, MI);
     }
+    Part->RegisterComponent();
+    return Part;
+}
+
+UStaticMeshComponent* ARangHoWorldTown::AddAuthoredMesh(FName Name, UStaticMesh* Mesh, FVector Location, FVector Scale, bool bCollision)
+{
+    if (!Mesh) return nullptr;
+    UStaticMeshComponent* Part = NewObject<UStaticMeshComponent>(this, Name);
+    Part->SetupAttachment(RootComponent);
+    Part->SetStaticMesh(Mesh);
+    Part->SetRelativeLocation(Location);
+    Part->SetRelativeScale3D(Scale);
+    Part->SetMobility(EComponentMobility::Static);
+    Part->SetCastShadow(true);
+    Part->bCastDynamicShadow = true;
+    Part->bReceivesDecals = true;
+    Part->SetCollisionEnabled(bCollision ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+    Part->SetCollisionObjectType(ECC_WorldStatic);
+    Part->SetCollisionResponseToAllChannels(ECR_Block);
     Part->RegisterComponent();
     return Part;
 }
@@ -186,16 +209,25 @@ void ARangHoWorldTown::BuildTown()
         const int32 Col=Tower%5, Row=Tower/5;
         const float X=-1050.0f+Col*520.0f, Y=-1150.0f+Row*620.0f;
         const float H=10500.0f+(Tower%4)*3900.0f;
-        AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Core"),Tower)),
-            FVector(X*100.0f,Y*100.0f,H*0.5f),FVector(2.0f+(Tower%2)*0.35f,1.8f+(Tower%3)*0.2f,H/100.0f),
-            (Tower%3==0)?TowerGlass:Concrete);
-        AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Crown"),Tower)),
-            FVector(X,Y,H+18.0f),FVector(2.12f,1.92f,0.28f),
-            (Tower%2==0)?WarmFacade:TowerGlass,false);
-        for (int32 Floor=1; Floor<5; ++Floor)
-            AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Band_%02d"),Tower,Floor)),
-                FVector(X,Y,Floor*H/5.0f),FVector(2.04f,1.84f,0.045f),
-                FLinearColor(0.12f,0.20f,0.23f),false);
+        if (SaigonTowerMesh)
+        {
+            AddAuthoredMesh(FName(*FString::Printf(TEXT("DowntownTower_%02d_Authored"),Tower)),
+                SaigonTowerMesh,FVector(X*100.0f,Y*100.0f,0.0f),
+                FVector(1.0f,1.0f,H/18000.0f),true);
+        }
+        else
+        {
+            AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Core"),Tower)),
+                FVector(X*100.0f,Y*100.0f,H*0.5f),FVector(2.0f+(Tower%2)*0.35f,1.8f+(Tower%3)*0.2f,H/100.0f),
+                (Tower%3==0)?TowerGlass:Concrete);
+            AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Crown"),Tower)),
+                FVector(X,Y,H+18.0f),FVector(2.12f,1.92f,0.28f),
+                (Tower%2==0)?WarmFacade:TowerGlass,false);
+            for (int32 Floor=1; Floor<5; ++Floor)
+                AddBlock(FName(*FString::Printf(TEXT("DowntownTower_%02d_Band_%02d"),Tower,Floor)),
+                    FVector(X,Y,Floor*H/5.0f),FVector(2.04f,1.84f,0.045f),
+                    FLinearColor(0.12f,0.20f,0.23f),false);
+        }
     }
 
     // Landmark tower silhouette and riverside mixed-use neighborhood.
@@ -221,12 +253,21 @@ void ARangHoWorldTown::BuildTown()
         const int32 Row=Shop/8, Col=Shop%8;
         const float X=-5550.0f+Col*360.0f, Y=2450.0f+Row*470.0f;
         const float H=2600.0f+(Shop%4)*550.0f;
-        AddBlock(FName(*FString::Printf(TEXT("CholonShop_%02d"),Shop)),
-            FVector(X,Y,H*0.5f),FVector(2.5f,2.0f,H/100.0f),
-            (Shop%3==0)?WarmFacade:WallA);
-        AddBlock(FName(*FString::Printf(TEXT("CholonAwning_%02d"),Shop)),
-            FVector(X,Y-112.0f,145.0f),FVector(2.55f,0.55f,0.12f),
-            (Shop%2==0)?FLinearColor(0.62f,0.12f,0.08f):FLinearColor(0.08f,0.24f,0.34f),false);
+        if (CholonShopMesh)
+        {
+            AddAuthoredMesh(FName(*FString::Printf(TEXT("CholonShop_%02d_Authored"),Shop)),
+                CholonShopMesh,FVector(X*100.0f,Y*100.0f,0.0f),
+                FVector(0.85f,0.85f,H/4200.0f),true);
+        }
+        else
+        {
+            AddBlock(FName(*FString::Printf(TEXT("CholonShop_%02d"),Shop)),
+                FVector(X,Y,H*0.5f),FVector(2.5f,2.0f,H/100.0f),
+                (Shop%3==0)?WarmFacade:WallA);
+            AddBlock(FName(*FString::Printf(TEXT("CholonAwning_%02d"),Shop)),
+                FVector(X,Y-112.0f,145.0f),FVector(2.55f,0.55f,0.12f),
+                (Shop%2==0)?FLinearColor(0.62f,0.12f,0.08f):FLinearColor(0.08f,0.24f,0.34f),false);
+        }
     }
 
     // Thu Duc-inspired residential towers and green superblocks.
@@ -268,10 +309,34 @@ void ARangHoWorldTown::BuildTown()
         for (int32 Tree=0; Tree<4; ++Tree)
         {
             const float TX=X-260.0f+(Tree%2)*520.0f, TY=Y-170.0f+(Tree/2)*340.0f;
-            AddBlock(FName(*FString::Printf(TEXT("ParkTreeTrunk_%02d_%02d"),Park,Tree)),
-                FVector(TX*100.0f,TY*100.0f,115.0f),FVector(0.18f,0.18f,2.3f),FLinearColor(0.24f,0.14f,0.07f),false);
-            AddBlock(FName(*FString::Printf(TEXT("ParkTreeCanopy_%02d_%02d"),Park,Tree)),
-                FVector(TX*100.0f,TY*100.0f,250.0f),FVector(1.25f,1.25f,0.85f),Green,false);
+            if (StreetTreeMesh)
+            {
+                AddAuthoredMesh(FName(*FString::Printf(TEXT("ParkTree_%02d_%02d_Authored"),Park,Tree)),
+                    StreetTreeMesh,FVector(TX*100.0f,TY*100.0f,0.0f),FVector(1.0f),false);
+            }
+            else
+            {
+                UStaticMeshComponent* Trunk=NewObject<UStaticMeshComponent>(this,FName(*FString::Printf(TEXT("ParkTreeTrunk_%02d_%02d"),Park,Tree)));
+                if (TreeTrunkFallbackMesh)
+                {
+                    Trunk->SetupAttachment(RootComponent);
+                    Trunk->SetStaticMesh(TreeTrunkFallbackMesh);
+                    Trunk->SetRelativeLocation(FVector(TX*100.0f,TY*100.0f,115.0f));
+                    Trunk->SetRelativeScale3D(FVector(0.22f,0.22f,1.55f));
+                    Trunk->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Trunk->RegisterComponent();
+                }
+                UStaticMeshComponent* Canopy=NewObject<UStaticMeshComponent>(this,FName(*FString::Printf(TEXT("ParkTreeCanopy_%02d_%02d"),Park,Tree)));
+                if (TreeCanopyFallbackMesh)
+                {
+                    Canopy->SetupAttachment(RootComponent);
+                    Canopy->SetStaticMesh(TreeCanopyFallbackMesh);
+                    Canopy->SetRelativeLocation(FVector(TX*100.0f,TY*100.0f,330.0f));
+                    Canopy->SetRelativeScale3D(FVector(1.15f,1.15f,1.35f));
+                    Canopy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Canopy->RegisterComponent();
+                }
+            }
         }
     }
 

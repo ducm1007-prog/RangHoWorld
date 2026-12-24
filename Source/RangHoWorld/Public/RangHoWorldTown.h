@@ -29,6 +29,16 @@ protected:
     UPROPERTY(EditAnywhere, Category="Town|Production Meshes")
     TObjectPtr<UStaticMesh> SaigonTubeHouseMesh;
 
+    // Assign production-quality modular assets in the Unreal Editor.
+    UPROPERTY(EditAnywhere, Category="Town|Production Meshes")
+    TObjectPtr<UStaticMesh> SaigonTowerMesh;
+
+    UPROPERTY(EditAnywhere, Category="Town|Production Meshes")
+    TObjectPtr<UStaticMesh> CholonShopMesh;
+
+    UPROPERTY(EditAnywhere, Category="Town|Production Meshes")
+    TObjectPtr<UStaticMesh> StreetTreeMesh;
+
     UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
     TObjectPtr<UMaterialInterface> BuildingMaterial;
 
@@ -64,5 +74,12 @@ private:
 
     UPROPERTY(Transient)
     TArray<TObjectPtr<UPointLightComponent>> PoliceFlashers;
+    UPROPERTY()
+    TObjectPtr<UStaticMesh> TreeTrunkFallbackMesh;
+
+    UPROPERTY()
+    TObjectPtr<UStaticMesh> TreeCanopyFallbackMesh;
+
+    UStaticMeshComponent* AddAuthoredMesh(FName Name, UStaticMesh* Mesh, FVector Location, FVector Scale, bool bCollision = true);
     UStaticMeshComponent* AddBlock(FName Name, FVector Location, FVector Scale, FLinearColor Tint, bool bCollision = true, UMaterialInterface* SurfaceMaterial = nullptr);
 };

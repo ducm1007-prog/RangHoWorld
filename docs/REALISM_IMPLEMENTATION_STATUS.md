@@ -94,3 +94,13 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The repository OBJ/MTL is source geometry, not yet an Unreal .uasset. Import it through the Unreal Editor (Content Browser > Import), inspect its material slots and collision, then assign the resulting Static Mesh to SaigonTubeHouseMesh on the town actor / class defaults.
 - This is one authored building family only; it does not yet replace towers, shops, roads, vehicles, foliage, NPCs, or interiors. Repeated placement uses one mesh and therefore needs material variation and instancing/streaming work for production scale.
 - The added facade-detail fallback is still blockout geometry and is not equivalent to a high-end authored model.
+
+## Authored environment mesh pipeline — December 2026
+
+- Added editor-assignable Static Mesh slots for downtown tower, Cholon shop-house, and street-tree production assets alongside the existing Saigon tube-house slot.
+- When assigned, the town generator uses the authored tower/shop/tree mesh and skips the corresponding primitive blockout for those instances.
+- Improved the unassigned tree fallback from cube primitives to cylinder trunks and sphere canopies. This is still placeholder foliage, not photorealistic vegetation.
+- The downtown tower and Cholon shop fallbacks remain blockout geometry until production meshes are imported and assigned.
+- The new mesh slots do not create or include the production assets themselves. Import licensed/original meshes in Unreal Editor and assign them on the RangHoWorldTown actor or class defaults.
+- This source change has not been compiled or visually tested in Unreal Editor. Verify mesh scale, pivot, collision, material slots, Nanite settings, and performance in the target engine version.
+

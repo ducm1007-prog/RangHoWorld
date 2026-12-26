@@ -1,0 +1,20 @@
+newmtl concrete
+Kd 0.42 0.43 0.44
+Pr 0.82
+Pm 0.0
+newmtl glass
+Kd 0.16 0.27 0.34
+Pr 0.08
+Pm 0.72
+newmtl metal
+Kd 0.11 0.14 0.17
+Pr 0.32
+Pm 0.78
+newmtl shadow
+Kd 0.025 0.035 0.04
+Pr 0.4
+Pm 0.1
+newmtl stone
+Kd 0.52 0.48 0.39
+Pr 0.75
+Pm 0.0

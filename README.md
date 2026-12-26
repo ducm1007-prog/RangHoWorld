@@ -65,3 +65,6 @@ Original OBJ/MTL source assets now include:
 - `Content/Art/Foliage/SaigonStreetTree_A.obj` — stylized tropical broadleaf street tree.
 
 Import these into Unreal Editor as Static Mesh assets and assign them to the corresponding mesh properties on `ARangHoWorldTown`. Follow [the import guide](Content/Art/Buildings/IMPORT_GUIDE.md). OBJ/MTL files are source geometry and material-slot hints, not completed photoreal assets: texture maps, UV validation, material authoring, collision, LOD/instancing and visual tests remain required. The latest source pass also corrected tube-house cluster placement and authored tower/shop scaling; verify these changes in Unreal Editor before treating the world layout as final.
+
+
+The authored OBJ/MTL sources have a structural validator at `tools/validate_obj_assets.py`, automatically run by the GitHub Actions workflow `.github/workflows/validate-assets.yml` when art source files change. A passing result only verifies file structure and material-slot references; it is not an Unreal build or visual quality test.

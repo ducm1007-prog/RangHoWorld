@@ -36,6 +36,10 @@ private:
     UPROPERTY(VisibleAnywhere, Category="Vehicle")
     TObjectPtr<UStaticMeshComponent> VehicleBody;
 
+    // Optional imported patrol/sedan mesh; leave empty to use the physics blockout body.
+    UPROPERTY(EditAnywhere, Category="Vehicle|Art")
+    TObjectPtr<UStaticMesh> VehicleVisualMesh;
+
     UPROPERTY(VisibleAnywhere, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
 

@@ -1,0 +1,45 @@
+# Material slots for Unreal material assignment
+newmtl plaster
+Kd 0.72 0.65 0.53
+Pr 0.82
+Pm 0.0
+newmtl stone
+Kd 0.34 0.32 0.28
+Pr 0.78
+Pm 0.0
+newmtl concrete
+Kd 0.42 0.42 0.39
+Pr 0.86
+Pm 0.0
+newmtl trim
+Kd 0.22 0.19 0.16
+Pr 0.62
+Pm 0.0
+newmtl shadow
+Kd 0.035 0.045 0.05
+Pr 0.35
+Pm 0.0
+newmtl glass
+Kd 0.18 0.32 0.38
+Pr 0.12
+Pm 0.65
+newmtl metal
+Kd 0.16 0.17 0.18
+Pr 0.38
+Pm 0.72
+newmtl sign
+Kd 0.58 0.12 0.055
+Pr 0.55
+Pm 0.0
+newmtl fabric
+Kd 0.72 0.62 0.42
+Pr 0.9
+Pm 0.0
+newmtl fabricAlt
+Kd 0.15 0.24 0.31
+Pr 0.9
+Pm 0.0
+newmtl foliage
+Kd 0.12 0.28 0.08
+Pr 0.88
+Pm 0.0

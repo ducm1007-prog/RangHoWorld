@@ -4,6 +4,7 @@
 #include "GameFramework/Pawn.h"
 #include "RangHoWorldVehicle.generated.h"
 
+class UStaticMesh;
 class UStaticMeshComponent;
 class USpringArmComponent;
 class UCameraComponent;

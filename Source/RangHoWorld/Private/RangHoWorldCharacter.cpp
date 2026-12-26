@@ -1,4 +1,9 @@
 #include "RangHoWorldCharacter.h"
+#include "RangHoWorldVehicle.h"
+#include "GameFramework/Controller.h"
+#include "Engine/World.h"
+#include "CollisionQueryParams.h"
+#include "InputCoreTypes.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -48,6 +53,7 @@ void ARangHoWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInp
     PlayerInputComponent->BindAction("Jump", IE_Released, this, &ARangHoWorldCharacter::StopJump);
     PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &ARangHoWorldCharacter::StartSprint);
     PlayerInputComponent->BindAction("Sprint", IE_Released, this, &ARangHoWorldCharacter::StopSprint);
+    PlayerInputComponent->BindKey(EKeys::E, IE_Pressed, this, &ARangHoWorldCharacter::TryEnterVehicle);
 }
 
 void ARangHoWorldCharacter::MoveForward(float Value)
@@ -68,3 +74,20 @@ void ARangHoWorldCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed
 void ARangHoWorldCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
 void ARangHoWorldCharacter::StartJump() { Jump(); }
 void ARangHoWorldCharacter::StopJump() { StopJumping(); }
+void ARangHoWorldCharacter::TryEnterVehicle()
+{
+    if (!Controller || !FollowCamera || !GetWorld()) return;
+
+    const FVector Start = FollowCamera->GetComponentLocation();
+    const FVector End = Start + FollowCamera->GetForwardVector() * 650.0f;
+    FHitResult Hit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(EnterVehicleTrace), false, this);
+    if (!GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)) return;
+
+    ARangHoWorldVehicle* Vehicle = Cast<ARangHoWorldVehicle>(Hit.GetActor());
+    if (!Vehicle) return;
+
+    AController* CurrentController = Controller;
+    CurrentController->Possess(Vehicle);
+    Destroy();
+}

@@ -133,3 +133,11 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - Added `tools/validate_obj_assets.py` to check that each authored OBJ has vertices/faces, positive in-range face indices, a present MTL library, and no undefined `usemtl` slots.
 - Added GitHub Actions workflow `.github/workflows/validate-assets.yml` to run that structural validation when OBJ/MTL assets or the validator change.
 - This checks source-file structure only. It does not validate Unreal import results, UV quality, normals, collision, materials, lighting, runtime performance, or visual fidelity.
+
+
+## Original patrol sedan source mesh — December 2026
+
+- Added `Content/Art/Vehicles/SaigonPatrolSedan_A.obj` and its MTL definitions as an original fictional patrol sedan source mesh. The geometry includes a sedan body, hood/trunk, cabin glazing, front/rear bumpers, grille, lamps, four tyres with wheel/rim/hub geometry, side stripe and roof emergency lightbar.
+- Added the editor-assignable `PoliceVehicleMesh` slot to `ARangHoWorldTown`. When an imported Static Mesh is assigned, the police-car primitive blockout is skipped; the existing red/blue flashing point lights remain separate from the vehicle mesh. When unset, the previous blockout remains as fallback.
+- The OBJ is source geometry only (approximately 4.9 m long); it is not a photoreal or drivable vehicle. It has no UV texture set, cabin interior, rig, animated wheels, steering, suspension, Chaos physics, siren audio, or damage system.
+- Import the OBJ/MTL in Unreal Editor, review its material slots, pivot, normals and collision, assign production PBR materials, then set `PoliceVehicleMesh` on the town actor. No Unreal import, compile, or runtime test was available in this environment.

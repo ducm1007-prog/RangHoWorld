@@ -39,6 +39,10 @@ protected:
     UPROPERTY(EditAnywhere, Category="Town|Production Meshes")
     TObjectPtr<UStaticMesh> StreetTreeMesh;
 
+    // Assign the imported original patrol-car Static Mesh to replace the blockout vehicle.
+    UPROPERTY(EditAnywhere, Category="Town|Production Meshes")
+    TObjectPtr<UStaticMesh> PoliceVehicleMesh;
+
     UPROPERTY(EditAnywhere, Category="Town|PBR Surfaces")
     TObjectPtr<UMaterialInterface> BuildingMaterial;
 

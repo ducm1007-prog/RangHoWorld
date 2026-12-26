@@ -1,4 +1,5 @@
 #include "RangHoWorldGameMode.h"
+#include "RangHoWorldVehicle.h"
 #include "RangHoWorldCharacter.h"
 #include "RangHoWorldSky.h"
 #include "RangHoWorldTown.h"
@@ -20,5 +21,9 @@ void ARangHoWorldGameMode::BeginPlay()
         World->SpawnActor<ARangHoWorldSky>(ARangHoWorldSky::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
         World->SpawnActor<ARangHoWorldTerrain>(ARangHoWorldTerrain::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
         World->SpawnActor<ARangHoWorldTown>(ARangHoWorldTown::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
+
+        // A parked, physics-enabled starter car is placed near the central spawn area.
+        World->SpawnActor<ARangHoWorldVehicle>(ARangHoWorldVehicle::StaticClass(),
+            FVector(720.0f, 260.0f, 125.0f), FRotator::ZeroRotator, SpawnParams);
     }
 }

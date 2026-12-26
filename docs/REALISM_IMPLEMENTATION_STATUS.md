@@ -126,3 +126,10 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The existing editor properties `SaigonTowerMesh`, `StreetTreeMesh`, `CholonShopMesh`, and `SaigonTubeHouseMesh` are the assignment points. Import the OBJ assets and assign them in Unreal Editor; source OBJ files do not automatically become Unreal Static Mesh assets.
 - OBJ/MTL files provide geometry and material-slot hints only. Production PBR textures, UV review, glass tuning, tree wind/leaf-card work, collision review, LODs, instancing and visual polish remain outstanding.
 - Source has not been compiled or opened in Unreal Editor. Scale corrections are code-level changes and still require visual confirmation in the target engine version.
+
+
+## Asset-source validation automation — December 2026
+
+- Added `tools/validate_obj_assets.py` to check that each authored OBJ has vertices/faces, positive in-range face indices, a present MTL library, and no undefined `usemtl` slots.
+- Added GitHub Actions workflow `.github/workflows/validate-assets.yml` to run that structural validation when OBJ/MTL assets or the validator change.
+- This checks source-file structure only. It does not validate Unreal import results, UV quality, normals, collision, materials, lighting, runtime performance, or visual fidelity.

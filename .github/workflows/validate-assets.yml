@@ -1,0 +1,26 @@
+name: Validate authored 3D source assets
+
+on:
+  push:
+    paths:
+      - "Content/Art/**/*.obj"
+      - "Content/Art/**/*.mtl"
+      - "tools/validate_obj_assets.py"
+      - ".github/workflows/validate-assets.yml"
+  pull_request:
+    paths:
+      - "Content/Art/**/*.obj"
+      - "Content/Art/**/*.mtl"
+      - "tools/validate_obj_assets.py"
+      - ".github/workflows/validate-assets.yml"
+
+jobs:
+  validate-obj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate OBJ geometry and material references
+        run: python tools/validate_obj_assets.py

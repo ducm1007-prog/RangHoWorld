@@ -42,3 +42,11 @@ OBJ/MTL import is not a finished art pass. The meshes currently have no authored
 3. Review material slots (PoliceWhite, PoliceBlue, Glass, DarkTrim, Rubber, WheelMetal, Lamp, RedLens, BlueLens, Plate), assign Unreal PBR materials, and inspect normals, wheel orientation, collision, and pivot.
 4. Assign the imported Static Mesh to `PoliceVehicleMesh` on the RangHoWorldTown actor or class defaults. The patrol-car primitive blockout is skipped when this property is assigned; the existing alternating red/blue point lights remain as separate light effects.
 5. The mesh is a source-geometry prototype, not a photoreal vehicle or a drivable Chaos vehicle. It has no UV texture set, interior, skeletal rig, suspension, steering, wheel animation, siren audio, or damage system.
+
+
+## Drivable vehicle prototype
+
+- The Unreal source now includes `ARangHoWorldVehicle`, a single-player arcade-physics Pawn. The GameMode spawns one parked starter vehicle near the central spawn area.
+- Walk close to the vehicle, aim at its body and press **E** to enter. Use **W/S** for throttle/reverse, **A/D** to steer, **Space** to brake, and **E** to exit.
+- To use the authored patrol sedan as the drivable body, import `Content/Art/Vehicles/SaigonPatrolSedan_A.obj` as a Static Mesh, inspect its simple collision and pivot, then assign it to `VehicleVisualMesh` on the spawned vehicle (or a vehicle Blueprint/class default). Keep collision suitable for physics simulation.
+- The pawn currently uses a single rigid body and arcade force/torque steering. It is a playable prototype foundation, not a full Chaos wheeled-vehicle setup: there is no independent wheel suspension, tyre friction model, steering linkage, wheel animation, drivetrain/gears, damage, or production vehicle interior. Imported mesh and Unreal runtime behavior still require Editor testing.

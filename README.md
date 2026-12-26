@@ -54,3 +54,14 @@ A GitHub Actions workflow is included at `.github/workflows/pages.yml`. To publi
 RangHoWorld's primary setting is now a vast fictionalized Saigon / Ho Chi Minh City, as the main GTA Việt Nam-inspired world. Planned connected regions include a dense downtown skyline, Chợ Lớn-inspired commercial streets, Thu Duc-style new-city districts, tube-house neighborhoods, riverside boulevards, bridges, expressways, ports, suburbs, green spaces, and outer coastal regions. The map is designed as an original fictional city, not an exact copy of real-world Saigon or any copyrighted GTA map.
 
 The Unreal C++ blockout has been expanded with district layouts and a 14 km x 10 km terrain footprint. This is still a procedural greybox: buildings, roads, parks and landmarks use primitive meshes. It is not photorealistic, has not been compiled or tested in Unreal Editor, and is not yet the playable browser build. Production-quality licensed meshes, 2K–4K PBR materials, authored interiors, vehicle assets, streaming tiles, lighting passes and device profiling remain necessary.
+
+
+## Authored Unreal environment source meshes
+
+Original OBJ/MTL source assets now include:
+- `Content/Art/Buildings/SaigonTubeHouse_A.obj` — narrow Saigon tube-house facade.
+- `Content/Art/Buildings/CholonShophouse_B.obj` — detailed three-level Cholon commercial shophouse.
+- `Content/Art/Buildings/SaigonOfficeTower_A.obj` — curtain-wall office tower with podium and rooftop plant.
+- `Content/Art/Foliage/SaigonStreetTree_A.obj` — stylized tropical broadleaf street tree.
+
+Import these into Unreal Editor as Static Mesh assets and assign them to the corresponding mesh properties on `ARangHoWorldTown`. Follow [the import guide](Content/Art/Buildings/IMPORT_GUIDE.md). OBJ/MTL files are source geometry and material-slot hints, not completed photoreal assets: texture maps, UV validation, material authoring, collision, LOD/instancing and visual tests remain required. The latest source pass also corrected tube-house cluster placement and authored tower/shop scaling; verify these changes in Unreal Editor before treating the world layout as final.

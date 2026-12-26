@@ -113,8 +113,8 @@ void ARangHoWorldTown::BuildTown()
     {
         for (int32 I=0; I<HousesPerRow; ++I)
         {
-            const float X = (-5600.0f + I*1450.0f)*100.0f;
-            const float Y = ((Row<2 ? -1850.0f : 1850.0f) + (Row%2)*420.0f)*100.0f;
+            const float X = -5600.0f + I*1450.0f;
+            const float Y = (Row<2 ? -1850.0f : 1850.0f) + (Row%2)*420.0f;
             const float H = (I%3==0) ? 720.0f : 560.0f;
             const FLinearColor Wall = (I%3==0) ? WallA : ((I%3==1) ? WallB : WallC);
             const FName Prefix(*FString::Printf(TEXT("TubeHouse_%02d_%02d"),Row,I));
@@ -213,7 +213,7 @@ void ARangHoWorldTown::BuildTown()
         {
             AddAuthoredMesh(FName(*FString::Printf(TEXT("DowntownTower_%02d_Authored"),Tower)),
                 SaigonTowerMesh,FVector(X*100.0f,Y*100.0f,0.0f),
-                FVector(1.0f,1.0f,H/18000.0f),true);
+                FVector(1.0f,1.0f,H/12200.0f),true);
         }
         else
         {
@@ -251,21 +251,21 @@ void ARangHoWorldTown::BuildTown()
     for (int32 Shop=0; Shop<24; ++Shop)
     {
         const int32 Row=Shop/8, Col=Shop%8;
-        const float X=-5550.0f+Col*360.0f, Y=2450.0f+Row*470.0f;
+        const float X=-55500.0f+Col*850.0f, Y=24500.0f+Row*2200.0f;
         const float H=2600.0f+(Shop%4)*550.0f;
         if (CholonShopMesh)
         {
             AddAuthoredMesh(FName(*FString::Printf(TEXT("CholonShop_%02d_Authored"),Shop)),
-                CholonShopMesh,FVector(X*100.0f,Y*100.0f,0.0f),
-                FVector(0.85f,0.85f,H/4200.0f),true);
+                CholonShopMesh,FVector(X,Y,0.0f),
+                FVector(1.0f,1.0f,H/1500.0f),true);
         }
         else
         {
             AddBlock(FName(*FString::Printf(TEXT("CholonShop_%02d"),Shop)),
-                FVector(X,Y,H*0.5f),FVector(2.5f,2.0f,H/100.0f),
+                FVector(X,Y,H*0.5f),FVector(8.2f,18.0f,H/100.0f),
                 (Shop%3==0)?WarmFacade:WallA);
             AddBlock(FName(*FString::Printf(TEXT("CholonAwning_%02d"),Shop)),
-                FVector(X,Y-112.0f,145.0f),FVector(2.55f,0.55f,0.12f),
+                FVector(X,Y-920.0f,145.0f),FVector(8.4f,1.1f,0.12f),
                 (Shop%2==0)?FLinearColor(0.62f,0.12f,0.08f):FLinearColor(0.08f,0.24f,0.34f),false);
         }
     }

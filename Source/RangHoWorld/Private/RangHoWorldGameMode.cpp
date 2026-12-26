@@ -23,7 +23,7 @@ void ARangHoWorldGameMode::BeginPlay()
         World->SpawnActor<ARangHoWorldTown>(ARangHoWorldTown::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
 
         // A parked, physics-enabled starter car is placed near the central spawn area.
-        const TSubclassOf<ARangHoWorldVehicle> VehicleClass = StarterVehicleClass ? StarterVehicleClass : ARangHoWorldVehicle::StaticClass();
+        UClass* VehicleClass = StarterVehicleClass ? StarterVehicleClass.Get() : ARangHoWorldVehicle::StaticClass();
         World->SpawnActor<ARangHoWorldVehicle>(VehicleClass,
             FVector(720.0f, 260.0f, 125.0f), FRotator::ZeroRotator, SpawnParams);
     }

@@ -59,6 +59,8 @@ void ARangHoWorldVehicle::SetupPlayerInputComponent(UInputComponent* PlayerInput
     PlayerInputComponent->BindKey(EKeys::SpaceBar, IE_Pressed, this, &ARangHoWorldVehicle::ApplyBrake);
     PlayerInputComponent->BindKey(EKeys::SpaceBar, IE_Released, this, &ARangHoWorldVehicle::ReleaseBrake);
     PlayerInputComponent->BindKey(EKeys::E, IE_Pressed, this, &ARangHoWorldVehicle::ExitVehicle);
+    PlayerInputComponent->BindAxis("Turn", this, &APawn::AddControllerYawInput);
+    PlayerInputComponent->BindAxis("LookUp", this, &APawn::AddControllerPitchInput);
 }
 
 void ARangHoWorldVehicle::SetThrottleForward() { ThrottleInput = 1.0f; }

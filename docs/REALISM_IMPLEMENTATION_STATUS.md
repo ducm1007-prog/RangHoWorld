@@ -141,3 +141,11 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - Added the editor-assignable `PoliceVehicleMesh` slot to `ARangHoWorldTown`. When an imported Static Mesh is assigned, the police-car primitive blockout is skipped; the existing red/blue flashing point lights remain separate from the vehicle mesh. When unset, the previous blockout remains as fallback.
 - The OBJ is source geometry only (approximately 4.9 m long); it is not a photoreal or drivable vehicle. It has no UV texture set, cabin interior, rig, animated wheels, steering, suspension, Chaos physics, siren audio, or damage system.
 - Import the OBJ/MTL in Unreal Editor, review its material slots, pivot, normals and collision, assign production PBR materials, then set `PoliceVehicleMesh` on the town actor. No Unreal import, compile, or runtime test was available in this environment.
+
+
+## Drivable vehicle and enter/exit interaction — December 2026
+
+- Added `ARangHoWorldVehicle`, a physics-simulated Pawn with a follow camera, throttle/reverse forces, speed-limited forward/reverse drive, yaw steering torque, and a brake input. It uses a simple single-body arcade handling model; it is not a Chaos Vehicles wheel/suspension simulation.
+- The GameMode now spawns a parked starter vehicle near the central world origin. The player character can trace for a vehicle in front of the camera and possess it with **E**. Vehicle controls: **W/S** throttle and reverse, **A/D** steering, **Space** brake, **E** exit to a newly spawned on-foot character.
+- Added an optional `VehicleVisualMesh` property so the imported patrol sedan mesh can be assigned to the physics body. The primitive cube body remains the fallback when no imported mesh is assigned.
+- No Unreal Editor compile, packaged build, input test, physics test, or visual runtime test was possible here. Confirm the starter-car spawn location relative to the level's PlayerStart and ground collision, and validate the imported mesh's collision/pivot before playtesting.

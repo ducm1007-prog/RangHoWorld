@@ -398,27 +398,36 @@ void ARangHoWorldTown::BuildTown()
     AddBlock(TEXT("PoliceSign"),FVector(390000.0f,-132000.0f,330.0f),
         FVector(3.2f,0.10f,0.55f),FLinearColor(0.04f,0.12f,0.28f),false);
     const FVector Patrol(330000.0f,-72000.0f,65.0f);
-    AddBlock(TEXT("PolicePatrolBody"),Patrol,FVector(4.6f,2.0f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
-    AddBlock(TEXT("PolicePatrolHood"),Patrol+FVector(145.0f,0.0f,42.0f),
-        FVector(1.55f,1.95f,0.22f),FLinearColor(0.03f,0.12f,0.34f));
-    AddBlock(TEXT("PolicePatrolCabin"),Patrol+FVector(-25.0f,0.0f,78.0f),
-        FVector(2.05f,1.65f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
-    AddBlock(TEXT("PoliceLightBar"),Patrol+FVector(-10.0f,0.0f,125.0f),
-        FVector(0.72f,0.34f,0.12f),FLinearColor(0.04f,0.12f,0.85f),false);
-
-    // Four dark wheels and front/rear bumpers make the patrol-car blockout readable.
-    for (int32 Wheel=0; Wheel<4; ++Wheel)
+    if (PoliceVehicleMesh)
     {
-        const float WheelX = (Wheel<2) ? -125.0f : 135.0f;
-        const float WheelY = (Wheel%2==0) ? -105.0f : 105.0f;
-        AddBlock(FName(*FString::Printf(TEXT("PoliceWheel_%d"),Wheel)),
-            Patrol+FVector(WheelX,WheelY,-12.0f),FVector(0.48f,0.20f,0.48f),
-            FLinearColor(0.025f,0.028f,0.03f),true);
+        // The authored source mesh is modelled at roughly 4.6 m x 1.9 m x 1.45 m.
+        // Its origin is at ground centre; import at 1.0 scale and verify orientation.
+        AddAuthoredMesh(TEXT("PolicePatrol_Authored"),PoliceVehicleMesh,Patrol,FVector(1.0f),true);
     }
-    AddBlock(TEXT("PoliceFrontBumper"),Patrol+FVector(245.0f,0.0f,-8.0f),
-        FVector(0.18f,2.05f,0.18f),FLinearColor(0.12f,0.13f,0.14f));
-    AddBlock(TEXT("PoliceRearBumper"),Patrol+FVector(-245.0f,0.0f,-8.0f),
-        FVector(0.18f,2.05f,0.18f),FLinearColor(0.12f,0.13f,0.14f));
+    else
+    {
+        AddBlock(TEXT("PolicePatrolBody"),Patrol,FVector(4.6f,2.0f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
+        AddBlock(TEXT("PolicePatrolHood"),Patrol+FVector(145.0f,0.0f,42.0f),
+            FVector(1.55f,1.95f,0.22f),FLinearColor(0.03f,0.12f,0.34f));
+        AddBlock(TEXT("PolicePatrolCabin"),Patrol+FVector(-25.0f,0.0f,78.0f),
+            FVector(2.05f,1.65f,0.72f),FLinearColor(0.82f,0.84f,0.86f));
+        AddBlock(TEXT("PoliceLightBar"),Patrol+FVector(-10.0f,0.0f,125.0f),
+            FVector(0.72f,0.34f,0.12f),FLinearColor(0.04f,0.12f,0.85f),false);
+
+        // Four dark wheels and front/rear bumpers make the fallback patrol-car blockout readable.
+        for (int32 Wheel=0; Wheel<4; ++Wheel)
+        {
+            const float WheelX = (Wheel<2) ? -125.0f : 135.0f;
+            const float WheelY = (Wheel%2==0) ? -105.0f : 105.0f;
+            AddBlock(FName(*FString::Printf(TEXT("PoliceWheel_%d"),Wheel)),
+                Patrol+FVector(WheelX,WheelY,-12.0f),FVector(0.48f,0.20f,0.48f),
+                FLinearColor(0.025f,0.028f,0.03f),true);
+        }
+        AddBlock(TEXT("PoliceFrontBumper"),Patrol+FVector(245.0f,0.0f,-8.0f),
+            FVector(0.18f,2.05f,0.18f),FLinearColor(0.12f,0.13f,0.14f));
+        AddBlock(TEXT("PoliceRearBumper"),Patrol+FVector(-245.0f,0.0f,-8.0f),
+            FVector(0.18f,2.05f,0.18f),FLinearColor(0.12f,0.13f,0.14f));
+    }
 
     const auto AddFlasher = [this, &Patrol](FName Name, FVector Offset, FLinearColor Color)
     {

@@ -40,7 +40,10 @@ void ARangHoWorldVehicle::BeginPlay()
 {
     Super::BeginPlay();
     if (VehicleVisualMesh && VehicleBody)
+    {
         VehicleBody->SetStaticMesh(VehicleVisualMesh);
+        VehicleBody->SetRelativeScale3D(FVector(1.0f));
+    }
     if (VehicleBody && VehicleBody->IsSimulatingPhysics())
         VehicleBody->WakeAllRigidBodies();
 }

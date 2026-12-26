@@ -39,6 +39,8 @@ ARangHoWorldVehicle::ARangHoWorldVehicle()
 void ARangHoWorldVehicle::BeginPlay()
 {
     Super::BeginPlay();
+    if (VehicleVisualMesh && VehicleBody)
+        VehicleBody->SetStaticMesh(VehicleVisualMesh);
     if (VehicleBody && VehicleBody->IsSimulatingPhysics())
         VehicleBody->WakeAllRigidBodies();
 }

@@ -104,3 +104,13 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The new mesh slots do not create or include the production assets themselves. Import licensed/original meshes in Unreal Editor and assign them on the RangHoWorldTown actor or class defaults.
 - This source change has not been compiled or visually tested in Unreal Editor. Verify mesh scale, pivot, collision, material slots, Nanite settings, and performance in the target engine version.
 
+
+
+## Cholon shophouse authored mesh pass — December 2026
+
+- Added `Content/Art/Buildings/CholonShophouse_B.obj` and its MTL source as a second original Vietnamese-inspired commercial building family.
+- The mesh contains a three-level street facade, recessed shopfront glazing, upper windows, two projecting balconies with railings, pilasters, belt courses, signboard, striped awning, roller shutter slats, rooftop parapet, utility room, AC condenser details, and planter silhouettes.
+- The existing `CholonShopMesh` editor property is the intended assignment slot. Import the OBJ as a Static Mesh and assign it to that property to replace the Cholon cube blockouts.
+- The OBJ/MTL are authored source geometry and material-slot hints, not finished photorealistic assets. No texture maps or UV layout are supplied; create/assign proper Unreal PBR materials, verify normals and collision, and add material/colour variation before production use.
+- Geometry scale is authored in centimetres (approximately 8 m wide, 18 m deep, and 15 m to the roof slab). Check the import scale and front-facing orientation in Unreal Editor.
+- This asset has not been imported, compiled, or visually tested in Unreal Editor here. The Cholon district remains blockout until the mesh is imported and assigned.

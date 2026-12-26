@@ -257,7 +257,7 @@ void ARangHoWorldTown::BuildTown()
         {
             AddAuthoredMesh(FName(*FString::Printf(TEXT("CholonShop_%02d_Authored"),Shop)),
                 CholonShopMesh,FVector(X,Y,0.0f),
-                FVector(1.0f,1.0f,H/1500.0f),true);
+                FVector(1.0f,1.0f,H/1720.0f),true);
         }
         else
         {

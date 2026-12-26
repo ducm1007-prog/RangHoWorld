@@ -33,3 +33,12 @@ Import `SaigonTubeHouse_A.obj` with its adjacent MTL and assign the resulting St
 ## Important
 
 OBJ/MTL import is not a finished art pass. The meshes currently have no authored texture maps or production UV validation. Check scale, orientation, material slots, UVs, lighting, collision and performance in the target Unreal Engine version. The repository source changes have not been compiled or visually tested in Unreal Editor.
+
+
+## Patrol sedan source mesh
+
+1. Import `Content/Art/Vehicles/SaigonPatrolSedan_A.obj` into `Content/Art/Vehicles` as a Static Mesh and keep the companion `.mtl` beside the OBJ during import.
+2. The original fictional patrol sedan is authored in centimetres, approximately 4.88 m long, 2.0 m wide including wheels, and 1.5 m tall including the emergency lightbar. Its origin is at ground centre; the vehicle length runs along X and width along Y.
+3. Review material slots (PoliceWhite, PoliceBlue, Glass, DarkTrim, Rubber, WheelMetal, Lamp, RedLens, BlueLens, Plate), assign Unreal PBR materials, and inspect normals, wheel orientation, collision, and pivot.
+4. Assign the imported Static Mesh to `PoliceVehicleMesh` on the RangHoWorldTown actor or class defaults. The patrol-car primitive blockout is skipped when this property is assigned; the existing alternating red/blue point lights remain as separate light effects.
+5. The mesh is a source-geometry prototype, not a photoreal vehicle or a drivable Chaos vehicle. It has no UV texture set, interior, skeletal rig, suspension, steering, wheel animation, siren audio, or damage system.

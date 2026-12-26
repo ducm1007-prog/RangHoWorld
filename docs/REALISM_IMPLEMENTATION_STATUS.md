@@ -114,3 +114,15 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The OBJ/MTL are authored source geometry and material-slot hints, not finished photorealistic assets. No texture maps or UV layout are supplied; create/assign proper Unreal PBR materials, verify normals and collision, and add material/colour variation before production use.
 - Geometry scale is authored in centimetres (approximately 8 m wide, 18 m deep, and 15 m to the roof slab). Check the import scale and front-facing orientation in Unreal Editor.
 - This asset has not been imported, compiled, or visually tested in Unreal Editor here. The Cholon district remains blockout until the mesh is imported and assigned.
+
+
+## Authored tower, foliage and district scale pass — December 2026
+
+- Added `Content/Art/Buildings/SaigonOfficeTower_A.obj` with separate glass, metal, concrete and shadow material slots. The authored source includes a podium, curtain-wall envelope, repeated floor spandrels/mullions, entrance portal, roof penthouse and cooling equipment.
+- Added `Content/Art/Foliage/SaigonStreetTree_A.obj` with a tapered trunk, branches and layered broadleaf crown. This is a stylized authored mesh, not a photoreal scanned tree or a production wind-enabled foliage asset.
+- Corrected the authored downtown tower height scale to use the tower mesh's approximately 12,200 cm source height.
+- Corrected tube-house placement from an accidental 100x coordinate multiplication so the 32-house cluster sits within a realistic neighborhood footprint on the 14 km x 10 km map.
+- Reworked the Cholon commercial cluster to a dense 8-by-3 layout and adjusted authored/fallback shop dimensions and height scaling to match the architectural source mesh.
+- The existing editor properties `SaigonTowerMesh`, `StreetTreeMesh`, `CholonShopMesh`, and `SaigonTubeHouseMesh` are the assignment points. Import the OBJ assets and assign them in Unreal Editor; source OBJ files do not automatically become Unreal Static Mesh assets.
+- OBJ/MTL files provide geometry and material-slot hints only. Production PBR textures, UV review, glass tuning, tree wind/leaf-card work, collision review, LODs, instancing and visual polish remain outstanding.
+- Source has not been compiled or opened in Unreal Editor. Scale corrections are code-level changes and still require visual confirmation in the target engine version.

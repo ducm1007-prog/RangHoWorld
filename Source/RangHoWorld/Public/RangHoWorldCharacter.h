@@ -27,6 +27,7 @@ protected:
     void StopSprint();
     void StartJump();
     void StopJump();
+    void TryEnterVehicle();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;

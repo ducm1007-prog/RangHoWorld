@@ -68,3 +68,7 @@ Import these into Unreal Editor as Static Mesh assets and assign them to the cor
 
 
 The authored OBJ/MTL sources have a structural validator at `tools/validate_obj_assets.py`, automatically run by the GitHub Actions workflow `.github/workflows/validate-assets.yml` when art source files change. A passing result only verifies file structure and material-slot references; it is not an Unreal build or visual quality test.
+
+
+### Unreal vehicle prototype
+- Added a physics-driven single-player vehicle Pawn with enter/exit interaction and keyboard controls. See `docs/REALISM_IMPLEMENTATION_STATUS.md` and `Content/Art/Buildings/IMPORT_GUIDE.md` for current limitations and setup.

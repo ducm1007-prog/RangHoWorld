@@ -1,0 +1,41 @@
+newmtl PoliceWhite
+Kd 0.82 0.84 0.86
+Pr 0.48
+
+newmtl PoliceBlue
+Kd 0.025 0.075 0.24
+Pr 0.38
+
+newmtl Glass
+Kd 0.035 0.095 0.13
+Pr 0.18
+Pm 0.25
+
+newmtl DarkTrim
+Kd 0.035 0.04 0.045
+Pr 0.62
+
+newmtl Rubber
+Kd 0.018 0.02 0.022
+Pr 0.9
+
+newmtl WheelMetal
+Kd 0.38 0.41 0.43
+Pr 0.28
+Pm 0.72
+
+newmtl Lamp
+Kd 0.88 0.83 0.65
+Pr 0.2
+
+newmtl RedLens
+Kd 0.8 0.018 0.012
+Pr 0.2
+
+newmtl BlueLens
+Kd 0.015 0.08 0.9
+Pr 0.2
+
+newmtl Plate
+Kd 0.82 0.84 0.78
+Pr 0.55

@@ -50,3 +50,10 @@ OBJ/MTL import is not a finished art pass. The meshes currently have no authored
 - Walk close to the vehicle, aim at its body and press **E** to enter. Use **W/S** for throttle/reverse, **A/D** to steer, **Space** to brake, and **E** to exit.
 - To use the authored patrol sedan as the drivable body, import `Content/Art/Vehicles/SaigonPatrolSedan_A.obj` as a Static Mesh, inspect its simple collision and pivot, then create a Blueprint subclass of `ARangHoWorldVehicle`, assign it to `VehicleVisualMesh`, and give it a simple physics collision body. Then create a Blueprint subclass of `ARangHoWorldGameMode` and set its `StarterVehicleClass` to that vehicle Blueprint so the GameMode spawns it.
 - The pawn currently uses a single rigid body and arcade force/torque steering. It is a playable prototype foundation, not a full Chaos wheeled-vehicle setup: there is no independent wheel suspension, tyre friction model, steering linkage, wheel animation, drivetrain/gears, damage, or production vehicle interior. Imported mesh and Unreal runtime behavior still require Editor testing.
+
+
+## Four-wheel vehicle physics prototype
+
+The drivable Pawn now uses four independent ground raycasts for spring/damper suspension and tire contact forces. Four visual wheel components follow the ground, the front pair steer, and wheel spin follows contact-point speed. Tune the exposed suspension, tire-grip, brake-grip and steering properties on the vehicle Blueprint. This is a custom raycast implementation, not the Chaos Vehicles plugin or a validated production tire model.
+
+For a custom sedan Blueprint, use a simple convex chassis collision shape suitable for simulation, confirm that the mesh pivot is at the chassis centre and that its forward axis is +X, and keep wheel visuals separate from the chassis collision. The current source sedan is static OBJ geometry; inspect it in Unreal Editor before using it as a physics body. Runtime suspension and collision behavior have not been tested here.

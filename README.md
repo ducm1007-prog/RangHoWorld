@@ -74,3 +74,7 @@ The authored OBJ/MTL sources have a structural validator at `tools/validate_obj_
 - Added a physics-driven single-player vehicle Pawn with enter/exit interaction and keyboard controls. See `docs/REALISM_IMPLEMENTATION_STATUS.md` and `Content/Art/Buildings/IMPORT_GUIDE.md` for current limitations and setup.
 
 To use the authored sedan as the spawned car, create a Blueprint subclass of `ARangHoWorldVehicle`, set `VehicleVisualMesh`, then set `StarterVehicleClass` on a Blueprint subclass of `ARangHoWorldGameMode`.
+
+
+### Vehicle simulation prototype
+The Unreal C++ vehicle now has four independent raycast suspension points, spring/damper forces, tire grip and braking forces, front-wheel steering, and speed-driven wheel visuals. It remains an uncompiled custom physics prototype, not a finished Chaos Vehicles implementation. See `docs/REALISM_IMPLEMENTATION_STATUS.md` for limitations and required Editor testing.

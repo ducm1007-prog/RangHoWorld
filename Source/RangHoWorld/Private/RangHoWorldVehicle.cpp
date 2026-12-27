@@ -42,7 +42,7 @@ ARangHoWorldVehicle::ARangHoWorldVehicle()
         UStaticMeshComponent* Wheel = CreateDefaultSubobject<UStaticMeshComponent>(Name);
         Wheel->SetupAttachment(RootComponent);
         if (Cylinder.Succeeded()) Wheel->SetStaticMesh(Cylinder.Object);
-        Wheel->SetRelativeScale3D(FVector(0.68f, 0.18f, 0.68f));
+        Wheel->SetRelativeScale3D(FVector(0.68f, 0.68f, 0.18f));
         Wheel->SetRelativeRotation(FRotator(90.0f, 0.0f, 0.0f));
         Wheel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Wheel->SetGenerateOverlapEvents(false);

@@ -32,7 +32,7 @@ It is not a claim of GTA 5 visual or simulation parity.
 - Terrain shape is procedural approximation, not a surveyed or GIS-derived RangHo City heightmap.
 - No puddle simulation, tire deformation, mud displacement, water flow, or physically based rain accumulation.
 - Rain intensity is not yet connected to a complete weather controller.
-- No Chaos vehicle class, suspension tuning, tire model, crash deformation, or vehicle handling tests are included in this change.
+- The original vehicle implementation had no wheel suspension or tire model; a custom four-point raycast prototype is now documented below. There is still no Chaos Vehicles class, calibrated production tire model, crash deformation, or vehicle handling test.
 - The procedural town buildings are still block-based placeholders; this change does not make them photorealistic.
 - The Unreal project has not been compiled or opened in Unreal Editor in this environment. Runtime behaviour and API compatibility must be verified in the target Unreal Engine version.
 
@@ -149,3 +149,14 @@ The terrain is one generated mesh section with a configurable grid (default 160 
 - The GameMode now spawns a parked starter vehicle near the central world origin and exposes `StarterVehicleClass` so a GameMode Blueprint can spawn an authored vehicle Blueprint. The player character can trace for a vehicle in front of the camera and possess it with **E**. Vehicle controls: **W/S** throttle and reverse, **A/D** steering, **Space** brake, **E** exit to a newly spawned on-foot character.
 - Added an optional `VehicleVisualMesh` property so the imported patrol sedan mesh can be assigned to the physics body. The primitive cube body remains the fallback when no imported mesh is assigned.
 - No Unreal Editor compile, packaged build, input test, physics test, or visual runtime test was possible here. Confirm the starter-car spawn location relative to the level's PlayerStart and ground collision, and validate the imported mesh's collision/pivot before playtesting.
+
+
+## Four-wheel suspension and tire handling prototype — December 2026
+
+- Reworked `ARangHoWorldVehicle` from a single-body force/torque arcade mover into a custom four-contact-point raycast vehicle prototype.
+- Each wheel independently traces the ground and applies spring force plus velocity damping at its suspension mount. Adjustable rest length, travel, spring strength and damper strength are exposed as tuning properties.
+- Added four non-colliding wheel visuals. Their positions follow each ground hit, front wheels steer, and wheel rotation advances from contact-point longitudinal speed.
+- Added contact-plane tire forces: rear axle propulsion/reverse, lateral grip, traction limits and service-brake friction. Drive/reverse speeds and tire grip are tunable.
+- This is custom raycast suspension and tire-force code, not Unreal's Chaos Vehicles plugin. It does not yet include a calibrated Pacejka tire model, differential, gears, drivetrain torque curve, ABS, traction control, anti-roll bars, wheel collision, suspension travel validation, or damage deformation.
+- The body still needs a suitable simple convex collision shape. The imported patrol sedan mesh must be reviewed for pivot, dimensions, and physics collision before assignment; do not assume its detailed render mesh is a safe physics collider.
+- No Unreal Editor compile, physics simulation, packaged build, or handling test was run here. Spring/damper values, ground trace channel, wheel orientation and chassis stability must be tuned in the target UE version.

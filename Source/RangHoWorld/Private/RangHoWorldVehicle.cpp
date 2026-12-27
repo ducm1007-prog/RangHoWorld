@@ -165,12 +165,17 @@ void ARangHoWorldVehicle::UpdateDrive(float DeltaSeconds)
             const float NormalLoad = SpringForce;
 
             float LongitudinalForce = 0.0f;
-            if (!bBrakeHeld && Index >= 2 && FMath::Abs(ForwardSpeed) < MaxSpeedCmPerSecond)
-                LongitudinalForce = DriveForce * 0.5f * ThrottleInput;
+            if (!bBrakeHeld && Index >= 2)
+            {
+                if (ThrottleInput > 0.0f && ForwardSpeed < MaxSpeedCmPerSecond)
+                    LongitudinalForce = DriveForce * 0.5f * ThrottleInput;
+                else if (ThrottleInput < 0.0f && ForwardSpeed > -MaxSpeedCmPerSecond * 0.35f)
+                    LongitudinalForce = ReverseForce * 0.5f * ThrottleInput;
+            }
             else if (bBrakeHeld)
                 LongitudinalForce = -LongitudinalSpeed * 950.0f;
 
-            const float LongitudinalLimit = NormalLoad * TireGrip;
+            const float LongitudinalLimit = NormalLoad * (bBrakeHeld ? BrakeGrip : TireGrip);
             LongitudinalForce = FMath::Clamp(LongitudinalForce, -LongitudinalLimit, LongitudinalLimit);
             float LateralForce = -LateralSpeed * 1150.0f;
             const float LateralLimit = NormalLoad * (bBrakeHeld ? BrakeGrip : TireGrip);

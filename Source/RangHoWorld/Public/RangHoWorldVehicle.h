@@ -33,13 +33,25 @@ private:
     void ApplyBrake();
     void ReleaseBrake();
     void UpdateDrive(float DeltaSeconds);
+    void UpdateWheelVisuals(float DeltaSeconds);
 
     UPROPERTY(VisibleAnywhere, Category="Vehicle")
     TObjectPtr<UStaticMeshComponent> VehicleBody;
 
-    // Optional imported patrol/sedan mesh; leave empty to use the physics blockout body.
     UPROPERTY(EditAnywhere, Category="Vehicle|Art")
     TObjectPtr<UStaticMesh> VehicleVisualMesh;
+
+    UPROPERTY(VisibleAnywhere, Category="Vehicle|Wheels")
+    TObjectPtr<UStaticMeshComponent> WheelFL;
+
+    UPROPERTY(VisibleAnywhere, Category="Vehicle|Wheels")
+    TObjectPtr<UStaticMeshComponent> WheelFR;
+
+    UPROPERTY(VisibleAnywhere, Category="Vehicle|Wheels")
+    TObjectPtr<UStaticMeshComponent> WheelRL;
+
+    UPROPERTY(VisibleAnywhere, Category="Vehicle|Wheels")
+    TObjectPtr<UStaticMeshComponent> WheelRR;
 
     UPROPERTY(VisibleAnywhere, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -48,18 +60,44 @@ private:
     TObjectPtr<UCameraComponent> FollowCamera;
 
     UPROPERTY(EditAnywhere, Category="Vehicle|Tuning")
-    float DriveForce = 1850000.0f;
+    float DriveForce = 920000.0f;
 
     UPROPERTY(EditAnywhere, Category="Vehicle|Tuning")
-    float ReverseForce = 1050000.0f;
+    float ReverseForce = 460000.0f;
 
     UPROPERTY(EditAnywhere, Category="Vehicle|Tuning")
     float MaximumSpeedKmh = 155.0f;
 
+    UPROPERTY(EditAnywhere, Category="Vehicle|Suspension")
+    float WheelRadius = 34.0f;
+
+    UPROPERTY(EditAnywhere, Category="Vehicle|Suspension")
+    float SuspensionRestLength = 42.0f;
+
+    UPROPERTY(EditAnywhere, Category="Vehicle|Suspension")
+    float SuspensionTravel = 24.0f;
+
+    UPROPERTY(EditAnywhere, Category="Vehicle|Suspension")
+    float SpringStrength = 14500.0f;
+
+    UPROPERTY(EditAnywhere, Category="Vehicle|Suspension")
+    float DamperStrength = 2200.0f;
+
+    UPROPERTY(EditAnywhere, Category="Vehicle|Tires")
+    float TireGrip = 1.15f;
+
+    UPROPERTY(EditAnywhere, Category="Vehicle|Tires")
+    float BrakeGrip = 1.8f;
+
+    UPROPERTY(EditAnywhere, Category="Vehicle|Steering")
+    float MaximumSteerAngle = 32.0f;
+
     UPROPERTY(EditAnywhere, Category="Vehicle|Tuning")
-    float SteeringTorque = 420000000.0f;
+    float AirAngularDamping = 1.8f;
 
     float ThrottleInput = 0.0f;
     float SteeringInput = 0.0f;
     bool bBrakeHeld = false;
+    float WheelSpinRadians[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float WheelCompression[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 };

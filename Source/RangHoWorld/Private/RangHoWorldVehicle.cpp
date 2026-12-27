@@ -131,7 +131,7 @@ void ARangHoWorldVehicle::UpdateDrive(float DeltaSeconds)
     for (int32 Index = 0; Index < 4; ++Index)
     {
         const FVector MountWorld = VehicleBody->GetComponentTransform().TransformPosition(RangHoVehicle::WheelMounts[Index]);
-        const float TraceLength = SuspensionRestLength + SuspensionTravel + WheelRadius;
+        const float TraceLength = SuspensionRestLength + SuspensionTravel + WheelRadius + 10.0f;
         const FVector TraceEnd = MountWorld + Down * TraceLength;
         FHitResult Hit;
         const bool bGrounded = GetWorld()->LineTraceSingleByChannel(Hit, MountWorld, TraceEnd, ECC_Visibility, QueryParams);
@@ -150,7 +150,7 @@ void ARangHoWorldVehicle::UpdateDrive(float DeltaSeconds)
 
             const float Compression = FMath::Clamp(SuspensionRestLength - SuspensionLength, 0.0f, SuspensionTravel + SuspensionRestLength);
             const FVector PointVelocity = VehicleBody->GetPhysicsLinearVelocityAtPoint(MountWorld);
-            const float CompressionVelocity = -FVector::DotProduct(PointVelocity, Down);
+            const float CompressionVelocity = FVector::DotProduct(PointVelocity, Down);
             const float SpringForce = FMath::Max(0.0f, Compression * SpringStrength + CompressionVelocity * DamperStrength);
             VehicleBody->AddForceAtLocation(ContactNormal * SpringForce, MountWorld);
 
@@ -193,21 +193,13 @@ void ARangHoWorldVehicle::UpdateDrive(float DeltaSeconds)
         WheelCompression[Index] = SuspensionRestLength - SuspensionLength;
         if (Wheels[Index])
         {
-            FRotator WheelRotation(0.0f, 0.0f, FMath::RadiansToDegrees(WheelSpinRadians[Index]));
-            if (Index < 2)
-                WheelRotation.Yaw += FMath::RadiansToDegrees(SteerAngle);
+            FRotator WheelRotation(FMath::RadiansToDegrees(WheelSpinRadians[Index]),
+                Index < 2 ? FMath::RadiansToDegrees(SteerAngle) : 0.0f, 90.0f);
             Wheels[Index]->SetWorldLocation(WheelCenter);
             Wheels[Index]->SetWorldRotation(VehicleBody->GetComponentRotation() + WheelRotation);
         }
     }
 
-    if (bBrakeHeld)
-    {
-        const FVector Velocity = VehicleBody->GetPhysicsLinearVelocity();
-        VehicleBody->SetPhysicsLinearVelocity(Velocity * FMath::Pow(0.22f, DeltaSeconds));
-        VehicleBody->SetPhysicsAngularVelocityInRadians(
-            VehicleBody->GetPhysicsAngularVelocityInRadians() * FMath::Pow(0.25f, DeltaSeconds));
-    }
 }
 
 void ARangHoWorldVehicle::UpdateWheelVisuals(float DeltaSeconds)
